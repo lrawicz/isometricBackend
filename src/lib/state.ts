@@ -1,4 +1,4 @@
-import type { Boat } from "./boatGenerator.js";
+import type { Boat } from "./boatGenerator";
 
 export interface MapState {
   boats: Record<string, Boat>;   // barcos actuales

@@ -1,8 +1,8 @@
 import request from "supertest"
 import express from "express";
-import { mapRouter } from "@src/routes/map.js";
-import type { Boat } from "@src/lib/boatGenerator.js";
-import { overlap } from "@src/lib/boatGenerator.js";
+import { mapRouter } from "../routes/map";
+import type { Boat } from "../lib/boatGenerator";
+import { overlap } from "../lib/boatGenerator";
 
 const app = express();
 app.use("/map", mapRouter);

@@ -1,6 +1,6 @@
-import { MAP_H, MAP_W } from "@src/config/map.config.js";
-import { generateBoats, overlap } from "./boatGenerator.js";
-import type { Boat } from "./boatGenerator.js";
+import { MAP_H, MAP_W } from "@src/config/map.config";
+import { generateBoats, overlap } from "./boatGenerator";
+import type { Boat } from "./boatGenerator";
 
 /**
  * Devuelve un MapState nuevo con 10 barcos sin solaparse.

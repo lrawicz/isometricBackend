@@ -1,4 +1,4 @@
-import { Boat, generateBoats } from "@src/lib/boatGenerator.js";
+import { Boat, generateBoats } from "../lib/boatGenerator";
 
 // ───────────────── utilidades de apoyo ──────────────────
 function overlap(a: Boat, b: Boat): boolean {
