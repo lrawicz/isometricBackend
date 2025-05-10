@@ -1,3 +1,4 @@
+import { boatMaxLength, boatMaxWidth } from "@src/config/boat.config";
 import { MAP_H, MAP_W } from "@src/config/map.config";
 
 /**
@@ -31,8 +32,8 @@ export interface Size {
   
       // 1) Generar tamaño aleatorio (cámbialo si quieres algo fijo)
       const size: Size = {
-        length: randInt(1, 3), // 1-3 casillas
-        width:  randInt(1, 3)
+        length: randInt(1, boatMaxLength),
+        width:  randInt(1, boatMaxWidth)
       };
   
       // 2) Generar posición aleatoria dentro de límites válidos
