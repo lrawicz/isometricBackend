@@ -1,7 +1,7 @@
 import request from "supertest"
 import express from "express";
 import { mapRouter } from "../routes/map";
-import type { Boat } from "../lib/boatGenerator";
+import type { DynamicObject } from "../lib/boatGenerator";
 import { overlap } from "../lib/boatGenerator";
 
 const app = express();
@@ -11,7 +11,7 @@ describe("GET /map/:mapId movimiento incremental", () => {
   const mapId = "test-map";
 
   it("durante 200 ticks no genera colisiones", async () => {
-    let boats: Record<string, Boat> = {};
+    let boats: Record<string, DynamicObject> = {};
 
     for (let i = 0; i < 200; i++) {
       const res = await request(app).get(`/map/${mapId}`).expect(200);

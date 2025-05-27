@@ -1,6 +1,6 @@
 import { MAP_H, MAP_W } from "@src/config/map.config";
 import { generateBoats, overlap } from "./boatGenerator";
-import type { Boat } from "./boatGenerator";
+import type { DynamicObject } from "./boatGenerator";
 
 /**
  * Devuelve un MapState nuevo con 10 barcos sin solaparse.
@@ -14,23 +14,23 @@ export function makeInitialState() {
  * y sin salir de los límites.  Si no hay movimientos legales se queda en
  * su sitio.
  */
-export function tick(state: { boats: Record<string, Boat> }) {
+export function tick(state: { boats: Record<string, DynamicObject> }) {
   const order = Object.values(state.boats)
                       .sort(() => Math.random() - 0.5); // aleatorizar orden
 
-  const taken: Boat[] = [];            // posiciones ya ocupadas tras mover
+  const taken: DynamicObject[] = [];            // posiciones ya ocupadas tras mover
 
   for (const boat of order) {
     const candidates: Array<[number, number]> = shuffle([
-      [boat.x + 1, boat.y],  // +X
-      [boat.x - 1, boat.y],  // -X
-      [boat.x, boat.y + 1],  // +Y
-      [boat.x, boat.y - 1]   // -Y
+      [boat.position.x + 1, boat.position.y],  // +X
+      [boat.position.x - 1, boat.position.y],  // -X
+      [boat.position.x, boat.position.y + 1],  // +Y
+      [boat.position.x, boat.position.y - 1]   // -Y
     ]);
 
     let moved = false;
     for (const [nx, ny] of candidates) {
-      const test: Boat = { ...boat, x: nx, y: ny };
+      const test: DynamicObject = { ...boat, position:{x: nx, y: ny} };
 
       // 1) dentro de límites
       const inBounds =
@@ -45,8 +45,8 @@ export function tick(state: { boats: Record<string, Boat> }) {
         !taken.some(b => overlap(b, test)) &&
         !order.some(b => b !== boat && overlap(b, test))
       ) {
-        boat.x = nx;
-        boat.y = ny;
+        boat.position.x = nx;
+        boat.position.y = ny;
         moved = true;
         break;
       }

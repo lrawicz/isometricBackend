@@ -1,7 +1,7 @@
-import type { Boat } from "./boatGenerator";
+import type { DynamicObject } from "./boatGenerator";
 
 export interface MapState {
-  boats: Record<string, Boat>;   // barcos actuales
+  boats: Record<string, DynamicObject>;   // barcos actuales
 }
 
 const maps = new Map<string, MapState>();

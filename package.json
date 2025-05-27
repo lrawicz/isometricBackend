@@ -9,10 +9,12 @@
         "test": "jest"
     },
     "dependencies": {
+        "cors": "^2.8.5",
         "express": "^4.19.2",
         "module-alias": "^2.2.3"
     },
     "devDependencies": {
+        "@types/cors": "^2.8.18",
         "@types/express": "^4.17.21",
         "@types/jest": "^29.5.14",
         "@types/node": "^20.11.15",
