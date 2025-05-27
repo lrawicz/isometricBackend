@@ -48,7 +48,7 @@ export interface DynamicObject {
       const objectType = objectTypes[Math.floor(Math.random()*objectTypes.length)];
 
       const candidate: DynamicObject = { 
-        id: String(boats.length), 
+        id: `dynaminIObject-${boats.length}`, 
         position:{x, y}, 
         size,
         type:"boat", // will be objectType
