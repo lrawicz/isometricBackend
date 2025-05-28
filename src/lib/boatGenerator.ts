@@ -13,10 +13,12 @@ export interface Position{
   x:number,
   y:number
 }  
+type Orientation = "NW"|"NE"|"SE"|"SW"
 export interface DynamicObject {
   id: string;
   size: Size;
   position:Position
+  orientation:Orientation
   spriteSelected:string
   type:string
   floorType:"ground"|"water"
@@ -46,11 +48,15 @@ export interface DynamicObject {
       const y = randInt(0, MAP_H - size.length);
       const objectTypes = ["boat","car","container"]
       const objectType = objectTypes[Math.floor(Math.random()*objectTypes.length)];
+      const orientations:Orientation[] = ["NW","NE","SE","SW"]
+      const orientation = orientations[Math.floor(Math.random()*orientations.length)];
+      
 
       const candidate: DynamicObject = { 
         id: `dynaminIObject-${boats.length}`, 
         position:{x, y}, 
         size,
+        orientation: orientation,
         type:"boat", // will be objectType
         spriteSelected:"base",
         floorType:"water"
