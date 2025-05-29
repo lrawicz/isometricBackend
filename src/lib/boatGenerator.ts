@@ -1,30 +1,9 @@
 import { boatMaxLength, boatMaxWidth } from "@src/config/boat.config";
 import { MAP_H, MAP_W } from "@src/config/map.config";
+import { DynamicObject, Size, Orientation } from "./interfaces";
 
-/**
- * Interfaces
- * ----------
- */
-export interface Size {
-    length: number;   // eje Y (isométrico “norte”-“sur”)
-    width: number;    // eje X (isométrico “este”-“oeste”)
-  }
-export interface Position{
-  x:number,
-  y:number
-}  
-type Orientation = "NW"|"NE"|"SE"|"SW"
-export interface DynamicObject {
-  id: string;
-  size: Size;
-  position:Position
-  orientation:Orientation
-  spriteSelected:string
-  type:string
-  floorType:"ground"|"water"
-}
+
   
-
   /**
    * Coloca `qty` barcos dentro de la grilla (0 ≤ x < MAP_W, 0 ≤ y < MAP_H)
    * garantizando que ninguno se solape, considerando `length` y `width`.
@@ -39,8 +18,8 @@ export interface DynamicObject {
   
       // 1) Generar tamaño aleatorio (cámbialo si quieres algo fijo)
       const size: Size = {
-        length: randInt(1, boatMaxLength),
-        width:  randInt(1, boatMaxWidth)
+        length: randInt(2, boatMaxLength),
+        width:  randInt(2, boatMaxWidth)
       };
   
       // 2) Generar posición aleatoria dentro de límites válidos
@@ -56,7 +35,9 @@ export interface DynamicObject {
         id: `dynaminIObject-${boats.length}`, 
         position:{x, y}, 
         size,
+        info:{detalle:"esto es un barquito"},
         orientation: orientation,
+        hasContainer:true,
         type:"boat", // will be objectType
         spriteSelected:"base",
         floorType:"water"

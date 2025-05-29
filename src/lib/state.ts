@@ -1,4 +1,4 @@
-import type { DynamicObject } from "./boatGenerator";
+import { DynamicObject } from "./interfaces";
 
 export interface MapState {
   boats: Record<string, DynamicObject>;   // barcos actuales

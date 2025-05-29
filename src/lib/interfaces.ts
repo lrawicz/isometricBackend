@@ -1,0 +1,23 @@
+export interface Size {
+    length: number;
+    width: number;
+}
+
+export interface Position{
+  x:number,
+  y:number
+}  
+
+export type Orientation = "NW"|"NE"|"SE"|"SW"
+
+export interface DynamicObject {
+  id: string;
+  size: Size;
+  position:Position
+  orientation:Orientation
+  spriteSelected:string
+  type:string
+  hasContainer:boolean
+  info:Record<string,any>,
+  floorType:"ground"|"water"
+}

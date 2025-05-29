@@ -1,2 +1,2 @@
-export const boatMaxWidth = 3
-export const boatMaxLength = 3
+export const boatMaxWidth = 5
+export const boatMaxLength = 5
