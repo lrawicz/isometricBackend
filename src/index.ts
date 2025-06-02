@@ -1,13 +1,18 @@
 import 'module-alias/register';
+import dotenv from 'dotenv';
 import express from "express";
 import { mapRouter } from "./routes/map";
 import cors, { CorsOptions } from "cors";
 
+// Carga las variables de entorno desde .env al inicio de la aplicación
+dotenv.config();
+
 const allowedOrigins = [
-  "http://localhost:5173",         // Vite dev
-  "http://127.0.0.1:5173",
-  "https://mi-frontend.com"        // producción
+  "http://localhost:5173",// Vite dev
+  "http://127.0.0.1:5173",// Vite dev
 ];
+// producción
+if(process.env.PROD_FRONTEND_URL) allowedOrigins.push(process.env.PROD_FRONTEND_URL)
 const corsOptions: CorsOptions = {
   origin: (origin, cb) => {
     // peticiones desde Postman/cURL traen origin === undefined
@@ -32,5 +37,7 @@ app.use(express.json());
 app.use("/map", mapRouter);
 
 app.listen(PORT, () => {
+  console.log("allowOrigins:")
+  console.log(allowedOrigins)
   console.log(`🚀 API viva en http://localhost:${PORT}`);
 });
