@@ -1,7 +1,7 @@
 import { DynamicObject } from "./interfaces";
 
 export interface MapState {
-  boats: Record<string, DynamicObject>;   // barcos actuales
+  dynamicObjects: Record<string, DynamicObject>;   // barcos actuales
 }
 
 const maps = new Map<string, MapState>();

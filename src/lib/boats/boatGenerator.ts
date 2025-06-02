@@ -1,6 +1,6 @@
-import { boatMaxLength, boatMaxWidth } from "@src/config/boat.config";
+import { boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } from "@src/config/boat.config";
 import { MAP_H, MAP_W } from "@src/config/map.config";
-import { DynamicObject, Size, Orientation } from "./interfaces";
+import { DynamicObject, Size, Orientation } from "../interfaces";
 
 
   
@@ -9,52 +9,50 @@ import { DynamicObject, Size, Orientation } from "./interfaces";
    * garantizando que ninguno se solape, considerando `length` y `width`.
    */
   export function generateBoats(qty = 10): Record<string, DynamicObject> {
-    const boats: DynamicObject[] = [];
+    const dynamicObjects: DynamicObject[] = [];
     const MAX_ATTEMPTS = 1000;
     let attempts = 0;
   
-    while (boats.length < qty && attempts < MAX_ATTEMPTS) {
+    while (dynamicObjects.length < qty && attempts < MAX_ATTEMPTS) {
       attempts++;
   
       // 1) Generar tamaño aleatorio (cámbialo si quieres algo fijo)
       const size: Size = {
-        length: randInt(2, boatMaxLength),
-        width:  randInt(2, boatMaxWidth)
+        length: randInt(boatMinLength, boatMaxLength),
+        width:  randInt(boatMinWidth, boatMaxWidth)
       };
   
       // 2) Generar posición aleatoria dentro de límites válidos
       const x = randInt(0, MAP_W - size.width);
       const y = randInt(0, MAP_H - size.length);
-      const objectTypes = ["boat","car","container"]
-      const objectType = objectTypes[Math.floor(Math.random()*objectTypes.length)];
       const orientations:Orientation[] = ["NW","NE","SE","SW"]
       const orientation = orientations[Math.floor(Math.random()*orientations.length)];
       
 
       const candidate: DynamicObject = { 
-        id: `dynaminIObject-${boats.length}`, 
+        id: `dynamincObject-${dynamicObjects.length}`, 
         position:{x, y}, 
         size,
         info:{detalle:"esto es un barquito"},
         orientation: orientation,
         hasContainer:true,
-        type:"boat", // will be objectType
+        type:"boat",
         spriteSelected:"base",
         floorType:"water"
       };
   
       // 3) Verificar colisiones con barcos ya colocados
-      if (!boats.some(b => overlap(b, candidate))) {
-        boats.push(candidate);
+      if (!dynamicObjects.some(b => overlap(b, candidate))) {
+        dynamicObjects.push(candidate);
       }
     }
   
-    if (boats.length < qty) {
+    if (dynamicObjects.length < qty) {
       throw new Error(`No pude ubicar ${qty} barcos sin solaparse tras ${MAX_ATTEMPTS} intentos`);
     }
   
     // Convierte el array a objeto de 10 sub-objetos (requisito del enunciado)
-    return Object.fromEntries(boats.map(b => [b.id, b]));
+    return Object.fromEntries(dynamicObjects.map(b => [b.id, b]));
   }
   
   /* ---------- utilidades internas ---------- */

@@ -1,10 +1,10 @@
 import { Router, Request, Response } from "express";
 import { getOrCreateMap } from "@src/lib/state";
-import { makeInitialState, tick } from "@src/lib/boatEngine";
+import { makeInitialState, tick } from "@src/lib/boats/boatEngine";
 
 export const mapRouter = Router();
 
-mapRouter.get("/boats01Map", (_req: Request, res: Response) => {
+mapRouter.get("/boats01", (_req: Request, res: Response) => {
   const mapId  = "boats01"
 
   // Crea el mapa si no existe y recupera su estado
@@ -13,9 +13,9 @@ mapRouter.get("/boats01Map", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: state.dynamicObjects });
 });
-mapRouter.get("/boats02Map", (_req: Request, res: Response) => {
+mapRouter.get("/boats02", (_req: Request, res: Response) => {
   const mapId  = "boats02";
   // Crea el mapa si no existe y recupera su estado
   const state = getOrCreateMap(mapId, makeInitialState);
@@ -23,9 +23,9 @@ mapRouter.get("/boats02Map", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: state.dynamicObjects });
 });
-mapRouter.get("/carbonMap", (_req: Request, res: Response) => {
+mapRouter.get("/carbon", (_req: Request, res: Response) => {
   const mapId = "carbon";
 
   // Crea el mapa si no existe y recupera su estado
@@ -34,9 +34,9 @@ mapRouter.get("/carbonMap", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: {} });
 });
-mapRouter.get("/casitaMap", (_req: Request, res: Response) => {
+mapRouter.get("/casita", (_req: Request, res: Response) => {
   const mapId  = "casita";
 
   // Crea el mapa si no existe y recupera su estado
@@ -45,9 +45,9 @@ mapRouter.get("/casitaMap", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: {} });
 });
-mapRouter.get("/containersMap", (_req: Request, res: Response) => {
+mapRouter.get("/containers", (_req: Request, res: Response) => {
   const mapId  = "containers";
 
   // Crea el mapa si no existe y recupera su estado
@@ -56,9 +56,9 @@ mapRouter.get("/containersMap", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: {} });
 });
-mapRouter.get("/parkingMap", (_req: Request, res: Response) => {
+mapRouter.get("/parking", (_req: Request, res: Response) => {
   const mapId  = "parking";
 
   // Crea el mapa si no existe y recupera su estado
@@ -67,9 +67,9 @@ mapRouter.get("/parkingMap", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: {} });
 });
-mapRouter.get("/woodMap", (_req: Request, res: Response) => {
+mapRouter.get("/wood", (_req: Request, res: Response) => {
   const mapId  = "wood";
 
   // Crea el mapa si no existe y recupera su estado
@@ -78,5 +78,5 @@ mapRouter.get("/woodMap", (_req: Request, res: Response) => {
   // Avanza un “tick”: intenta mover cada barco 1 casilla
   tick(state);
 
-  res.json({ mapId, boats: state.boats });
+  res.json({ mapId, dynamicObjects: {} });
 });

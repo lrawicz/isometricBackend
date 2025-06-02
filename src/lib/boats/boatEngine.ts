@@ -1,12 +1,12 @@
 import { MAP_H, MAP_W } from "@src/config/map.config";
 import { generateBoats, overlap } from "./boatGenerator";
-import { DynamicObject, Orientation, Position, Size } from "./interfaces";
+import { DynamicObject, Orientation, Position, Size } from "../interfaces";
 
 /**
  * Devuelve un MapState nuevo con 10 barcos sin solaparse.
  */
 export function makeInitialState() {
-  return { boats: generateBoats(10) };
+  return { dynamicObjects: generateBoats(10) };
 }
 
 interface AABB {
@@ -64,8 +64,8 @@ function getAABB(boat: DynamicObject): AABB {
  * (considerando orientación y tamaño del barco) y sin salir de los límites.
  * Si no hay movimientos legales se queda en su sitio.
  */
-export function tick(state: { boats: Record<string, DynamicObject> }) {
-  const order = Object.values(state.boats)
+export function tick(state: { dynamicObjects: Record<string, DynamicObject> }) {
+  const order = Object.values(state.dynamicObjects)
                       .sort(() => Math.random() - 0.5); // aleatorizar orden
 
   const taken: DynamicObject[] = [];            // posiciones ya ocupadas tras mover
