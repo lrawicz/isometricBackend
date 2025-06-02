@@ -17,7 +17,7 @@ export interface DynamicObject {
   orientation:Orientation
   spriteSelected:string
   type:string
-  hasContainer:boolean
+  hasContainer?:boolean
   info:Record<string,any>,
   floorType:"ground"|"water"
 }
