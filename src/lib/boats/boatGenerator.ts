@@ -1,5 +1,5 @@
 import { boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } from "@src/config/boat.config";
-import { MAP_H, MAP_W } from "@src/config/map.config";
+import { MAP_MAX_Y, MAP_MAX_X, MAP_MIN_X, MAP_MIN_Y } from "@src/config/map.config";
 import { DynamicObject, Size, Orientation } from "../interfaces";
 
 
@@ -23,8 +23,8 @@ import { DynamicObject, Size, Orientation } from "../interfaces";
       };
   
       // 2) Generar posición aleatoria dentro de límites válidos
-      const x = randInt(0, MAP_W - size.width);
-      const y = randInt(0, MAP_H - size.length);
+      const x = randInt(MAP_MIN_X  , MAP_MAX_X  - size.width);
+      const y = randInt(MAP_MIN_Y, MAP_MAX_Y - size.length);
       const orientations:Orientation[] = ["NW","NE","SE","SW"]
       const orientation = orientations[Math.floor(Math.random()*orientations.length)];
       
@@ -62,13 +62,53 @@ import { DynamicObject, Size, Orientation } from "../interfaces";
   }
   
   export function overlap(a: DynamicObject, b: DynamicObject): boolean {
-    const ax2 = a.position.x + a.size.width  - 1;
-    const ay2 = a.position.y + a.size.length - 1;
-    const bx2 = b.position.x + b.size.width  - 1;
-    const by2 = b.position.y + b.size.length - 1;
-  
-    // Rectángulos [x,y]..[x2,y2] se solapan si se intersectan ambos ejes
-    const xOverlap = a.position.x <= bx2 && b.position.x <= ax2;
-    const yOverlap = a.position.y <= by2 && b.position.y <= ay2;
-    return xOverlap && yOverlap;
+    const volA:isometricVolumeInMap= calculateIsometricVolume(a)
+    const volB:isometricVolumeInMap= calculateIsometricVolume(b)
+    return (
+      (volA.xMin <= volB.xMax && volA.xMin >= volB.xMin || volA.xMax <= volB.xMax && volA.xMax >= volB.xMin) 
+      &&
+      (volA.yMin <= volB.yMax && volA.yMin >= volB.yMin ||volA.yMax <= volB.yMax && volA.yMax >= volB.yMin) 
+    )
+  }
+  //function betweenTwoNumbers
+  interface isometricVolumeInMap{
+    xMin:number,
+    xMax:number,
+    yMin:number,
+    yMax:number
+  }
+  export function calculateIsometricVolume(entity: DynamicObject):isometricVolumeInMap{
+    let xMin:number,xMax:number,yMin:number,yMax:number
+    switch(entity.orientation){
+      case "NW":
+        xMin = entity.position.x - (entity.size.length  - 1);
+        xMax = entity.position.x 
+        yMin = entity.position.y - (entity.size.width  - 1);
+        yMax = entity.position.y 
+        break;
+      case "NE":
+        xMin = entity.position.x - (entity.size.width  - 1);
+        xMax = entity.position.x 
+        yMin = entity.position.y - (entity.size.length  - 1);
+        yMax = entity.position.y 
+        break;
+      case "SE":
+        xMin = entity.position.x 
+        xMax = entity.position.x + (entity.size.length  - 1);
+        yMin = entity.position.y 
+        yMax = entity.position.y + (entity.size.width  - 1);
+        break;
+      case "SW":
+        xMin = entity.position.x 
+        xMax = entity.position.x + (entity.size.width  - 1);
+        yMin = entity.position.y 
+        yMax = entity.position.y + (entity.size.length  - 1);
+        break;
+    }
+    return {
+      xMin,
+      xMax,
+      yMin,
+      yMax
+    }
   }

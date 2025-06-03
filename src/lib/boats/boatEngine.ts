@@ -1,5 +1,5 @@
-import { MAP_H, MAP_W } from "@src/config/map.config";
-import { generateBoats, overlap } from "./boatGenerator";
+import { MAP_MAX_Y, MAP_MAX_X } from "@src/config/map.config";
+import { calculateIsometricVolume, generateBoats, overlap } from "./boatGenerator";
 import { DynamicObject, Orientation, Position, Size } from "../interfaces";
 
 /**
@@ -95,14 +95,14 @@ export function tick(state: { dynamicObjects: Record<string, DynamicObject> }) {
       const testBoatState: DynamicObject = { ...boat, position: { x: newSternX, y: newSternY } };
       
       // Calcula el AABB para el barco en la nueva posición
-      const testAABB = getAABB(testBoatState);
+      const boatIsometricVolum = calculateIsometricVolume(testBoatState);
 
       // 1) dentro de límites
       const inBounds =
-        testAABB.x >= 0 &&
-        testAABB.y >= 0 &&
-        testAABB.x + testAABB.width - 1 < MAP_W &&
-        testAABB.y + testAABB.height - 1 < MAP_H;
+      boatIsometricVolum.xMin >= 0 &&
+        boatIsometricVolum.xMax <= MAP_MAX_X &&
+        boatIsometricVolum.yMin >= 0 &&
+        boatIsometricVolum.yMax <= MAP_MAX_Y 
 
       // 2) sin colisión con barcos ya recolocados ni con los que aún no se movieron
       // Prepara los objetos para la función `overlap`
