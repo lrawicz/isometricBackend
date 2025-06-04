@@ -1,4 +1,4 @@
-import { volumeMinMax } from "@src/lib/tools/spaceInMap.js"
+import { volumeMinMax } from "../../../../lib/tools/spaceInMap.js"
 
 export const boat01_MAP_limits:volumeMinMax ={
     xMin:20,

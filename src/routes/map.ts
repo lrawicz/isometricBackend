@@ -1,8 +1,8 @@
 import { Router, Request, Response } from "express";
 import { getOrCreateMap } from "../lib/state.js";
-import { tick } from "@src/lib/tools/spaceInMap.js";
-import { boat01_MAP_limits, boat02_MAP_limits } from "@src/lib/maps/boats/config/map.config.js";
-import { boats01_makeInitialState,boats02_makeInitialState } from "@src/lib/maps/boats/boatGenerator.js";
+import { tick } from "../lib/tools/spaceInMap.js";
+import { boat01_MAP_limits, boat02_MAP_limits } from "../lib/maps/boats/config/map.config.js";
+import { boats01_makeInitialState,boats02_makeInitialState } from "../lib/maps/boats/boatGenerator.js";
 
 export const mapRouter = Router();
 

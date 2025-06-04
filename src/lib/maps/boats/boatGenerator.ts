@@ -1,4 +1,4 @@
-import { randInt } from "@src/lib/tools/mathTools.js";
+import { randInt } from "../../../lib/tools/mathTools.js";
 import { boatInfo, boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } from "./config/boat.config.js";
 import { DynamicObject, Size, Orientation } from "../../interfaces.js";
 import { getMapLimitsByEntity, getSpaceOfObjectInMap, overlap, volumeMinMax } from "../../tools/spaceInMap.js";

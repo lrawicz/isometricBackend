@@ -1,4 +1,4 @@
-import { boat01_MAP_limits } from "@src/lib/maps/boats/config/map.config.js";
+import { boat01_MAP_limits } from "../lib/maps/boats/config/map.config.js";
 import { DynamicObject } from "../lib/interfaces.js";
 import { generateBoats } from "../lib/maps/boats/boatGenerator.js";
 

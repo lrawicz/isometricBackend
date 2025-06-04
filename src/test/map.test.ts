@@ -3,7 +3,7 @@ import express from "express";
 import { mapRouter } from "../routes/map.js";
 
 import { DynamicObject } from "../lib/interfaces.js";
-import { overlap } from "@src/lib/tools/spaceInMap.js";
+import { overlap } from "../lib/tools/spaceInMap.js";
 
 const app = express();
 app.use("/map", mapRouter);
