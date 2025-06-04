@@ -12,15 +12,19 @@ const allowedOrigins = [
 ];
 // producción
 if(process.env.PROD_FRONTEND_URL) allowedOrigins.push(process.env.PROD_FRONTEND_URL)
-const corsOptions: CorsOptions = {
-  origin: (origin, cb) => {
-    // peticiones desde Postman/cURL traen origin === undefined
-    if (!origin || allowedOrigins.includes(origin)) {
-      return cb(null, true);
-    }
-    return cb(new Error("Origen no permitido por CORS"));
-  },
-
+  const corsOptionsAll: CorsOptions = {
+    origin: "*", // Permite cualquier origen explícitamente con '*'
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+  };
+  const corsOptions: CorsOptions = {
+    origin: (origin, cb) => {
+      // peticiones desde Postman/cURL traen origin === undefined
+      if (!origin || allowedOrigins.includes(origin)) {
+        return cb(null, true);
+      }
+      return cb(new Error("Origen no permitido por CORS"));
+    },
   /* Si necesitas enviar cookies o usar auth headers: */
   credentials: true,
 
@@ -31,7 +35,7 @@ const corsOptions: CorsOptions = {
 
 const PORT = process.env.PORT ?? 3000;
 const app = express();
-app.use(cors(corsOptions));
+app.use(cors(corsOptionsAll));
 app.use(express.json());
 app.use("/map", mapRouter);
 
