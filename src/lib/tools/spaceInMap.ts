@@ -73,16 +73,16 @@ export function getSpaceOfObjectInMap(entity:Pick<DynamicObject,"position"|"size
     let xMin:number,xMax:number,yMin:number,yMax:number
     switch(entity.orientation){
       case "NW":
-        xMin = entity.position.x - (entity.size.length  - 1);
-        xMax = entity.position.x 
-        yMin = entity.position.y - (entity.size.width  - 1);
-        yMax = entity.position.y 
+        xMin = entity.position.x ;
+        xMax = entity.position.x + (entity.size.length  - 1)
+        yMin = entity.position.y 
+        yMax = entity.position.y + (entity.size.width  - 1)
         break;
       case "NE":
-        xMin = entity.position.x - (entity.size.width  - 1);
-        xMax = entity.position.x 
-        yMin = entity.position.y - (entity.size.length  - 1);
-        yMax = entity.position.y 
+        xMin = entity.position.x ;
+        xMax = entity.position.x + (entity.size.width  - 1)
+        yMin = entity.position.y ;
+        yMax = entity.position.y + (entity.size.length  - 1)
         break;
       case "SE":
         xMin = entity.position.x 
@@ -114,16 +114,16 @@ export function getMapLimitsByEntity(entity:Pick<DynamicObject,"size"|"orientati
     }
     switch(entity.orientation){
       case "NW":
-        result.xMin = mapLimit.xMin + entity.size.length
-        result.xMax = mapLimit.xMax
-        result.yMin = mapLimit.yMin + entity.size.width
-        result.yMax = mapLimit.yMax
+        result.xMin = mapLimit.xMin 
+        result.xMax = mapLimit.xMax - entity.size.length
+        result.yMin = mapLimit.yMin 
+        result.yMax = mapLimit.yMax - entity.size.width
       break; 
       case "NE":
-        result.xMin = mapLimit.xMin + entity.size.width
-        result.xMax = mapLimit.xMax
-        result.yMin = mapLimit.yMin + entity.size.length
-        result.yMax = mapLimit.yMax
+        result.xMin = mapLimit.xMin 
+        result.xMax = mapLimit.xMax - entity.size.width
+        result.yMin = mapLimit.yMin 
+        result.yMax = mapLimit.yMax - entity.size.length
         break;
       case "SE":
         result.xMin = mapLimit.xMin
