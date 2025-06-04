@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
-import { getOrCreateMap } from "@src/lib/state";
-import { makeInitialState, tick } from "@src/lib/boats/boatEngine";
+import { getOrCreateMap } from "../lib/state.js";
+import { makeInitialState, tick } from "../lib/boats/boatEngine.js";
 
 export const mapRouter = Router();
 

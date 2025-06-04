@@ -1,0 +1,14 @@
+services:
+  digtwin_api:
+    image: digtwin_api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    container_name: digtwin_api
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      NODE_ENV: production

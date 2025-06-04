@@ -1,6 +1,6 @@
-import { boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } from "@src/config/boat.config";
-import { MAP_MAX_Y, MAP_MAX_X, MAP_MIN_X, MAP_MIN_Y } from "@src/config/map.config";
-import { DynamicObject, Size, Orientation } from "../interfaces";
+import { boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } from "../../config/boat.config.js";
+import { MAP_MAX_Y, MAP_MAX_X, MAP_MIN_X, MAP_MIN_Y } from "../../config/map.config.js";
+import { DynamicObject, Size, Orientation } from "../interfaces.js";
 
 
   

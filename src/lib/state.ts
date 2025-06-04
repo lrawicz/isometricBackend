@@ -1,4 +1,4 @@
-import { DynamicObject } from "./interfaces";
+import { DynamicObject } from "./interfaces.js";
 
 export interface MapState {
   dynamicObjects: Record<string, DynamicObject>;   // barcos actuales

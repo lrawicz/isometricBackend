@@ -1,7 +1,6 @@
-import 'module-alias/register';
 import dotenv from 'dotenv';
 import express from "express";
-import { mapRouter } from "./routes/map";
+import { mapRouter } from "./routes/map.js";
 import cors, { CorsOptions } from "cors";
 
 // Carga las variables de entorno desde .env al inicio de la aplicación

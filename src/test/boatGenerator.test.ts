@@ -1,5 +1,5 @@
-import { DynamicObject } from "@src/lib/interfaces";
-import { generateBoats } from "../lib/boats/boatGenerator";
+import { DynamicObject } from "../lib/interfaces.js";
+import { generateBoats } from "../lib/boats/boatGenerator.js";
 
 // ───────────────── utilidades de apoyo ──────────────────
 function overlap(a: DynamicObject, b: DynamicObject): boolean {

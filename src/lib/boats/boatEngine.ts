@@ -1,6 +1,6 @@
-import { MAP_MAX_Y, MAP_MAX_X } from "@src/config/map.config";
-import { calculateIsometricVolume, generateBoats, overlap } from "./boatGenerator";
-import { DynamicObject, Orientation, Position, Size } from "../interfaces";
+import { MAP_MAX_Y, MAP_MAX_X, MAP_MIN_X, MAP_MIN_Y } from "../../config/map.config.js";
+import { calculateIsometricVolume, generateBoats, overlap } from "./boatGenerator.js";
+import { DynamicObject, Orientation, Position, Size } from "../interfaces.js";
 
 /**
  * Devuelve un MapState nuevo con 10 barcos sin solaparse.
