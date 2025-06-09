@@ -5,6 +5,7 @@ import { truckAdmin } from "../../objects/truck.js";
 import { DynamicObject } from "../../lib/interfaces.js";
 import { createBoat } from "../../objects/boat.js";
 import { randInt } from "../../lib/tools/mathTools.js";
+import { createContainers } from "../../objects/containers.js";
 
 class ContainersBehaviour{
   private static _instance:ContainersBehaviour | null = null;
@@ -136,6 +137,14 @@ class ContainersBehaviour{
       this.truck = undefined
     }
     this.boatWaiting = false
+    state.dynamicObjects = {
+          ...createContainers({amount:50,superFilaY:4+4*0,maxRelativeY:2}),
+          ...createContainers({amount:50,superFilaY:4+4*1,maxRelativeY:2}),
+          ...createContainers({amount:50,superFilaY:4+4*2,maxRelativeY:2}),
+          ...createContainers({amount:50,superFilaY:4+4*3,maxRelativeY:2}),
+          ...createContainers({amount:50,superFilaY:29+4*0,maxRelativeY:2}),
+          ...createContainers({amount:50,superFilaY:29+4*1,maxRelativeY:2})
+        }
   }
 }
 
