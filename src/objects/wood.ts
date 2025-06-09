@@ -65,19 +65,22 @@ export function removeWoodFromMap(mapId:string="wood", amount:number=5,superFila
                         .filter((item:DynamicObject)=>item.position.y <= superFilaY+3)
     let index = 0
     let removedWood = 1
-    for (let i = 0;i <= amount && index < candidates.length; i+=removedWood && index++) {
+    const totalAmount = candidates.reduce((prev:number,item:DynamicObject)=>prev + (item.size.height||1),0)
+    for (let index = 0; index < candidates.length && amount >0; index++) {
         const candidate = candidates[index];
         if (candidate?.size?.height === undefined || candidate?.size?.height === 1) {
+            removedWood = 1
             delete data.dynamicObjects[candidate.id];
         } else {
-            removedWood = Math.max(randInt(1,Math.min(amount, candidate.size.height||1)),1)
-            candidate.size.height  -=removedWood
+            removedWood = Math.min(amount, candidate.size.height||1)
+            candidate.size.height  =candidate.size.height -removedWood
             if(candidate.size.height ===0) {
                 delete data.dynamicObjects[candidate.id];
             }
 
         }
         result += removedWood
+        amount = amount - removedWood
     }
     return result
     }
