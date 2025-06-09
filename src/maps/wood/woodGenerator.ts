@@ -11,7 +11,6 @@ export function wood_makeInitialState() {
     {
     ...createWood({amount:50,superFilaY:4}),
     ...createWood({amount:50,superFilaY:12}),
-    ...createWood({amount:50,superFilaY:19}),
     }
 
 };

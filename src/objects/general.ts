@@ -1,4 +1,4 @@
-import { DynamicObject, Position } from "@src/lib/interfaces.js";
+import { DynamicObject, Orientation, Position } from "@src/lib/interfaces.js";
 import { volumeMinMax } from "@src/lib/tools/spaceInMap.js";
 import { MapState, world } from "@src/maps/world.js";
 
@@ -38,3 +38,27 @@ export function removeObjectsOutsideMap(mapID:string){
         delete map.dynamicObjects[item.id]
     })
 }
+export function moveObject(mapId:string, entityId:string, speed:number=1, newOrientation?:Orientation){
+        const map:MapState|undefined = world.getMap(mapId)
+        if(!map) return console.log(`no hay mapa ${mapId}`)
+        const entity = map.dynamicObjects[entityId]
+        if(newOrientation) entity.orientation = newOrientation
+        let offset:Position = {x:0,y:0}
+        switch(entity.orientation){
+            case "NW":
+                offset = {x:-speed,y:0}
+            break;
+            case "NE":
+                offset = {x:0,y:-speed}
+            break;
+            case "SW":
+                offset = {x:0,y:+speed}
+            break;
+            case "SE":
+                offset = {x:+speed,y:0}
+            break;
+        }
+        map.dynamicObjects[entityId].position.x += offset.x
+        map.dynamicObjects[entityId].position.y += offset.y
+    
+    }

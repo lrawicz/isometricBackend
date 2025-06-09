@@ -1,6 +1,6 @@
 import { world } from "../world.js";
 import { wood_makeInitialState } from "./woodGenerator.js";
-import { amountOfTypeInMap, removeObjectsOutsideMap } from "@src/objects/general.js";
+import { amountOfTypeInMap, moveObject, removeObjectsOutsideMap } from "@src/objects/general.js";
 import { truckAdmin } from "@src/objects/truck.js";
 import { DynamicObject } from "@src/lib/interfaces.js";
 import { volumeMinMax } from "@src/lib/tools/spaceInMap.js";
@@ -31,12 +31,19 @@ class WoodBehaviour{
         }
       }
       //console.log(`create truck`)
-      truckAdmin.addTruckToMap(mapId,{position:{x:29,y:10},size:{length:4,width:1},hasContainer:false})
+      const newTrack = truckAdmin.addTruck({
+        position:{x:28,y:10},
+        size:{length:4,width:1},
+        info:{speed:3},
+        hasContainer:false,
+        orientation:"NW"
+      })
+      state.dynamicObjects[newTrack.id] = newTrack
     }else{
       Object.values(state.dynamicObjects)
       .filter((item:DynamicObject)=>item.type==="truck")
       .map((truck:DynamicObject)=>{
-        truckAdmin.moveTruck(mapId,truck.id,8)
+        moveObject(mapId,truck.id,truck.info.speed)
         let woodRetired = 0
         
         if(truck.position.x < mapLimits?.yMax/2 && truck.hasContainer ===false){
@@ -50,6 +57,7 @@ class WoodBehaviour{
           } 
           if(woodRetired>0){
             truck.hasContainer = true
+            truck.info.woodAmount=woodRetired
           }
         }
       })
