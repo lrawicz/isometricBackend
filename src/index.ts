@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import express from "express";
 import { mapRouter } from "./routes/map.js";
 import cors, { CorsOptions } from "cors";
+import { world } from './maps/world.js';
 
 // Carga las variables de entorno desde .env al inicio de la aplicación
 dotenv.config();
@@ -38,6 +39,8 @@ const app = express();
 app.use(cors(corsOptionsAll));
 app.use(express.json());
 app.use("/map", mapRouter);
+
+world.allMovement()
 
 app.listen(PORT, () => {
   console.log("allowOrigins:")

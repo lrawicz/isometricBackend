@@ -1,6 +1,6 @@
-import { boat01_MAP_limits } from "../lib/maps/boats/config/map.config.js";
+import { boat01_MAP_limits } from "../maps/boats/config/map.config.js";
 import { DynamicObject } from "../lib/interfaces.js";
-import { generateBoats } from "../lib/maps/boats/boatGenerator.js";
+import { generateBoats } from "../maps/boats/boatsGenerator.js";
 
 // ───────────────── utilidades de apoyo ──────────────────
 function overlap(a: DynamicObject, b: DynamicObject): boolean {

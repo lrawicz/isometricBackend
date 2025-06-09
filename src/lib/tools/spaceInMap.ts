@@ -1,4 +1,5 @@
-import { DynamicObject } from "../interfaces.js";
+import { DynamicObject, Orientation } from "../interfaces.js";
+import { randomOrder_array } from "./dynamicObject.js";
 import { shuffle } from "./mathTools.js";
 
 export interface volumeMinMax{
@@ -22,25 +23,47 @@ export function overlap(a: DynamicObject, b: DynamicObject): boolean {
  * (considerando orientación y tamaño del barco) y sin salir de los límites.
  * Si no hay movimientos legales se queda en su sitio.
  */
-export function tick(state: { dynamicObjects: Record<string, DynamicObject> },mapLimit:volumeMinMax) {
-    const order = Object.values(state.dynamicObjects)
-                        .sort(() => Math.random() - 0.5); // aleatorizar orden
+export function tick(
+  state: { dynamicObjects: Record<string, DynamicObject> },
+  mapLimit:volumeMinMax,
+  vector:("NW"|"NE"|"SE"|"SW")[] = ["NW","NE","SE","SW"],
+  changeVector:boolean = false,
+  minSpeed:number =1 ,
+  maxSpeed:number =1 
+) {
+    
+    const randomOrder =randomOrder_array(state.dynamicObjects)
   
     const taken: DynamicObject[] = [];            // posiciones ya ocupadas tras mover
-  
-  
-    for (const boat of order) {
-      const candidates: Array<[number, number]> = shuffle([
-        [boat.position.x + 1, boat.position.y],  // Mover popa +X
-        [boat.position.x - 1, boat.position.y],  // Mover popa -X
-        [boat.position.x, boat.position.y + 1],  // Mover popa +Y
-        [boat.position.x, boat.position.y - 1]   // Mover popa -Y
-      ]);
+    for (const boat of randomOrder) {
+      
+      let candidates: Array<[number, number,Orientation]> =[]
+        if(vector.includes("NW")){
+          for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
+            candidates.push([boat.position.x - actualSpeed, boat.position.y,"NW"])
+          }
+        }
+        if(vector.includes("NE")){
+          for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
+            candidates.push([boat.position.x , boat.position.y- actualSpeed,"NE"])
+          }
+        }
+        if(vector.includes("SW")){
+          for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
+            candidates.push([boat.position.x , boat.position.y + actualSpeed,"SW"])
+          }
+        }
+        if(vector.includes("SE")){
+          for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
+            candidates.push([boat.position.x + actualSpeed, boat.position.y,"SE" ])
+          }
+        }
+      candidates = shuffle(candidates);
   
       let moved = false;
-      for (const [newSternX, newSternY] of candidates) {
+      for (const [newSternX, newSternY,orientation] of candidates) {
         // Crea un barco temporal con la nueva posición de la popa
-        const testBoatState: DynamicObject = { ...boat, position: { x: newSternX, y: newSternY } };
+        const testBoatState: DynamicObject = { ...boat, position: { x: newSternX, y: newSternY },orientation };
         
         // Calcula el AABB para el barco en la nueva posición
         const boatIsometricVolum = getSpaceOfObjectInMap(testBoatState);
@@ -50,14 +73,16 @@ export function tick(state: { dynamicObjects: Record<string, DynamicObject> },ma
              boatIsometricVolum.xMin >= mapLimit.xMin && boatIsometricVolum.xMax <= mapLimit.xMax  // check X
           && boatIsometricVolum.yMin >= mapLimit.yMin && boatIsometricVolum.yMax <= mapLimit.yMax  // check Y
   
+          
         if (
           inBounds &&
           !taken.some(b => overlap(b, testBoatState)) &&
-          !order.some(otherBoat => otherBoat.id !== boat.id && overlap(otherBoat, testBoatState))
+          !randomOrder.some(otherBoat => otherBoat.id !== boat.id && overlap(otherBoat, testBoatState))
         ) {
           // Actualiza la posición de la popa del barco original
           boat.position.x = newSternX;
           boat.position.y = newSternY;
+          if(changeVector) boat.orientation = orientation;
           moved = true;
           break;
         }

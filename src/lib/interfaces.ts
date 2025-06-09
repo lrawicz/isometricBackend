@@ -1,6 +1,7 @@
 export interface Size {
     length: number;
     width: number;
+    height?:number
 }
 
 export interface Position{

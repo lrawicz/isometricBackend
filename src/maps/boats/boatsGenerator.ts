@@ -1,7 +1,7 @@
-import { randInt } from "../../../lib/tools/mathTools.js";
+import { randInt } from "../../lib/tools/mathTools.js";
 import { boatInfo, boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } from "./config/boat.config.js";
-import { DynamicObject, Size, Orientation } from "../../interfaces.js";
-import { getMapLimitsByEntity, getSpaceOfObjectInMap, overlap, volumeMinMax } from "../../tools/spaceInMap.js";
+import { DynamicObject, Size, Orientation } from "../../lib/interfaces.js";
+import { getMapLimitsByEntity, getSpaceOfObjectInMap, overlap, volumeMinMax } from "../../lib/tools/spaceInMap.js";
 import { boat01_MAP_limits, boat02_MAP_limits } from "./config/map.config.js";
 
 export function boats01_makeInitialState() {
@@ -51,7 +51,7 @@ export function boats02_makeInitialState() {
         size,
         info,
         orientation: orientation,
-        hasContainer:true,
+        hasContainer:Math.random()>0.5,
         type:"boat",
         spriteSelected:"base",
         floorType:"water"
