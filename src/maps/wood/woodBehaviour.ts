@@ -40,9 +40,9 @@ class WoodBehaviour{
         let woodRetired = 0
         
         if(truck.position.x < mapLimits?.yMax/2 && truck.hasContainer ===false){
-          woodRetired = removeWoodFromMap(mapId,20,4)
+          woodRetired = removeWoodFromMap(mapId,15,4)
           if(woodRetired===0){
-            woodRetired = removeWoodFromMap(mapId,20,12)
+            woodRetired = removeWoodFromMap(mapId,15,12)
             if(woodRetired===0) {
               console.log("restockear")
               this.restock = true
