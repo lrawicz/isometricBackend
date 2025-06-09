@@ -1,5 +1,5 @@
-import { DynamicObject } from "@src/lib/interfaces.js"
-import { randInt } from "@src/lib/tools/mathTools.js"
+import { DynamicObject } from "../lib/interfaces.js"
+import { randInt } from "../lib/tools/mathTools.js"
 import { randomUUID } from "crypto"
 
 export function createContainers(

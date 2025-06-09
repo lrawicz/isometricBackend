@@ -1,4 +1,4 @@
-import { DynamicObject, Position } from "@src/lib/interfaces.js";
+import { DynamicObject, Position } from "../lib/interfaces.js";
 
 export function createBoat(boat?:Partial<DynamicObject>){
     const defaultBoat:DynamicObject = {

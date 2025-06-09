@@ -1,9 +1,4 @@
-import { DynamicObject } from "@src/lib/interfaces.js";
-import { MapState, world } from "@src/maps/world.js";
-import { randInt } from "@src/lib/tools/mathTools.js";
-import { randomOrder_array } from "@src/lib/tools/dynamicObject.js";
-import { createWood } from "@src/objects/wood.js";
-import { createContainers } from "@src/objects/containers.js";
+import { createContainers } from "../../objects/containers.js";
 
 export function container_makeInitialState() {
   return { dynamicObjects: 

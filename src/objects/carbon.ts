@@ -1,4 +1,4 @@
-import { Position } from "@src/lib/interfaces.js";
+import { Position } from "../lib/interfaces.js";
 
 function createTruckAtMap(mapId:string,position:Position,length:number){
 

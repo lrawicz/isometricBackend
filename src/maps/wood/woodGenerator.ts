@@ -1,8 +1,5 @@
-import { DynamicObject } from "@src/lib/interfaces.js";
-import { MapState, world } from "@src/maps/world.js";
-import { randInt } from "@src/lib/tools/mathTools.js";
-import { randomOrder_array } from "@src/lib/tools/dynamicObject.js";
-import { createWood } from "@src/objects/wood.js";
+import { DynamicObject } from "../../lib/interfaces.js";
+import { createWood } from "../../objects/wood.js";
 
 //superFilaY:4|12|19
 

@@ -1,6 +1,6 @@
-import { DynamicObject, Orientation, Position } from "@src/lib/interfaces.js";
-import { volumeMinMax } from "@src/lib/tools/spaceInMap.js";
-import { MapState, world } from "@src/maps/world.js";
+import { DynamicObject, Orientation, Position } from "../lib/interfaces.js";
+import { volumeMinMax } from "../lib/tools/spaceInMap.js";
+import { MapState, world } from "../maps/world.js";
 
 export function amountOfTypeInMap(mapID:string, type:string) {
     const map:MapState|undefined =  world.getMap(mapID)

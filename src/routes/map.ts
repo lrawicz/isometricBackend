@@ -1,8 +1,8 @@
 import { Router, Request, Response } from "express";
 import { boats01_makeInitialState,boats02_makeInitialState } from "../maps/boats/boatsGenerator.js";
-import { wood_makeInitialState } from "@src/maps/wood/woodGenerator.js";
-import { world } from "@src/maps/world.js";
-import { container_makeInitialState } from "@src/maps/containers/containersGenerator.js";
+import { wood_makeInitialState } from "../maps/wood/woodGenerator.js";
+import { world } from "../maps/world.js";
+import { container_makeInitialState } from "../maps/containers/containersGenerator.js";
 
 export const mapRouter = Router();
 

@@ -1,10 +1,10 @@
 import { world } from "../world.js";
 import { container_makeInitialState } from "./containersGenerator.js";
-import { moveObject, removeObjectsOutsideMap } from "@src/objects/general.js";
-import { truckAdmin } from "@src/objects/truck.js";
-import { DynamicObject } from "@src/lib/interfaces.js";
-import { createBoat } from "@src/objects/boat.js";
-import { randInt } from "@src/lib/tools/mathTools.js";
+import { moveObject, removeObjectsOutsideMap } from "../../objects/general.js";
+import { truckAdmin } from "../../objects/truck.js";
+import { DynamicObject } from "../../lib/interfaces.js";
+import { createBoat } from "../../objects/boat.js";
+import { randInt } from "../../lib/tools/mathTools.js";
 
 class ContainersBehaviour{
   private static _instance:ContainersBehaviour | null = null;

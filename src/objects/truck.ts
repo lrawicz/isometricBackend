@@ -1,5 +1,5 @@
-import { DynamicObject, Orientation, Position } from "@src/lib/interfaces.js";
-import { MapState, world } from "@src/maps/world.js";
+import { DynamicObject, Orientation, Position } from "../lib/interfaces.js";
+import { MapState, world } from "../maps/world.js";
 import { randomUUID } from "crypto";
 
 class TruckAdmin{

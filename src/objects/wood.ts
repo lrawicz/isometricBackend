@@ -1,8 +1,8 @@
-import { DynamicObject } from "@src/lib/interfaces.js"
-import { randomOrder_array } from "@src/lib/tools/dynamicObject.js"
-import { randInt } from "@src/lib/tools/mathTools.js"
-import { wood_makeInitialState } from "@src/maps/wood/woodGenerator.js"
-import { MapState, world } from "@src/maps/world.js"
+import { DynamicObject } from "../lib/interfaces.js"
+import { randomOrder_array } from "../lib/tools/dynamicObject.js"
+import { randInt } from "../lib/tools/mathTools.js"
+import { wood_makeInitialState } from "../maps/wood/woodGenerator.js"
+import { MapState, world } from "../maps/world.js"
 import { randomUUID } from "crypto"
 
 export function createWood(

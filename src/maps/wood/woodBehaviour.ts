@@ -1,10 +1,10 @@
 import { world } from "../world.js";
 import { wood_makeInitialState } from "./woodGenerator.js";
-import { amountOfTypeInMap, moveObject, removeObjectsOutsideMap } from "@src/objects/general.js";
-import { truckAdmin } from "@src/objects/truck.js";
-import { DynamicObject } from "@src/lib/interfaces.js";
-import { volumeMinMax } from "@src/lib/tools/spaceInMap.js";
-import { createWood, removeWoodFromMap } from "@src/objects/wood.js";
+import { amountOfTypeInMap, moveObject, removeObjectsOutsideMap } from "../../objects/general.js";
+import { truckAdmin } from "../../objects/truck.js";
+import { DynamicObject } from "../../lib/interfaces.js";
+import { volumeMinMax } from "../../lib/tools/spaceInMap.js";
+import { createWood, removeWoodFromMap } from "../../objects/wood.js";
 
 class WoodBehaviour{
   private static _instance:WoodBehaviour | null = null;
@@ -27,7 +27,6 @@ class WoodBehaviour{
         state.dynamicObjects = {
               ...createWood({amount:50,superFilaY:4}),
               ...createWood({amount:50,superFilaY:12}),
-              ...createWood({amount:50,superFilaY:19}),
         }
       }
       //console.log(`create truck`)

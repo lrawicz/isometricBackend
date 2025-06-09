@@ -1,3 +1,5 @@
+import 'module-alias/register.js'; // Importante: debe estar al principio y con .js
+
 import dotenv from 'dotenv';
 import express from "express";
 import { mapRouter } from "./routes/map.js";

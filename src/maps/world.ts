@@ -1,8 +1,8 @@
-import { delay } from "@src/lib/tools/time.js";
+import { delay } from "../lib/tools/time.js";
 import { DynamicObject } from "../lib/interfaces.js";
 import { move_boat01, move_boat02 } from "./boats/boatBehaviour.js";
 import { woodBehaviour } from "./wood/woodBehaviour.js";
-import { volumeMinMax } from "@src/lib/tools/spaceInMap.js";
+import { volumeMinMax } from "../lib/tools/spaceInMap.js";
 import { boat01_MAP_limits, boat02_MAP_limits } from "./boats/config/map.config.js";
 import { wood_MAP_limits } from "./wood/config/map.config.js";
 import { containers_MAP_limits } from "./containers/config/map.config.js";
