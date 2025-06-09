@@ -23,14 +23,14 @@ class WoodBehaviour{
     if(amountOfTypeInMap(mapId,"truck") === 0){
       if(this.restock === true){
         this.restock=false
-        console.log("restockeado")
+        //console.log("restockeado")
         state.dynamicObjects = {
               ...createWood({amount:50,superFilaY:4}),
               ...createWood({amount:50,superFilaY:12}),
               ...createWood({amount:50,superFilaY:19}),
         }
       }
-      console.log(`create truck`)
+      //console.log(`create truck`)
       truckAdmin.addTruckToMap(mapId,{position:{x:29,y:10},size:{length:4,width:1},hasContainer:false})
     }else{
       Object.values(state.dynamicObjects)
@@ -44,7 +44,7 @@ class WoodBehaviour{
           if(woodRetired===0){
             woodRetired = removeWoodFromMap(mapId,15,12)
             if(woodRetired===0) {
-              console.log("restockear")
+              //console.log("restockear")
               this.restock = true
             }
           } 

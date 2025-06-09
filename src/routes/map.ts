@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { boats01_makeInitialState,boats02_makeInitialState } from "../maps/boats/boatsGenerator.js";
 import { wood_makeInitialState } from "@src/maps/wood/woodGenerator.js";
 import { world } from "@src/maps/world.js";
+import { container_makeInitialState } from "@src/maps/containers/containersGenerator.js";
 
 export const mapRouter = Router();
 
@@ -30,8 +31,8 @@ mapRouter.get("/casita", (_req: Request, res: Response) => {
 });
 mapRouter.get("/containers", (_req: Request, res: Response) => {
   const mapId  = "containers";
-  // TO-DO
-  res.json({ mapId, dynamicObjects: {} });
+  const state = world.getOrCreateMap(mapId, container_makeInitialState);
+  res.json({ mapId, dynamicObjects: state.dynamicObjects });
 });
 mapRouter.get("/parking", (_req: Request, res: Response) => {
   const mapId  = "parking";

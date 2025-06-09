@@ -41,10 +41,11 @@ export function createWood(
             spriteSelected:"base",
             hasContainer:true
         }
-        !totalWood.some((savedEntity:DynamicObject)=>{
-            savedEntity.position.x === wood.position.x && savedEntity.position.y === wood.position.y
-        })
-        totalWood.push(wood)
+        if(!totalWood.some((savedEntity:DynamicObject)=>{
+            return savedEntity.position.x === wood.position.x && savedEntity.position.y === wood.position.y
+        })){
+            totalWood.push(wood)
+        }
         if (totalWood.length===data.amount) break
     }
     return Object.fromEntries(totalWood.map(b => [b.id, b]));
