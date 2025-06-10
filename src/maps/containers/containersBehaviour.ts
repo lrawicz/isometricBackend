@@ -28,7 +28,6 @@ class ContainersBehaviour{
     // Crear bote si no existe
       if(!this.boat){
       const boatLength = 4
-      console.log("NO HAY BARCO")
       this.boat = createBoat({
         position:{x:36,y:44 -boatLength},
         size:{length:boatLength,width:1},
@@ -67,8 +66,6 @@ class ContainersBehaviour{
                                    .sort(() => Math.random() - 0.5)
 
         const targetContanerId = this.allContainersIds[0]
-        console.log("targetContanerId")
-        console.log(targetContanerId)
         this.truck= truckAdmin.addTruck({
           position:possibleSpawnLocations[random].position,
           orientation:possibleSpawnLocations[random].orientation,
@@ -83,8 +80,6 @@ class ContainersBehaviour{
         if(this.truck.destiny?.y ===5){
           this.truck.destiny.y = state.dynamicObjects[targetContanerId].position.y +2
         }
-        console.log("CAMION CREADO:")
-        console.log(this.truck)
         state.dynamicObjects[this.truck.id] =this.truck 
       }
       return null
