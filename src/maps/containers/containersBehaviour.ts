@@ -1,6 +1,6 @@
 import { world } from "../world.js";
 import { container_makeInitialState } from "./containersGenerator.js";
-import { moveObject, removeObjectsOutsideMap } from "../../objects/general.js";
+import { moveObjectUsingDestiny, removeObjectsOutsideMap } from "../../objects/general.js";
 import { truckAdmin } from "../../objects/truck.js";
 import { DynamicObject } from "../../lib/interfaces.js";
 import { createBoat } from "../../objects/boat.js";
@@ -10,11 +10,10 @@ import { createContainers } from "../../objects/containers.js";
 class ContainersBehaviour{
   private static _instance:ContainersBehaviour | null = null;
   private boatWaiting:boolean = false
-  private loaded:boolean = false
-  private allContainers:DynamicObject[] = []  
-  private targetContainer:DynamicObject|undefined = undefined
+  private allContainersIds:string[] = []  
   private truck:DynamicObject|undefined = undefined
   private boat:DynamicObject|undefined = undefined
+  private reiterations:{max:number, actual:number} = {max:2,actual:0}
   public static get instance(): ContainersBehaviour {
       if (this._instance === null) this._instance = new ContainersBehaviour();
       return this._instance;
@@ -22,106 +21,130 @@ class ContainersBehaviour{
   tick(){
     const mapId = "containers"
     const state = world.getOrCreateMap(mapId, container_makeInitialState);
-    
-    // Crear bote si no hay
-    if(!this.boat){
-      this.boat = createBoat({position:{x:36,y:35},size:{length:8,width:1}})
+
+    //reinicio
+    if(this.boat && this.boat.position.y<0) this.reset()
+      
+    // Crear bote si no existe
+      if(!this.boat){
+      console.log("NO HAY BARCO")
+      this.boat = createBoat({
+        position:{x:36,y:35},
+        size:{length:4,width:1},
+        destiny:{y:(world.getMapLimits(mapId)?.yMax||20)/2,speed:4}
+      })
       state.dynamicObjects[this.boat.id] = this.boat  
       return null
     }
-    // setear boatLoading si el barco se encuentra a la mitad y loaded = false
-    if(this.boat.position.y<(world.getMapLimits(mapId)?.yMax||20)/2 && this.loaded == false) this.boatWaiting = true
-    
-    //si el barco no esta esperando, que se mueva
-    if(!this.boatWaiting) moveObject(mapId,this.boat.id,3,"NE")
-
-    // si el barco ya esta cargado no espera nada y continua el rumbo
-    if(this.boatWaiting && this.loaded) this.boatWaiting = false
+    moveObjectUsingDestiny(this.boat,false)
+    if(this.boat.destiny?.y === this.boat.position.y){
+      if(this.boat.destiny?.y === (world.getMapLimits(mapId)?.yMax||20)/2) this.boatWaiting = true
+      if (this.boat.destiny?.y ===-8) this.reset()
+    } 
+    if(this.reiterations.actual === this.reiterations.max) {
+      this.boatWaiting = false
+      this.boat.hasContainer=true
+      this.boat.destiny = {y:-8,speed:4}
+    }else{
+    }
 
 
 
     // create truck if needed
     if(!this.truck){
       if(this.boatWaiting ){
+        const truckLength = 3
         const possibleSpawnLocations:Partial<DynamicObject>[] = [
-          // {position:{x:27,y:42},orientation:"NE"},
-          //  {position:{x:27,y:1},orientation:"SW"},
-            {position:{x:1,y:26},orientation:"SE"},
+            {position:{x:27,y:42-truckLength+1},orientation:"NE",destiny:{y:5,speed:4}}, // destiny.y to be changed
+            {position:{x:27,y:1},orientation:"SW",destiny:{y:5,speed:4}}, // destiny.y to be changed
+            {position:{x:1,y:26},orientation:"SE",destiny:{x:28,speed:4}},
         ]
         const random = randInt(0,possibleSpawnLocations.length-1)
-        this.allContainers = Object.values(state.dynamicObjects).filter((item:DynamicObject)=>item.type==="container")
-        const indexRandom  = randInt(0,Object.values(this.allContainers).length-1)
-        const targetContanerId = Object.values(this.allContainers)[indexRandom].id
+        this.allContainersIds = Object.values(state.dynamicObjects)
+                                   .filter((item:DynamicObject)=>item.type==="container")
+                                   .map((item:DynamicObject)=>item.id)
+                                   .sort(() => Math.random() - 0.5)
+
+        const targetContanerId = this.allContainersIds[0]
+        console.log("targetContanerId")
+        console.log(targetContanerId)
         this.truck= truckAdmin.addTruck({
           position:possibleSpawnLocations[random].position,
           orientation:possibleSpawnLocations[random].orientation,
-          size:{length:3,width:1},
+          destiny:possibleSpawnLocations[random].destiny,
+          size:{length:truckLength,width:1},
           hasContainer:false,
           info:{
             containers:[],
             targetContainerId:targetContanerId,
-            targetContainerOriginalPosition:{
-              x:state.dynamicObjects[targetContanerId].position.x,
-              y:state.dynamicObjects[targetContanerId].position.y
-            },
-            speed:3
           }
         })
+        if(this.truck.destiny?.y ===5){
+          this.truck.destiny.y = state.dynamicObjects[targetContanerId].position.y +2
+        }
+        console.log("CAMION CREADO:")
         console.log(this.truck)
         state.dynamicObjects[this.truck.id] =this.truck 
       }
       return null
     }
+    
 
-    if(!this.truck.hasContainer && this.truck.info.targetContainerId){
+    if(this.truck.destiny && this.reiterations.actual < this.reiterations.max){
+    //if(!this.truck.hasContainer && this.truck.info.targetContainerId){
       //llegar a la ruta principal
-      if([26,25,24].includes(this.truck.position.y) && this.truck.position.x<=26 && this.truck.position.x>=0 ){
-        moveObject(mapId,this.truck.id,this.truck.info.speed,"SE")
-        return null
-      }
+      moveObjectUsingDestiny(this.truck,true)
+      let checkDestiny = 0
+      if(this.truck.position.y === this.truck.destiny?.y){
+        checkDestiny ++
 
-      //moverse en el eje Y
-      if([27,28,29,30,31].includes(this.truck.position.x) && this.truck.info.targetContainerOriginalPosition.y+2!==this.truck.position.y){
-        this.truck.orientation = this.truck.info.targetContainerOriginalPosition.y+2<this.truck.position.y?"NE":"SW"
-        let YDistance = Math.min(
-          Math.abs(
-            this.truck.info.targetContainerOriginalPosition.y+2-this.truck.position.y
-          ),this.truck.info.speed)
-          moveObject(mapId,this.truck.id,YDistance)
-          return null
-      }
-
-      if(this.truck.info.targetContainerOriginalPosition.y===this.truck.position.y-2 && this.truck.info.targetContainerOriginalPosition.x!==this.truck.position.x){
-        this.truck.orientation = "NW"
-        const XDistance = Math.min(
-          Math.abs(
-            this.truck.info.targetContainerOriginalPosition.x-this.truck.position.x
-          ),this.truck.info.speed)
-        moveObject(mapId,this.truck.id,XDistance)
-
-        return null
-      }
-
-      if(this.truck.info.targetContainerOriginalPosition.x===this.truck.position.x){
-        this.truck.orientation = "SE"
-        let sprite:string= state.dynamicObjects[this.truck.info.targetContainerId].spriteSelected
-        if(sprite ==="long1") {
-          this.truck.info.containers.push(state.dynamicObjects[this.truck.info.targetContainerId].info[0])
-          delete state.dynamicObjects[this.truck.info.targetContainerId]
+        delete this.truck.destiny.y
+        let newPosition:number = 0
+        
+        //Buscar el container en eje X
+        if(!this.truck.hasContainer && this.truck.info.targetContainerId){
+          newPosition=state.dynamicObjects[this.truck.info.targetContainerId].position.x-1
         }
-        if(sprite ==="long2") {
-          state.dynamicObjects[this.truck.info.targetContainerId].spriteSelected = "long1"
+
+        //Ir al barco en eje X
+        if(this.truck.hasContainer){
+          newPosition =35 - this.truck.size.length
         }
-        if(sprite ==="long3") {
-          state.dynamicObjects[this.truck.info.targetContainerId].spriteSelected = "long2"
-        }
-        this.truck.hasContainer = true
-        return null
+        this.truck.destiny.x = newPosition
       }
+      if(this.truck.position.x === this.truck.destiny?.x){
+        checkDestiny ++
+        delete this.truck.destiny.x
+        let newPosition:number = 0
+        // ir al container en eje Y
+        if(!this.truck.hasContainer && this.truck.info.targetContainerId){
+          newPosition=state.dynamicObjects[this.truck.info.targetContainerId].position.y +2
+        }
+        // ir al barco en eje Y
+        if(this.truck.hasContainer){
+          newPosition =this.boat.position.y+ this.boat.size.length/2
+        }
+        this.truck.destiny.y = newPosition
+      }
+      if(checkDestiny ===2) {
+        if(!this.truck.hasContainer){
+          this.truck.hasContainer = true
+          const containerId = this.truck.info.targetContainerId
+          this.allContainersIds.shift()
+          delete state.dynamicObjects[containerId]
+        }else{
+          this.reiterations.actual ++
+          this.truck.hasContainer = false
+          this.truck.info.targetContainerId = this.allContainersIds[0]
+        }
+        
+        //this.truck.destiny = {x:28,speed:2}
+      }
+      //return true
     }
-    if(this.truck.hasContainer){
-      this.reset()
-    }
+    // if(this.truck.hasContainer){
+    //   this.reset()
+    // }
 
     removeObjectsOutsideMap(mapId)
   }
@@ -138,12 +161,12 @@ class ContainersBehaviour{
     }
     this.boatWaiting = false
     state.dynamicObjects = {
-          ...createContainers({amount:50,superFilaY:4+4*0,maxRelativeY:2}),
-          ...createContainers({amount:50,superFilaY:4+4*1,maxRelativeY:2}),
-          ...createContainers({amount:50,superFilaY:4+4*2,maxRelativeY:2}),
-          ...createContainers({amount:50,superFilaY:4+4*3,maxRelativeY:2}),
-          ...createContainers({amount:50,superFilaY:29+4*0,maxRelativeY:2}),
-          ...createContainers({amount:50,superFilaY:29+4*1,maxRelativeY:2})
+          ...createContainers({amount:8,superFilaY:4+4*0,maxRelativeY:2}),
+          ...createContainers({amount:8,superFilaY:4+4*1,maxRelativeY:2}),
+          ...createContainers({amount:8,superFilaY:4+4*2,maxRelativeY:2}),
+          ...createContainers({amount:8,superFilaY:4+4*3,maxRelativeY:2}),
+          ...createContainers({amount:8,superFilaY:29+4*0,maxRelativeY:2}),
+          ...createContainers({amount:8,superFilaY:29+4*1,maxRelativeY:2})
         }
   }
 }

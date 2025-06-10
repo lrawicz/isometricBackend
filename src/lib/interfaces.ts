@@ -20,5 +20,7 @@ export interface DynamicObject {
   type:string
   hasContainer?:boolean
   info:Record<string,any>,
+  status?:any,
+  destiny?:{speed:number,x?:number,y?:number},
   floorType:"ground"|"water"
 }

@@ -38,6 +38,47 @@ export function removeObjectsOutsideMap(mapID:string){
         delete map.dynamicObjects[item.id]
     })
 }
+export function moveObjectUsingDestiny(entity:DynamicObject,changeOrientationSprite?:boolean){
+        if(!entity.destiny){
+            console.log("no hay destino")
+            return false
+        }
+        if(!entity.destiny.x && !entity.destiny.y) return false
+        let orientationToUse:Orientation|null = null
+        // = newOrientation||entity.orientation
+
+        let speed:number = 0
+        if(entity.destiny.x !== undefined ){
+            speed = Math.min(Math.abs(entity.position.x-(entity.destiny?.x||0)),entity.destiny.speed)
+            if(entity.destiny.x>entity.position.x) orientationToUse="SE"
+            if(entity.destiny.x<entity.position.x) orientationToUse="NW"
+        }
+        if(entity.destiny.y !== undefined ){
+            speed = Math.min(Math.abs(entity.position.y-(entity.destiny?.y||0)),entity.destiny.speed)
+            if(entity.destiny.y<entity.position.y) orientationToUse="NE"
+            if(entity.destiny.y>entity.position.y) orientationToUse="SW"
+      }
+      if(!orientationToUse) return null
+      if(changeOrientationSprite) entity.orientation = orientationToUse
+      let offset:Position = {x:0,y:0}
+      switch(orientationToUse){
+          case "NW":
+              offset = {x:-speed,y:0}
+          break;
+          case "NE":
+              offset = {x:0,y:-speed}
+          break;
+          case "SW":
+              offset = {x:0,y:+speed}
+          break;
+          case "SE":
+              offset = {x:+speed,y:0}
+          break;
+      }
+      entity.position.x += offset.x
+      entity.position.y += offset.y
+  
+}
 export function moveObject(mapId:string, entityId:string, speed:number=1, newOrientation?:Orientation){
         const map:MapState|undefined = world.getMap(mapId)
         if(!map) return console.log(`no hay mapa ${mapId}`)
@@ -62,3 +103,28 @@ export function moveObject(mapId:string, entityId:string, speed:number=1, newOri
         map.dynamicObjects[entityId].position.y += offset.y
     
     }
+
+export function moveObject2(entity:DynamicObject, speed:number=1, newOrientation?:Orientation,changeOrientationSprite?:boolean){
+    if(newOrientation) entity.orientation = newOrientation
+
+    const orientationToUse = newOrientation||entity.orientation
+    if(changeOrientationSprite) entity.orientation = orientationToUse
+    let offset:Position = {x:0,y:0}
+    switch(orientationToUse){
+        case "NW":
+            offset = {x:-speed,y:0}
+        break;
+        case "NE":
+            offset = {x:0,y:-speed}
+        break;
+        case "SW":
+            offset = {x:0,y:+speed}
+        break;
+        case "SE":
+            offset = {x:+speed,y:0}
+        break;
+    }
+    entity.position.x += offset.x
+    entity.position.y += offset.y
+
+}
