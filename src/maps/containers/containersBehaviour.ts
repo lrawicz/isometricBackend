@@ -27,10 +27,11 @@ class ContainersBehaviour{
       
     // Crear bote si no existe
       if(!this.boat){
+      const boatLength = 4
       console.log("NO HAY BARCO")
       this.boat = createBoat({
-        position:{x:36,y:35},
-        size:{length:4,width:1},
+        position:{x:36,y:44 -boatLength},
+        size:{length:boatLength,width:1},
         destiny:{y:(world.getMapLimits(mapId)?.yMax||20)/2,speed:4}
       })
       state.dynamicObjects[this.boat.id] = this.boat  
@@ -168,6 +169,10 @@ class ContainersBehaviour{
           ...createContainers({amount:8,superFilaY:29+4*0,maxRelativeY:2}),
           ...createContainers({amount:8,superFilaY:29+4*1,maxRelativeY:2})
         }
+    this.reiterations={
+      actual:0,
+      max:2
+    }
   }
 }
 
