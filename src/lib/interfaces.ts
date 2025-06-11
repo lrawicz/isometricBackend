@@ -7,6 +7,7 @@ export interface Size {
 export interface Position{
   x:number,
   y:number
+  superZ?:number
 }  
 
 export type Orientation = "NW"|"NE"|"SE"|"SW"
@@ -22,5 +23,6 @@ export interface DynamicObject {
   info:Record<string,any>,
   status?:any,
   destiny?:{speed:number,x?:number,y?:number},
-  floorType:"ground"|"water"
+  floorType:"ground"|"water",
+  nonInteractive?:boolean
 }
