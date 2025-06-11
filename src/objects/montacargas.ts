@@ -24,7 +24,7 @@ class MontacargasAdmin{
             info:{},
             orientation:"SE",
             position:{x:0,y:0},
-            size:{length:2,width:2,height:3},
+            size:{length:1,width:2,height:3},
             type:"montacargas",
             spriteSelected:"base",
         }
@@ -34,7 +34,7 @@ class MontacargasAdmin{
             info:{},
             orientation:"SE",
             position:{x:0,y:0},
-            size:{length:2,width:2,height:3},
+            size:{length:1,width:2,height:3},
             type:"montacargas",
             nonInteractive:true,
             spriteSelected:"base",
