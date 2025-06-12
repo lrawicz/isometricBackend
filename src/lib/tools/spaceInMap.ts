@@ -94,7 +94,7 @@ export function tick(
   
 
   }
-export function getSpaceOfObjectInMap(entity:Pick<DynamicObject,"position"|"size"|"orientation">):volumeMinMax{
+export function getSpaceOfObjectInMap(entity:Pick<DynamicObject,"positionFromServer"|"size"|"orientation">):volumeMinMax{
     let xMin:number,xMax:number,yMin:number,yMax:number
     switch(entity.orientation){
       case "NW":
