@@ -31,7 +31,7 @@ class WoodBehaviour{
       }
       //console.log(`create truck`)
       const newTrack = truckAdmin.addTruck({
-        position:{x:28,y:10},
+        positionFromServer:{x:28,y:10},
         size:{length:4,width:1},
         info:{speed:3},
         hasContainer:false,
@@ -45,7 +45,7 @@ class WoodBehaviour{
         moveObject(mapId,truck.id,truck.info.speed)
         let woodRetired = 0
         
-        if(truck.position.x < mapLimits?.yMax/2 && truck.hasContainer ===false){
+        if(truck.positionFromServer.x < mapLimits?.yMax/2 && truck.hasContainer ===false){
           woodRetired = removeWoodFromMap(mapId,15,4)
           if(woodRetired===0){
             woodRetired = removeWoodFromMap(mapId,15,12)
