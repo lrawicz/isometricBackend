@@ -25,7 +25,7 @@ function createTrucks(amount:number){
         id:"camion",
         info:{},
         orientation:"NW",
-        position:{x:30,y:16},
+        positionFromServer:{x:30,y:16},
         size:{length:1,width:1},
         type:"truck",
         spriteSelected:"base",

@@ -4,11 +4,11 @@ import { generateBoats } from "../maps/boats/boatsGenerator.js";
 
 // ───────────────── utilidades de apoyo ──────────────────
 function overlap(a: DynamicObject, b: DynamicObject): boolean {
-  const ax2 = a.position.x + a.size.width  - 1;
-  const ay2 = a.position.y + a.size.length - 1;
-  const bx2 = b.position.x + b.size.width  - 1;
-  const by2 = b.position.y + b.size.length - 1;
-  return a.position.x <= bx2 && b.position.x <= ax2 && a.position.y <= by2 && b.position.y <= ay2;
+  const ax2 = a.positionFromServer.x + a.size.width  - 1;
+  const ay2 = a.positionFromServer.y + a.size.length - 1;
+  const bx2 = b.positionFromServer.x + b.size.width  - 1;
+  const by2 = b.positionFromServer.y + b.size.length - 1;
+  return a.positionFromServer.x <= bx2 && b.positionFromServer.x <= ax2 && a.positionFromServer.y <= by2 && b.positionFromServer.y <= ay2;
 }
 
 // ────────────────────────── tests ───────────────────────
@@ -38,10 +38,10 @@ describe("generateBoats()", () => {
     for (let i = 0; i < RUNS; i++) {
       const boats = Object.values(generateBoats(10,boat01_MAP_limits));
       for (const boat of boats) {
-        expect(boat.position.x).toBeGreaterThanOrEqual(0);
-        expect(boat.position.y).toBeGreaterThanOrEqual(0);
-        expect(boat.position.x + boat.size.width  - 1).toBeLessThan(40); // MAP_W
-        expect(boat.position.y + boat.size.length - 1).toBeLessThan(40); // MAP_H
+        expect(boat.positionFromServer.x).toBeGreaterThanOrEqual(0);
+        expect(boat.positionFromServer.y).toBeGreaterThanOrEqual(0);
+        expect(boat.positionFromServer.x + boat.size.width  - 1).toBeLessThan(40); // MAP_W
+        expect(boat.positionFromServer.y + boat.size.length - 1).toBeLessThan(40); // MAP_H
       }
     }
   });

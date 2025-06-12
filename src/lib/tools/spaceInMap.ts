@@ -40,22 +40,22 @@ export function tick(
       let candidates: Array<[number, number,Orientation]> =[]
         if(vector.includes("NW")){
           for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
-            candidates.push([boat.position.x - actualSpeed, boat.position.y,"NW"])
+            candidates.push([boat.positionFromServer.x - actualSpeed, boat.positionFromServer.y,"NW"])
           }
         }
         if(vector.includes("NE")){
           for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
-            candidates.push([boat.position.x , boat.position.y- actualSpeed,"NE"])
+            candidates.push([boat.positionFromServer.x , boat.positionFromServer.y- actualSpeed,"NE"])
           }
         }
         if(vector.includes("SW")){
           for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
-            candidates.push([boat.position.x , boat.position.y + actualSpeed,"SW"])
+            candidates.push([boat.positionFromServer.x , boat.positionFromServer.y + actualSpeed,"SW"])
           }
         }
         if(vector.includes("SE")){
           for (let actualSpeed = minSpeed; actualSpeed <= maxSpeed; actualSpeed++) {
-            candidates.push([boat.position.x + actualSpeed, boat.position.y,"SE" ])
+            candidates.push([boat.positionFromServer.x + actualSpeed, boat.positionFromServer.y,"SE" ])
           }
         }
       candidates = shuffle(candidates);
@@ -63,7 +63,7 @@ export function tick(
       let moved = false;
       for (const [newSternX, newSternY,orientation] of candidates) {
         // Crea un barco temporal con la nueva posición de la popa
-        const testBoatState: DynamicObject = { ...boat, position: { x: newSternX, y: newSternY },orientation };
+        const testBoatState: DynamicObject = { ...boat, positionFromServer: { x: newSternX, y: newSternY },orientation };
         
         // Calcula el AABB para el barco en la nueva posición
         const boatIsometricVolum = getSpaceOfObjectInMap(testBoatState);
@@ -80,8 +80,8 @@ export function tick(
           !randomOrder.some(otherBoat => otherBoat.id !== boat.id && overlap(otherBoat, testBoatState))
         ) {
           // Actualiza la posición de la popa del barco original
-          boat.position.x = newSternX;
-          boat.position.y = newSternY;
+          boat.positionFromServer.x = newSternX;
+          boat.positionFromServer.y = newSternY;
           if(changeVector) boat.orientation = orientation;
           moved = true;
           break;
@@ -94,32 +94,32 @@ export function tick(
   
 
   }
-export function getSpaceOfObjectInMap(entity:Pick<DynamicObject,"position"|"size"|"orientation">):volumeMinMax{
+export function getSpaceOfObjectInMap(entity:Pick<DynamicObject,"positionFromServer"|"size"|"orientation">):volumeMinMax{
     let xMin:number,xMax:number,yMin:number,yMax:number
     switch(entity.orientation){
       case "NW":
-        xMin = entity.position.x ;
-        xMax = entity.position.x + (entity.size.length  - 1)
-        yMin = entity.position.y 
-        yMax = entity.position.y + (entity.size.width  - 1)
+        xMin = entity.positionFromServer.x ;
+        xMax = entity.positionFromServer.x + (entity.size.length  - 1)
+        yMin = entity.positionFromServer.y 
+        yMax = entity.positionFromServer.y + (entity.size.width  - 1)
         break;
       case "NE":
-        xMin = entity.position.x ;
-        xMax = entity.position.x + (entity.size.width  - 1)
-        yMin = entity.position.y ;
-        yMax = entity.position.y + (entity.size.length  - 1)
+        xMin = entity.positionFromServer.x ;
+        xMax = entity.positionFromServer.x + (entity.size.width  - 1)
+        yMin = entity.positionFromServer.y ;
+        yMax = entity.positionFromServer.y + (entity.size.length  - 1)
         break;
       case "SE":
-        xMin = entity.position.x 
-        xMax = entity.position.x + (entity.size.length  - 1);
-        yMin = entity.position.y 
-        yMax = entity.position.y + (entity.size.width  - 1);
+        xMin = entity.positionFromServer.x 
+        xMax = entity.positionFromServer.x + (entity.size.length  - 1);
+        yMin = entity.positionFromServer.y 
+        yMax = entity.positionFromServer.y + (entity.size.width  - 1);
         break;
       case "SW":
-        xMin = entity.position.x 
-        xMax = entity.position.x + (entity.size.width  - 1);
-        yMin = entity.position.y 
-        yMax = entity.position.y + (entity.size.length  - 1);
+        xMin = entity.positionFromServer.x 
+        xMax = entity.positionFromServer.x + (entity.size.width  - 1);
+        yMin = entity.positionFromServer.y 
+        yMax = entity.positionFromServer.y + (entity.size.length  - 1);
         break;
     }
     return {

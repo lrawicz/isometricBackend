@@ -22,7 +22,7 @@ class TruckAdmin{
             id:`truck-${randomUUID()}`,
             info:{},
             orientation:"NW",
-            position:{x:0,y:0},
+            positionFromServer:{x:0,y:0},
             size:{length:1,width:1},
             type:"truck",
             spriteSelected:"base",

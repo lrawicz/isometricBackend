@@ -34,7 +34,7 @@ export function createContainers(
             id:`container-${randomUUID()}`,
             info:{containers:containerInfo},
             orientation:"SE",
-            position:{x,y},
+            positionFromServer:{x,y},
             size:{length:1,width:1},
             type:"container",
             spriteSelected:`long${subAmount}`,
@@ -42,7 +42,7 @@ export function createContainers(
         }
         
         if(!totalContainers.some((savedEntity:DynamicObject)=>{
-            return savedEntity.position.x === container.position.x && savedEntity.position.y === container.position.y
+            return savedEntity.positionFromServer.x === container.positionFromServer.x && savedEntity.positionFromServer.y === container.positionFromServer.y
         })){
             totalContainers.push(container)
         }

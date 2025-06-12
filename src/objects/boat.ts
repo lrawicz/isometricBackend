@@ -6,7 +6,7 @@ export function createBoat(boat?:Partial<DynamicObject>){
         id:"boat",
         info:{},
         orientation:"NE",
-        position:{x:0,y:0},
+        positionFromServer:{x:0,y:0},
         size:{length:4,width:1},
         type:"boat",
         spriteSelected:"base",

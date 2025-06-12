@@ -35,14 +35,14 @@ export function createWood(
             id:`wood-${randomUUID()}`,
             info:{},
             orientation:"SE",
-            position:{x,y:y},
+            positionFromServer:{x,y:y},
             size:{length:1,width:1,height},
             type:"wood",
             spriteSelected:"base",
             hasContainer:true
         }
         if(!totalWood.some((savedEntity:DynamicObject)=>{
-            return savedEntity.position.x === wood.position.x && savedEntity.position.y === wood.position.y
+            return savedEntity.positionFromServer.x === wood.positionFromServer.x && savedEntity.positionFromServer.y === wood.positionFromServer.y
         })){
             totalWood.push(wood)
         }
@@ -62,8 +62,8 @@ export function removeWoodFromMap(mapId:string="wood", amount:number=5,superFila
 
     const candidates = randomOrder_array(data.dynamicObjects)
                         .filter((item:DynamicObject)=>item.type==="wood")
-                        .filter((item:DynamicObject)=>item.position.y >= superFilaY)
-                        .filter((item:DynamicObject)=>item.position.y <= superFilaY+3)
+                        .filter((item:DynamicObject)=>item.positionFromServer.y >= superFilaY)
+                        .filter((item:DynamicObject)=>item.positionFromServer.y <= superFilaY+3)
     let index = 0
     let removedWood = 1
     const totalAmount = candidates.reduce((prev:number,item:DynamicObject)=>prev + (item.size.height||1),0)

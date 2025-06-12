@@ -23,13 +23,13 @@ class ContainersBehaviour{
     const state = world.getOrCreateMap(mapId, container_makeInitialState);
 
     //reinicio
-    if(this.boat && this.boat.position.y<0) this.reset()
+    if(this.boat && this.boat.positionFromServer.y<0) this.reset()
       
     // Crear bote si no existe
       if(!this.boat){
       const boatLength = 4
       this.boat = createBoat({
-        position:{x:36,y:44 -boatLength},
+        positionFromServer:{x:36,y:44 -boatLength},
         size:{length:boatLength,width:1},
         destiny:{y:(world.getMapLimits(mapId)?.yMax||20)/2,speed:4}
       })
@@ -37,7 +37,7 @@ class ContainersBehaviour{
       return null
     }
     moveObjectUsingDestiny(this.boat,false)
-    if(this.boat.destiny?.y === this.boat.position.y){
+    if(this.boat.destiny?.y === this.boat.positionFromServer.y){
       if(this.boat.destiny?.y === (world.getMapLimits(mapId)?.yMax||20)/2) this.boatWaiting = true
       if (this.boat.destiny?.y ===-8) this.reset()
     } 
@@ -55,9 +55,9 @@ class ContainersBehaviour{
       if(this.boatWaiting ){
         const truckLength = 3
         const possibleSpawnLocations:Partial<DynamicObject>[] = [
-            {position:{x:27,y:42-truckLength+1},orientation:"NE",destiny:{y:5,speed:4}}, // destiny.y to be changed
-            {position:{x:27,y:1},orientation:"SW",destiny:{y:5,speed:4}}, // destiny.y to be changed
-            {position:{x:1,y:26},orientation:"SE",destiny:{x:28,speed:4}},
+            {positionFromServer:{x:27,y:42-truckLength+1},orientation:"NE",destiny:{y:5,speed:4}}, // destiny.y to be changed
+            {positionFromServer:{x:27,y:1},orientation:"SW",destiny:{y:5,speed:4}}, // destiny.y to be changed
+            {positionFromServer:{x:1,y:26},orientation:"SE",destiny:{x:28,speed:4}},
         ]
         const random = randInt(0,possibleSpawnLocations.length-1)
         this.allContainersIds = Object.values(state.dynamicObjects)
@@ -67,7 +67,7 @@ class ContainersBehaviour{
 
         const targetContanerId = this.allContainersIds[0]
         this.truck= truckAdmin.addTruck({
-          position:possibleSpawnLocations[random].position,
+          positionFromServer:possibleSpawnLocations[random].positionFromServer,
           orientation:possibleSpawnLocations[random].orientation,
           destiny:possibleSpawnLocations[random].destiny,
           size:{length:truckLength,width:1},
@@ -78,7 +78,7 @@ class ContainersBehaviour{
           }
         })
         if(this.truck.destiny?.y ===5){
-          this.truck.destiny.y = state.dynamicObjects[targetContanerId].position.y +2
+          this.truck.destiny.y = state.dynamicObjects[targetContanerId].positionFromServer.y +2
         }
         state.dynamicObjects[this.truck.id] =this.truck 
       }
@@ -91,7 +91,7 @@ class ContainersBehaviour{
       //llegar a la ruta principal
       moveObjectUsingDestiny(this.truck,true)
       let checkDestiny = 0
-      if(this.truck.position.y === this.truck.destiny?.y){
+      if(this.truck.positionFromServer.y === this.truck.destiny?.y){
         checkDestiny ++
 
         delete this.truck.destiny.y
@@ -99,7 +99,7 @@ class ContainersBehaviour{
         
         //Buscar el container en eje X
         if(!this.truck.hasContainer && this.truck.info.targetContainerId){
-          newPosition=state.dynamicObjects[this.truck.info.targetContainerId].position.x-1
+          newPosition=state.dynamicObjects[this.truck.info.targetContainerId].positionFromServer.x-1
         }
 
         //Ir al barco en eje X
@@ -108,17 +108,17 @@ class ContainersBehaviour{
         }
         this.truck.destiny.x = newPosition
       }
-      if(this.truck.position.x === this.truck.destiny?.x){
+      if(this.truck.positionFromServer.x === this.truck.destiny?.x){
         checkDestiny ++
         delete this.truck.destiny.x
         let newPosition:number = 0
         // ir al container en eje Y
         if(!this.truck.hasContainer && this.truck.info.targetContainerId){
-          newPosition=state.dynamicObjects[this.truck.info.targetContainerId].position.y +2
+          newPosition=state.dynamicObjects[this.truck.info.targetContainerId].positionFromServer.y +2
         }
         // ir al barco en eje Y
         if(this.truck.hasContainer){
-          newPosition =this.boat.position.y+ this.boat.size.length/2
+          newPosition =this.boat.positionFromServer.y+ this.boat.size.length/2
         }
         this.truck.destiny.y = newPosition
       }

@@ -47,7 +47,7 @@ export function boats02_makeInitialState() {
       }
       const candidate: DynamicObject = { 
         id: `dynamincObject-${dynamicObjects.length}`, 
-        position:{x, y}, 
+        positionFromServer:{x, y}, 
         size,
         info,
         orientation: orientation,
