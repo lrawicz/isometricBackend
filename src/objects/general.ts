@@ -18,21 +18,21 @@ export function removeObjectsOutsideMap(mapID:string){
         let offset:Position = {x:0,y:0}
         switch(item.orientation){
             case "NW":
-                offset = {x:item.size.length,y:item.size.width}
+                offset = {x:item.size.length-1,y:item.size.width-1}
             break
             case "NE":
-                offset = {x:item.size.width,y:item.size.length}
+                offset = {x:item.size.width-1,y:item.size.length-1}
             break
             case "SW":
-                offset = {x:item.size.length,y:item.size.width}
+                offset = {x:item.size.length-1,y:item.size.width-1}
             break
             case "SE":
-                offset = {x:item.size.width,y:item.size.length}
+                offset = {x:item.size.width-1,y:item.size.length-1}
             break
         }
-        return  item.positionFromServer.x  < mapLimits.xMin || 
+        return  item.positionFromServer.x + offset.x  < mapLimits.xMin || 
                 item.positionFromServer.x + offset.x> mapLimits.xMax  ||
-                item.positionFromServer.y < mapLimits.yMin || 
+                item.positionFromServer.y + offset.y < mapLimits.yMin || 
                 item.positionFromServer.y + offset.y > mapLimits.yMax  
 
     }).map((item:DynamicObject)=>{

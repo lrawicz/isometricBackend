@@ -1,4 +1,4 @@
-import { world } from "../world.js";
+import { MapState, world } from "../world.js";
 import { wood_makeInitialState } from "./woodGenerator.js";
 import { amountOfTypeInMap, moveObject, removeObjectsOutsideMap } from "../../objects/general.js";
 import { truckAdmin } from "../../objects/truck.js";
@@ -8,52 +8,56 @@ import { createWood, removeWoodFromMap } from "../../objects/wood.js";
 
 class WoodBehaviour{
   private static _instance:WoodBehaviour | null = null;
-  private restock:boolean = false
+  //map
+  mapId:string = "wood"
+  state:MapState|undefined = undefined
+  mapLimits:volumeMinMax|undefined
+  
+  //objects
+  truck:DynamicObject|undefined = undefined
+
+  //extras
+  needRestart:boolean = false
+
   public static get instance(): WoodBehaviour {
       if (this._instance === null) this._instance = new WoodBehaviour();
       return this._instance;
   }
   tick(){
-    const mapId = "wood"
-    const state = world.getOrCreateMap(mapId, wood_makeInitialState);
-    if(!state) return console.log(`no hay mapa ${mapId}`)
-    const mapLimits:volumeMinMax|undefined = world.getMapLimits(mapId)
-    if(!mapLimits) return console.log(`no hay limite de mapa ${mapId}`)
-  
-    if(amountOfTypeInMap(mapId,"truck") === 0){
-      if(this.restock === true){
-        this.restock=false
-        //console.log("restockeado")
-        state.dynamicObjects = {
+    this.mapLimits = world.getMapLimits(this.mapId)
+    this.state = world.getOrCreateMap(this.mapId, wood_makeInitialState);
+    if(!this.state) return console.log(`no hay mapa ${this.mapId}`)
+    if(!this.mapLimits) return console.log(`no hay limite de mapa ${this.mapId}`)
+    if(amountOfTypeInMap(this.mapId,"truck") === 0){
+      if(this.needRestart === true){
+        this.needRestart=false
+        this.truck = undefined
+        this.state.dynamicObjects = {
               ...createWood({amount:50,superFilaY:4}),
               ...createWood({amount:50,superFilaY:12}),
         }
       }
-      //console.log(`create truck`)
-      const newTrack = truckAdmin.addTruck({
+      this.truck = truckAdmin.addTruck({
         positionFromServer:{x:28,y:10},
         size:{length:4,width:1},
         info:{speed:3},
         hasContainer:false,
         orientation:"NW"
       })
-      state.dynamicObjects[newTrack.id] = newTrack
+      this.state.dynamicObjects[this.truck.id] = this.truck
     }else{
-      Object.values(state.dynamicObjects)
-      .filter((item:DynamicObject)=>item.type==="truck")
-      .map((truck:DynamicObject)=>{
-        moveObject(mapId,truck.id,truck.info.speed)
-        let woodRetired = 0
+      Object.values(this.state.dynamicObjects)
+        .filter((item:DynamicObject)=>item.type==="truck")
+        .map((truck:DynamicObject)=>{
+          moveObject(this.mapId||"",truck.id,truck.info.speed)
+          let woodRetired = 0
         
-        if(truck.positionFromServer.x < mapLimits?.yMax/2 && truck.hasContainer ===false){
-          woodRetired = removeWoodFromMap(mapId,15,4)
-          if(woodRetired===0){
-            woodRetired = removeWoodFromMap(mapId,15,12)
-            if(woodRetired===0) {
-              //console.log("restockear")
-              this.restock = true
-            }
-          } 
+          if(truck.positionFromServer.x < (this.mapLimits?.yMax||0)/2 && truck.hasContainer ===false){
+            woodRetired = removeWoodFromMap(this.mapId,15,4)
+            if(woodRetired===0){
+              woodRetired = removeWoodFromMap(this.mapId,15,12)
+              if(woodRetired===0) this.needRestart = true
+            } 
           if(woodRetired>0){
             truck.hasContainer = true
             truck.info.woodAmount=woodRetired
@@ -61,7 +65,7 @@ class WoodBehaviour{
         }
       })
     }
-    removeObjectsOutsideMap(mapId)
+    removeObjectsOutsideMap(this.mapId)
   }
 }
 
