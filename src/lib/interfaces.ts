@@ -14,7 +14,7 @@ export type Orientation = "NW"|"NE"|"SE"|"SW"
 export interface DynamicObject {
   id: string;
   size: Size;
-  position:Position
+  positionFromServer:Position
   orientation:Orientation
   spriteSelected:string
   type:string

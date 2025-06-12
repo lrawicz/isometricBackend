@@ -29,10 +29,10 @@ export function removeObjectsOutsideMap(mapID:string){
                 offset = {x:item.size.width,y:item.size.length}
             break
         }
-        return  item.position.x - offset.x < mapLimits.xMin || 
-                item.position.x > mapLimits.xMax  ||
-                item.position.y - offset.y < mapLimits.yMin || 
-                item.position.y > mapLimits.yMax  
+        return  item.positionFromServer.x - offset.x < mapLimits.xMin || 
+                item.positionFromServer.x > mapLimits.xMax  ||
+                item.positionFromServer.y - offset.y < mapLimits.yMin || 
+                item.positionFromServer.y > mapLimits.yMax  
 
     }).map((item:DynamicObject)=>{
         delete map.dynamicObjects[item.id]
@@ -49,14 +49,14 @@ export function moveObjectUsingDestiny(entity:DynamicObject,changeOrientationSpr
 
         let speed:number = 0
         if(entity.destiny.x !== undefined ){
-            speed = Math.min(Math.abs(entity.position.x-(entity.destiny?.x||0)),entity.destiny.speed)
-            if(entity.destiny.x>entity.position.x) orientationToUse="SE"
-            if(entity.destiny.x<entity.position.x) orientationToUse="NW"
+            speed = Math.min(Math.abs(entity.positionFromServer.x-(entity.destiny?.x||0)),entity.destiny.speed)
+            if(entity.destiny.x>entity.positionFromServer.x) orientationToUse="SE"
+            if(entity.destiny.x<entity.positionFromServer.x) orientationToUse="NW"
         }
         if(entity.destiny.y !== undefined ){
-            speed = Math.min(Math.abs(entity.position.y-(entity.destiny?.y||0)),entity.destiny.speed)
-            if(entity.destiny.y<entity.position.y) orientationToUse="NE"
-            if(entity.destiny.y>entity.position.y) orientationToUse="SW"
+            speed = Math.min(Math.abs(entity.positionFromServer.y-(entity.destiny?.y||0)),entity.destiny.speed)
+            if(entity.destiny.y<entity.positionFromServer.y) orientationToUse="NE"
+            if(entity.destiny.y>entity.positionFromServer.y) orientationToUse="SW"
       }
       if(!orientationToUse) return null
       if(changeOrientationSprite) entity.orientation = orientationToUse
@@ -75,8 +75,8 @@ export function moveObjectUsingDestiny(entity:DynamicObject,changeOrientationSpr
               offset = {x:+speed,y:0}
           break;
       }
-      entity.position.x += offset.x
-      entity.position.y += offset.y
+      entity.positionFromServer.x += offset.x
+      entity.positionFromServer.y += offset.y
   
 }
 export function moveObject(mapId:string, entityId:string, speed:number=1, newOrientation?:Orientation){
@@ -99,8 +99,8 @@ export function moveObject(mapId:string, entityId:string, speed:number=1, newOri
                 offset = {x:+speed,y:0}
             break;
         }
-        map.dynamicObjects[entityId].position.x += offset.x
-        map.dynamicObjects[entityId].position.y += offset.y
+        map.dynamicObjects[entityId].positionFromServer.x += offset.x
+        map.dynamicObjects[entityId].positionFromServer.y += offset.y
     
     }
 
@@ -124,7 +124,7 @@ export function moveObject2(entity:DynamicObject, speed:number=1, newOrientation
             offset = {x:+speed,y:0}
         break;
     }
-    entity.position.x += offset.x
-    entity.position.y += offset.y
+    entity.positionFromServer.x += offset.x
+    entity.positionFromServer.y += offset.y
 
 }
