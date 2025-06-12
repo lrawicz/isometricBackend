@@ -23,7 +23,7 @@ class MontacargasAdmin{
             id:"TO BE SET",
             info:{},
             orientation:"SE",
-            position:{x:0,y:0},
+            positionFromServer:{x:0,y:0},
             size:{length:1,width:2,height:3},
             type:"montacargas",
             spriteSelected:"base",
@@ -33,7 +33,7 @@ class MontacargasAdmin{
             id:"TO BE SET",
             info:{},
             orientation:"SE",
-            position:{x:0,y:0},
+            positionFromServer:{x:0,y:0},
             size:{length:1,width:2,height:3},
             type:"montacargas",
             nonInteractive:true,
@@ -42,9 +42,9 @@ class MontacargasAdmin{
         const MontacargasFront:DynamicObject = {
             ...defaultMontacargasFront,...newMontacarga,
             id:`montacargas-${id}-Front`,
-            position:{
-                ...defaultMontacargasFront.position,
-                ...newMontacarga.position,
+            positionFromServer:{
+                ...defaultMontacargasFront.positionFromServer,
+                ...newMontacarga.positionFromServer,
                 superZ:1
             }
         }
@@ -52,17 +52,16 @@ class MontacargasAdmin{
             ...defaultMontacargasBack,
             ...newMontacarga,
             id:`montacargas-${id}-Back`,
-            position:{
-                ...defaultMontacargasBack.position,
-                ...newMontacarga.position,
+            positionFromServer:{
+                ...defaultMontacargasBack.positionFromServer,
+                ...newMontacarga.positionFromServer,
                 superZ:0
             }
         }
-        MontacargasBack.position.y = MontacargasBack.position.y-1.0001
-        console.log(MontacargasBack.position.y)
+        MontacargasBack.positionFromServer.y = MontacargasBack.positionFromServer.y-1.0001
         return {
             [MontacargasFront.id]:MontacargasFront,
-            [MontacargasBack.id]:MontacargasBack
+            //[MontacargasBack.id]:MontacargasBack
         }
     }
 }

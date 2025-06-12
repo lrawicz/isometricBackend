@@ -45,6 +45,28 @@ class World{
   getMapLimits(mapId:string):volumeMinMax|undefined{
     return this.mapLimits.get(mapId)
   }
+  addBackObjects(allObjects:Record<string,DynamicObject>){
+    let backObjects= Object.values(allObjects)
+    .filter((item:DynamicObject)=>item.id.match(`-Front$`))
+    .map((item:DynamicObject)=>{
+      const newItem:DynamicObject =  JSON.parse(JSON.stringify(item))
+      newItem.id = newItem.id.replace("-Front","-Back")
+      newItem.positionFromServer.y = newItem.positionFromServer.y-1
+      newItem.positionFromServer.superZ = 0
+      newItem.nonInteractive= true
+      return newItem
+    }).reduce((prev:any,curr:DynamicObject)=>{
+      prev[curr.id] = curr
+      return prev
+    },{})
+  
+    
+
+    return {
+      ...allObjects,
+      ...backObjects
+    }
+  }
   async allMovement(){
     
     await delay(Number(process.env.WAIT_UNTIL_CHANGE)||1000)   

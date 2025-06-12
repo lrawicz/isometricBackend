@@ -13,7 +13,8 @@ export function removeObjectsOutsideMap(mapID:string){
     const map:MapState|undefined =  world.getMap(mapID)
     const mapLimits:volumeMinMax|undefined = world.getMapLimits(mapID)
     if(!map||!mapLimits) return null
-    Object.values(map.dynamicObjects).filter((item:DynamicObject )=>{
+    Object.values(map.dynamicObjects)
+        .filter((item:DynamicObject )=>{
         let offset:Position = {x:0,y:0}
         switch(item.orientation){
             case "NW":
@@ -29,10 +30,10 @@ export function removeObjectsOutsideMap(mapID:string){
                 offset = {x:item.size.width,y:item.size.length}
             break
         }
-        return  item.positionFromServer.x - offset.x < mapLimits.xMin || 
-                item.positionFromServer.x > mapLimits.xMax  ||
-                item.positionFromServer.y - offset.y < mapLimits.yMin || 
-                item.positionFromServer.y > mapLimits.yMax  
+        return  item.positionFromServer.x  < mapLimits.xMin || 
+                item.positionFromServer.x + offset.x> mapLimits.xMax  ||
+                item.positionFromServer.y < mapLimits.yMin || 
+                item.positionFromServer.y + offset.y > mapLimits.yMax  
 
     }).map((item:DynamicObject)=>{
         delete map.dynamicObjects[item.id]

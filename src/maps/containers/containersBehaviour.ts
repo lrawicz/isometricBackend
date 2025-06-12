@@ -24,7 +24,25 @@ class ContainersBehaviour{
   tick(){
     const mapId = "containers"
     this.state = world.getOrCreateMap(mapId, container_makeInitialState);
-    this.reset()
+    this.montacargas = Object.values(this.state.dynamicObjects)
+                      .filter((item:DynamicObject)=>item.type==="montacargas")
+    const montacargaMax = {minX:2,maxX:25}
+    
+
+    this.montacargas.map((item:DynamicObject)=>{
+      if(!item.destiny) {
+        item.destiny = {
+          x:randInt(montacargaMax.minX,montacargaMax.maxX),
+          speed:1
+        }
+      }
+      if(item.positionFromServer.x === item.destiny.x || item.positionFromServer.y === item.destiny.y){
+        delete item.destiny
+      }
+      moveObjectUsingDestiny(item)
+    })
+    //this.reset()
+    removeObjectsOutsideMap(mapId)
 
     // if(this.montacargas.length===0){
     //   this.montacargas = Object.values(this.state.dynamicObjects)
@@ -150,7 +168,6 @@ class ContainersBehaviour{
     // //   this.reset()
     // // }
 
-    //removeObjectsOutsideMap(mapId)
   }
   reset(){
     this.state = container_makeInitialState()
