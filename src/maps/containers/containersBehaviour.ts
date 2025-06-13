@@ -181,7 +181,6 @@ class ContainersBehaviour{
       moveObjectUsingDestiny(this.montacargas[this.actualMontacargaIndex])
       if(this.montacargas[this.actualMontacargaIndex].destiny?.x === this.montacargas[this.actualMontacargaIndex].positionFromServer.x){
         delete this.montacargas[this.actualMontacargaIndex].destiny
-        this.montacargas[this.actualMontacargaIndex].hasContainer = false
         this.scheduleStep++ // next step
       }
       return null
@@ -194,6 +193,7 @@ class ContainersBehaviour{
 
     // 10)mover camion al barco    
     if(this.scheduleStep ===10){
+      this.montacargas[this.actualMontacargaIndex].hasContainer = false
       this.truck.hasContainer = true
       this.truck.destiny = {
         speed:3,
