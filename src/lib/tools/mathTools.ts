@@ -9,3 +9,15 @@ export  function shuffle<T>(arr: T[]): T[] {
     }
     return arr;
 }
+export function numeroMasCercano(all:number[], buscado:number):number {
+  let cercano:number = 0;
+  let diferencia:number = Math.max(...all); 
+  for (let index = 0; index < all.length; index++) {
+    if (all[index] === buscado) return all[index]
+    if(Math.abs(all[index]-buscado)<diferencia){
+      cercano = all[index]
+      diferencia = Math.abs(all[index]-buscado)
+    }
+  }
+  return cercano;
+}

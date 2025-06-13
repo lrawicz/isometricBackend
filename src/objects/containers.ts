@@ -20,7 +20,7 @@ export function createContainers(
     const totalContainers:DynamicObject[] = []
     let intentos = 10000
     for (let intento= 0; intento < intentos; intento++) {
-        const y = data.superFilaY - randInt(0,data.maxRelativeY-1)
+        const y = data.superFilaY + randInt(0,data.maxRelativeY-1)
         const x = randInt(data.minX,data.maxX)
         let subAmount = randInt(1,3)
         let containerInfo:any = []

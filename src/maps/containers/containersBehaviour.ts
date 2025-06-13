@@ -4,7 +4,7 @@ import { moveObjectUsingDestiny, removeObjectsOutsideMap } from "../../objects/g
 import { truckAdmin } from "../../objects/truck.js";
 import { DynamicObject } from "../../lib/interfaces.js";
 import { createBoat } from "../../objects/boat.js";
-import { randInt } from "../../lib/tools/mathTools.js";
+import { numeroMasCercano, randInt } from "../../lib/tools/mathTools.js";
 import { createContainers } from "../../objects/containers.js";
 import { montacargasAdmin } from "@src/objects/montacargas.js";
 
@@ -17,171 +17,234 @@ class ContainersBehaviour{
   allContainersIds:string[] = []  
   boat:DynamicObject|undefined = undefined
   montacargas:DynamicObject[] = []
-  trucks:DynamicObject[] = []
-  
+  truck:DynamicObject|undefined = undefined
+  actualMontacargaIndex:number|undefined = undefined
   //logic
+  intento:number =1
+  superFilaY:number[] = [2,5,9,12]
+  maxRelativeY:number = 2
+  scheduleStep:number = 0
   reiterations:{max:number, actual:number} = {max:2,actual:0}
   boatWaiting:boolean = false
 
+  // testing
+  testing:boolean = false
+  
   public static get instance(): ContainersBehaviour {
       if (this._instance === null) this._instance = new ContainersBehaviour();
       return this._instance;
   }
+  behaviour(){
+    this.tick()
+    removeObjectsOutsideMap(this.mapId)
+  }
   tick(){
+    const montacargaMax = {minX:2,maxX:25}
+    const stepStrings = [
+      "ASIGNAR VALORES", //00
+      "CREAR BARCO Y asignar containers a obtener ", //01
+      "MOVER BARCO A PRIMER DESTINO", //02
+      "wait", //03
+      "MOVER CAMION A PRIMER CONTAINER DESTINO", //04
+      "wait", //05
+      "Mover montacargas a destino container", //06
+      "wait", //07
+      "Mover montacargas a destino camion", //08
+      "wait", //09
+      "mover camion al barco", //10
+      "wait", //11
+      "asignar container a barco ", //12
+      "wait ", //13
+      "tomarse el buque", //14
+    ]
 
     //* obtener objetos*//
-    this.state = world.getOrCreateMap(this.mapId, container_makeInitialState);
-    this.montacargas = Object.values(this.state.dynamicObjects)
-                      .filter((item:DynamicObject)=>item.type==="montacargas")
-    this.trucks = Object.values(this.state.dynamicObjects)
-                      .filter((item:DynamicObject)=>item.type==="truck")
-    const montacargaMax = {minX:2,maxX:25}
-    /////////////////
+    if(this.scheduleStep ===0){
+      if(this.testing) console.log(`step: ${this.scheduleStep}`)
 
-    this.montacargas.map((item:DynamicObject)=>{
-      if(!item.destiny) {
-        let posibles = [montacargaMax.minX,montacargaMax.maxX]
-        item.destiny = {
-          x:posibles[randInt(0,1)],
-          speed:1
-        }
-      }
-
-
-      //"No intentes mover algo que ya llegó a su destino"
-      // ...gran... proverbio chino
-      if(item.positionFromServer.x === item.destiny.x || item.positionFromServer.y === item.destiny.y){
-        delete item.destiny
-      }else{
-        moveObjectUsingDestiny(item) 
-      }
-    })
-    //this.reset()
-    removeObjectsOutsideMap(this.mapId)
-
-    // if(this.montacargas.length===0){
-    //   this.montacargas = Object.values(this.state.dynamicObjects)
-    //                       .filter((item:DynamicObject)=>item.type==="montacargas")
-    // }
-    // //reinicio
-    // if(this.boat && this.boat.position.y<0) this.reset()
+      this.state = world.getOrCreateMap(this.mapId, container_makeInitialState);
+      this.allContainersIds = Object.values(this.state.dynamicObjects)
+      .filter((item:DynamicObject)=>item.type==="container")
+      .map((item:DynamicObject)=>item.id)
       
-    // // Crear bote si no existe
-    //   if(!this.boat){
-    //   const boatLength = 4
-    //   this.boat = createBoat({
-    //     position:{x:36,y:44 -boatLength},
-    //     size:{length:boatLength,width:1},
-    //     destiny:{y:(world.getMapLimits(mapId)?.yMax||20)/2,speed:4}
-    //   })
-    //   this.state.dynamicObjects[this.boat.id] = this.boat  
-    //   return null
-    // }
-    // moveObjectUsingDestiny(this.boat,false)
-    // if(this.boat.destiny?.y === this.boat.position.y){
-    //   if(this.boat.destiny?.y === (world.getMapLimits(mapId)?.yMax||20)/2) this.boatWaiting = true
-    //   if (this.boat.destiny?.y ===-8) this.reset()
-    // } 
-    // if(this.reiterations.actual === this.reiterations.max) {
-    //   this.boatWaiting = false
-    //   this.boat.hasContainer=true
-    //   this.boat.destiny = {y:-8,speed:4}
-    // }else{
-    // }
+      this.montacargas = Object.values(this.state.dynamicObjects)
+      .filter((item:DynamicObject)=>item.type==="montacargas")
+      this.truck = Object.values(this.state.dynamicObjects)
+      .filter((item:DynamicObject)=>item.type==="truck")[0]
+      this.scheduleStep++ // next step
+    }
+    if(this.testing){
+      console.log(`step: ${this.scheduleStep}, ${stepStrings[this.scheduleStep]}`)
+    }
+    if(!this.state) return null
+    if(!this.truck) return null
+    /////////////////
+    //01) CREAR BARCO Y asignar containers a obtener 
+    if(this.scheduleStep ===1){
+      let containersIds:string[] = ["","",""] //obtener 3
+      containersIds = containersIds.map((item)=>
+        this.allContainersIds[randInt(0,this.allContainersIds.length-1)]
+      )
+      for (let index = 0; index < containersIds.length; index++) {
+        containersIds[index] = this.allContainersIds[randInt(0,this.allContainersIds.length-1)]
+      }
 
+      const boatLength = 4
+      this.boat = createBoat({
+        positionFromServer:{x:36,y:27+boatLength-2},
+        destiny:{speed:3,y:18},
+        size:{length:boatLength,width:1},
+        orientation:"NE",
+        info:{
+          containerToHave:containersIds
+        }
+      })
+      this.state.dynamicObjects[this.boat.id] = this.boat  
+      this.scheduleStep++ // next step
+      
+      return null
+    }
+    if (!this.boat) return null
 
+    // 02) MOVER BARCO A PRIMER DESTINO
+    if(this.scheduleStep ===2){ 
+      moveObjectUsingDestiny(this.boat)
+      if(this.boat.destiny?.y === this.boat.positionFromServer.y){
+        delete this.boat.destiny
+        this.scheduleStep++ // next step
+      }
 
-    // // create truck if needed
-    // if(!this.truck){
-    //   if(this.boatWaiting ){
-    //     const truckLength = 3
-    //     const possibleSpawnLocations:Partial<DynamicObject>[] = [
-    //         {position:{x:27,y:42-truckLength+1},orientation:"NE",destiny:{y:5,speed:4}}, // destiny.y to be changed
-    //         {position:{x:27,y:1},orientation:"SW",destiny:{y:5,speed:4}}, // destiny.y to be changed
-    //         {position:{x:1,y:26},orientation:"SE",destiny:{x:28,speed:4}},
-    //     ]
-    //     const random = randInt(0,possibleSpawnLocations.length-1)
-    //     this.allContainersIds = Object.values(this.state.dynamicObjects)
-    //                                .filter((item:DynamicObject)=>item.type==="container")
-    //                                .map((item:DynamicObject)=>item.id)
-    //                                .sort(() => Math.random() - 0.5)
+      return null
+    }
+    // 03) wait
+    if(3 ===this.scheduleStep) {
+      this.scheduleStep++ // next step
+      return null
+    }
+    
+    //04) MOVER CAMION A PRIMER CONTAINER DESTINO
+    if(this.scheduleStep ===4){
+      const containerDestino = this.state.dynamicObjects[this.boat.info.containerToHave[0]]
+      const destinoY = numeroMasCercano(this.superFilaY,containerDestino.positionFromServer.y) -1
+      this.truck.destiny={speed:4,y: destinoY}
+      moveObjectUsingDestiny(this.truck,true)
+      if(this.truck.destiny?.y === this.truck.positionFromServer.y){
+        delete this.truck.destiny
+        this.scheduleStep++ // next step
+      }
 
-    //     const targetContanerId = this.allContainersIds[0]
-    //     this.truck= truckAdmin.addTruck({
-    //       position:possibleSpawnLocations[random].position,
-    //       orientation:possibleSpawnLocations[random].orientation,
-    //       destiny:possibleSpawnLocations[random].destiny,
-    //       size:{length:truckLength,width:1},
-    //       hasContainer:false,
-    //       info:{
-    //         containers:[],
-    //         targetContainerId:targetContanerId,
-    //       }
-    //     })
-    //     if(this.truck.destiny?.y ===5){
-    //       this.truck.destiny.y = this.state.dynamicObjects[targetContanerId].position.y +2
-    //     }
-    //     this.state.dynamicObjects[this.truck.id] =this.truck 
-    //   }
-    //   return null
-    // }
+      return null
+    }
+    // 05) wait
+    if(5 ===this.scheduleStep){
+       this.scheduleStep++ // next step
+       return null
+    }
+
+    // 06) Mover montacargas a destino container
+    if(this.scheduleStep ===6){
+      const containerDestino = this.state.dynamicObjects[this.boat.info.containerToHave[0]]
+      const destinoY =numeroMasCercano(this.superFilaY,containerDestino.positionFromServer.y)
+      this.actualMontacargaIndex = this.montacargas
+        .reduce((prev:number,actualMontacarga:DynamicObject,index:number)=>{
+          if(actualMontacarga.positionFromServer.y === destinoY) return index
+          return prev
+        },-1)
+      if(this.actualMontacargaIndex===undefined) return null  
+      this.montacargas[this.actualMontacargaIndex].destiny = {
+        speed:3,
+        x:containerDestino.positionFromServer.x
+      }
+      moveObjectUsingDestiny(this.montacargas[this.actualMontacargaIndex])
+      if(this.montacargas[this.actualMontacargaIndex].destiny?.x === this.montacargas[this.actualMontacargaIndex].positionFromServer.x){
+        delete this.montacargas[this.actualMontacargaIndex].destiny
+        this.montacargas[this.actualMontacargaIndex].hasContainer = true
+        this.scheduleStep++ // next step
+      }
+
+      return null
+    }
+    if(this.actualMontacargaIndex===undefined)  return null
+
+    // 07) wait
+    if(7 ===this.scheduleStep){
+      this.scheduleStep++ // next step
+      return null
+    } 
+
+    // 08) Mover montacargas a destino camion
+    if(this.scheduleStep ===8){
+      this.montacargas[this.actualMontacargaIndex].destiny = {
+        speed:3,
+        x:this.truck.positionFromServer.x -2
+      }
+      moveObjectUsingDestiny(this.montacargas[this.actualMontacargaIndex])
+      if(this.montacargas[this.actualMontacargaIndex].destiny?.x === this.montacargas[this.actualMontacargaIndex].positionFromServer.x){
+        delete this.montacargas[this.actualMontacargaIndex].destiny
+        this.montacargas[this.actualMontacargaIndex].hasContainer = false
+        this.scheduleStep++ // next step
+      }
+      return null
+    }
+    // 09) wait
+    if(9 === this.scheduleStep) {
+      this.scheduleStep++ // next step
+      return null
+    }
+
+    // 10)mover camion al barco    
+    if(this.scheduleStep ===10){
+      this.truck.hasContainer = true
+      this.truck.destiny = {
+        speed:3,
+        y:this.boat.positionFromServer.y
+      }
+      moveObjectUsingDestiny(this.truck,true)
+      if(this.truck.destiny?.y === this.truck.positionFromServer.y){
+        delete this.truck.destiny
+        this.scheduleStep++ // next step
+      }
+
+      return null
+    }
+    // 11) wait
+    if(11 === this.scheduleStep){
+       this.scheduleStep++ // next step
+       return null
+    }
+
+    // 12)asignar container a barco 
+    if(this.scheduleStep ===12){
+      this.truck.hasContainer = false
+      this.boat.hasContainer = true
+      this.scheduleStep++ // next step
+      return null
+    }
+    // 13)wait 
+    if(13 === this.scheduleStep) {
+      this.scheduleStep++ // next step
+      return null
+    }
+
+    // 14) tomarse el "buque"
+    if(this.scheduleStep ===14){
+      this.boat.destiny = {
+        y:-this.boat.size.length,
+        speed:3
+      }
+      moveObjectUsingDestiny(this.boat)
+      if(this.boat.destiny?.y === this.boat.positionFromServer.y){
+        delete this.boat
+        this.boat = undefined
+        this.scheduleStep = 1
+      }
+      return null
+    }
+
+    //this.reset()
     
 
-    // if(this.truck.destiny && this.reiterations.actual < this.reiterations.max){
-    // //if(!this.truck.hasContainer && this.truck.info.targetContainerId){
-    //   //llegar a la ruta principal
-    //   moveObjectUsingDestiny(this.truck,true)
-    //   let checkDestiny = 0
-    //   if(this.truck.position.y === this.truck.destiny?.y){
-    //     checkDestiny ++
-
-    //     delete this.truck.destiny.y
-    //     let newPosition:number = 0
-        
-    //     //Buscar el container en eje X
-    //     if(!this.truck.hasContainer && this.truck.info.targetContainerId){
-    //       newPosition=this.state.dynamicObjects[this.truck.info.targetContainerId].position.x-1
-    //     }
-
-    //     //Ir al barco en eje X
-    //     if(this.truck.hasContainer){
-    //       newPosition =35 - this.truck.size.length
-    //     }
-    //     this.truck.destiny.x = newPosition
-    //   }
-    //   if(this.truck.position.x === this.truck.destiny?.x){
-    //     checkDestiny ++
-    //     delete this.truck.destiny.x
-    //     let newPosition:number = 0
-    //     // ir al container en eje Y
-    //     if(!this.truck.hasContainer && this.truck.info.targetContainerId){
-    //       newPosition=this.state.dynamicObjects[this.truck.info.targetContainerId].position.y +2
-    //     }
-    //     // ir al barco en eje Y
-    //     if(this.truck.hasContainer){
-    //       newPosition =this.boat.position.y+ this.boat.size.length/2
-    //     }
-    //     this.truck.destiny.y = newPosition
-    //   }
-    //   if(checkDestiny ===2) {
-    //     if(!this.truck.hasContainer){
-    //       this.truck.hasContainer = true
-    //       const containerId = this.truck.info.targetContainerId
-    //       this.allContainersIds.shift()
-    //       delete this.state.dynamicObjects[containerId]
-    //     }else{
-    //       this.reiterations.actual ++
-    //       this.truck.hasContainer = false
-    //       this.truck.info.targetContainerId = this.allContainersIds[0]
-    //     }
-        
-    //     //this.truck.destiny = {x:28,speed:2}
-    //   }
-    //   //return true
-    // }
-    // // if(this.truck.hasContainer){
-    // //   this.reset()
-    // // }
+ 
 
   }
   reset(){

@@ -72,7 +72,7 @@ class World{
     await delay(Number(process.env.WAIT_UNTIL_CHANGE)||1000)   
     move_boat01()
     move_boat02()
-    containersBehaviour.tick()
+    containersBehaviour.behaviour()
     woodBehaviour.tick()
     this.allMovement()
 }

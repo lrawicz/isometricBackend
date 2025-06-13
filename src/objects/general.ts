@@ -9,7 +9,7 @@ export function amountOfTypeInMap(mapID:string, type:string) {
         return item.type === type
     }).length
 }
-export function removeObjectsOutsideMap(mapID:string){
+export function removeObjectsOutsideMap(mapID:string,conExcedente:boolean= true){
     const map:MapState|undefined =  world.getMap(mapID)
     const mapLimits:volumeMinMax|undefined = world.getMapLimits(mapID)
     if(!map||!mapLimits) return null
@@ -30,54 +30,63 @@ export function removeObjectsOutsideMap(mapID:string){
                 offset = {x:item.size.width-1,y:item.size.length-1}
             break
         }
-        return  item.positionFromServer.x + offset.x  < mapLimits.xMin || 
-                item.positionFromServer.x + offset.x> mapLimits.xMax  ||
-                item.positionFromServer.y + offset.y < mapLimits.yMin || 
-                item.positionFromServer.y + offset.y > mapLimits.yMax  
+        if(conExcedente){
+            return  item.positionFromServer.x + offset.x < mapLimits.xMin || 
+                    item.positionFromServer.x - offset.x > mapLimits.xMax  ||
+                    item.positionFromServer.y + offset.y < mapLimits.yMin || 
+                    item.positionFromServer.y - offset.y > mapLimits.yMax      
+        }else{
+            return  item.positionFromServer.x < mapLimits.xMin || 
+                    item.positionFromServer.x + offset.x > mapLimits.xMax  ||
+                    item.positionFromServer.y < mapLimits.yMin || 
+                    item.positionFromServer.y + offset.y > mapLimits.yMax  
+        }
 
     }).map((item:DynamicObject)=>{
         delete map.dynamicObjects[item.id]
     })
 }
 export function moveObjectUsingDestiny(entity:DynamicObject,changeOrientationSprite?:boolean){
-        if(!entity.destiny){
-            console.log("no hay destino")
-            return false
-        }
-        if(!entity.destiny.x && !entity.destiny.y) return false
-        let orientationToUse:Orientation|null = null
-        // = newOrientation||entity.orientation
+    if(!entity.destiny){
+        console.log("no hay destino")
+        return false
+    }
+    if(entity.destiny.x===undefined && entity.destiny.y===undefined) {
+        console.log("no hay x o y en destino")
+        return false
+    }
+    let orientationToUse:Orientation|null = null
+    let speed:number = 0
 
-        let speed:number = 0
-        if(entity.destiny.x !== undefined ){
-            speed = Math.min(Math.abs(entity.positionFromServer.x-(entity.destiny?.x||0)),entity.destiny.speed)
-            if(entity.destiny.x>entity.positionFromServer.x) orientationToUse="SE"
-            if(entity.destiny.x<entity.positionFromServer.x) orientationToUse="NW"
-        }
-        if(entity.destiny.y !== undefined ){
-            speed = Math.min(Math.abs(entity.positionFromServer.y-(entity.destiny?.y||0)),entity.destiny.speed)
-            if(entity.destiny.y<entity.positionFromServer.y) orientationToUse="NE"
-            if(entity.destiny.y>entity.positionFromServer.y) orientationToUse="SW"
-      }
-      if(!orientationToUse) return null
-      if(changeOrientationSprite) entity.orientation = orientationToUse
-      let offset:Position = {x:0,y:0}
-      switch(orientationToUse){
-          case "NW":
-              offset = {x:-speed,y:0}
-          break;
-          case "NE":
-              offset = {x:0,y:-speed}
-          break;
-          case "SW":
-              offset = {x:0,y:+speed}
-          break;
-          case "SE":
-              offset = {x:+speed,y:0}
-          break;
-      }
-      entity.positionFromServer.x += offset.x
-      entity.positionFromServer.y += offset.y
+    if(entity.destiny.x !== undefined ){
+        speed = Math.min(Math.abs(entity.positionFromServer.x-(entity.destiny?.x||0)),entity.destiny.speed)
+        if(entity.destiny.x>entity.positionFromServer.x) orientationToUse="SE"
+        if(entity.destiny.x<entity.positionFromServer.x) orientationToUse="NW"
+    }
+    if(entity.destiny.y !== undefined ){
+        speed = Math.min(Math.abs(entity.positionFromServer.y-(entity.destiny?.y||0)),entity.destiny.speed)
+        if(entity.destiny.y<entity.positionFromServer.y) orientationToUse="NE"
+        if(entity.destiny.y>entity.positionFromServer.y) orientationToUse="SW"
+    }
+    if(!orientationToUse) return null
+    if(changeOrientationSprite) entity.orientation = orientationToUse
+    let offset:Position = {x:0,y:0}
+    switch(orientationToUse){
+        case "NW":
+            offset = {x:-speed,y:0}
+        break;
+        case "NE":
+            offset = {x:0,y:-speed}
+        break;
+        case "SW":
+            offset = {x:0,y:+speed}
+        break;
+        case "SE":
+            offset = {x:+speed,y:0}
+        break;
+    }
+    entity.positionFromServer.x += offset.x
+    entity.positionFromServer.y += offset.y
   
 }
 export function moveObject(mapId:string, entityId:string, speed:number=1, newOrientation?:Orientation){
