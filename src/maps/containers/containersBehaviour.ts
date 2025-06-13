@@ -10,39 +10,54 @@ import { montacargasAdmin } from "@src/objects/montacargas.js";
 
 class ContainersBehaviour{
   private static _instance:ContainersBehaviour | null = null;
-  private boatWaiting:boolean = false
-  private allContainersIds:string[] = []  
-  private truck:DynamicObject|undefined = undefined
-  private boat:DynamicObject|undefined = undefined
-  private reiterations:{max:number, actual:number} = {max:2,actual:0}
-  private montacargas:DynamicObject[] = []
-  private state:MapState|undefined = undefined
+  //map
+  state:MapState|undefined = undefined
+  mapId:string = "containers"
+  //objects
+  allContainersIds:string[] = []  
+  boat:DynamicObject|undefined = undefined
+  montacargas:DynamicObject[] = []
+  trucks:DynamicObject[] = []
+  
+  //logic
+  reiterations:{max:number, actual:number} = {max:2,actual:0}
+  boatWaiting:boolean = false
+
   public static get instance(): ContainersBehaviour {
       if (this._instance === null) this._instance = new ContainersBehaviour();
       return this._instance;
   }
   tick(){
-    const mapId = "containers"
-    this.state = world.getOrCreateMap(mapId, container_makeInitialState);
+
+    //* obtener objetos*//
+    this.state = world.getOrCreateMap(this.mapId, container_makeInitialState);
     this.montacargas = Object.values(this.state.dynamicObjects)
                       .filter((item:DynamicObject)=>item.type==="montacargas")
+    this.trucks = Object.values(this.state.dynamicObjects)
+                      .filter((item:DynamicObject)=>item.type==="truck")
     const montacargaMax = {minX:2,maxX:25}
-    
+    /////////////////
 
     this.montacargas.map((item:DynamicObject)=>{
       if(!item.destiny) {
+        let posibles = [montacargaMax.minX,montacargaMax.maxX]
         item.destiny = {
-          x:randInt(montacargaMax.minX,montacargaMax.maxX),
+          x:posibles[randInt(0,1)],
           speed:1
         }
       }
+
+
+      //"No intentes mover algo que ya llegó a su destino"
+      // ...gran... proverbio chino
       if(item.positionFromServer.x === item.destiny.x || item.positionFromServer.y === item.destiny.y){
         delete item.destiny
+      }else{
+        moveObjectUsingDestiny(item) 
       }
-      moveObjectUsingDestiny(item)
     })
     //this.reset()
-    removeObjectsOutsideMap(mapId)
+    removeObjectsOutsideMap(this.mapId)
 
     // if(this.montacargas.length===0){
     //   this.montacargas = Object.values(this.state.dynamicObjects)

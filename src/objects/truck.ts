@@ -16,7 +16,11 @@ class TruckAdmin{
     changeTruckState(mapId:string,truckId:string,newState:string){
     
     }
-    addTruck(newTruck:Partial<DynamicObject>){
+    addTruckWithId(newTruck:Partial<DynamicObject>):Record<string,DynamicObject>{
+        const result = this.addTruck(newTruck)
+        return {[result.id]:result}
+    }
+    addTruck(newTruck:Partial<DynamicObject>):DynamicObject{
         const defaultTruck :DynamicObject= {
             floorType: "ground",
             id:`truck-${randomUUID()}`,
@@ -29,7 +33,6 @@ class TruckAdmin{
             hasContainer:true
         }
         return {...defaultTruck,...newTruck}
-        //map.dynamicObjects[track.id] = track
     }
 }
 
