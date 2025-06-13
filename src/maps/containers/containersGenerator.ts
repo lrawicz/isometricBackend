@@ -24,7 +24,9 @@ export function container_makeInitialState() {
     ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:5}}),
     ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:9}}),
     ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:12}}),
-
+    ...montacargasAdmin.addGrua({positionFromServer:
+      {x:31,y:18},size:{length:7,width:1}
+    }),
     ...truckAdmin.addTruckWithId(
         {
           positionFromServer:{x:28,y:27},
@@ -33,7 +35,8 @@ export function container_makeInitialState() {
           hasContainer:false
         }
       )
+    },
+
     }
 
 };
-}

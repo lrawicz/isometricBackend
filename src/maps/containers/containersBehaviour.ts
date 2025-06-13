@@ -91,8 +91,8 @@ class ContainersBehaviour{
 
       const boatLength = 4
       this.boat = createBoat({
-        positionFromServer:{x:36,y:27+boatLength-2},
-        destiny:{speed:3,y:18},
+        positionFromServer:{x:37,y:27+boatLength-2},
+        destiny:{speed:3,y:16},
         size:{length:boatLength,width:1},
         orientation:"NE",
         info:{

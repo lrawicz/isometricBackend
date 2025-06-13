@@ -16,6 +16,32 @@ class MontacargasAdmin{
     changeTruckState(mapId:string,truckId:string,newState:string){
     
     }
+    addGrua(newGrua:Partial<DynamicObject>){
+        const id = randomUUID()
+        const defaultGrua :DynamicObject= {
+            floorType: "ground",
+            id:"TO BE SET",
+            info:{},
+            orientation:"SE",
+            positionFromServer:{x:0,y:0},
+            size:{width:4,length:4,height:4},
+            type:"grua",
+            spriteSelected:"base",
+        }
+        const grua:DynamicObject = {
+            ...defaultGrua,...newGrua,
+            id:`montacargas-${id}`,
+            positionFromServer:{
+                ...defaultGrua.positionFromServer,
+                ...newGrua.positionFromServer,
+            }
+        }
+        return {
+            [grua.id]:grua,
+        }
+
+    }
+
     addMontacargas(newMontacarga:Partial<DynamicObject>){
         const id = randomUUID()
         const defaultMontacargasFront :DynamicObject= {
@@ -28,17 +54,6 @@ class MontacargasAdmin{
             type:"montacargas",
             spriteSelected:"base",
         }
-        const defaultMontacargasBack :DynamicObject= {
-            floorType: "ground",
-            id:"TO BE SET",
-            info:{},
-            orientation:"SE",
-            positionFromServer:{x:0,y:0},
-            size:{length:1,width:2,height:1},
-            type:"montacargas",
-            nonInteractive:true,
-            spriteSelected:"base",
-        }
         const MontacargasFront:DynamicObject = {
             ...defaultMontacargasFront,...newMontacarga,
             id:`montacargas-${id}-Front`,
@@ -48,20 +63,8 @@ class MontacargasAdmin{
                 superZ:1
             }
         }
-        const MontacargasBack:DynamicObject = {
-            ...defaultMontacargasBack,
-            ...newMontacarga,
-            id:`montacargas-${id}-Back`,
-            positionFromServer:{
-                ...defaultMontacargasBack.positionFromServer,
-                ...newMontacarga.positionFromServer,
-                superZ:0
-            }
-        }
-        MontacargasBack.positionFromServer.y = MontacargasBack.positionFromServer.y-1.0001
         return {
             [MontacargasFront.id]:MontacargasFront,
-            //[MontacargasBack.id]:MontacargasBack
         }
     }
 }
