@@ -19,7 +19,8 @@ export interface DynamicObject {
   orientation:Orientation
   spriteSelected:string
   type:string
-  hasContainer?:boolean
+  hasContainer?:number
+  hasWood?:number,
   info:Record<string,any>,
   status?:any,
   destiny?:{speed:number,x?:number,y?:number},

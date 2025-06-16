@@ -32,7 +32,7 @@ export function container_makeInitialState() {
           positionFromServer:{x:28,y:27},
           orientation:"NE",
           size:{length:3,width:1},
-          hasContainer:false
+          hasContainer:0
         }
       )
     },

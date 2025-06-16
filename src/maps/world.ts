@@ -38,7 +38,12 @@ class World{
       this.maps.set(mapId, state);
     }
     return state;
-  }  
+  }
+  resetMap(mapId: string, factory: () => MapState): MapState {
+    const state = factory();
+    this.maps.set(mapId, state);
+    return state;
+  }
   getMap(mapId:string):MapState|undefined{
     return this.maps.get(mapId)
   }

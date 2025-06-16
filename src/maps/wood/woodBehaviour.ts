@@ -41,7 +41,7 @@ class WoodBehaviour{
         positionFromServer:{x:28,y:10},
         size:{length:4,width:1},
         info:{speed:3},
-        hasContainer:false,
+        hasWood:0,
         orientation:"NW"
       })
       this.state.dynamicObjects[this.truck.id] = this.truck
@@ -52,14 +52,14 @@ class WoodBehaviour{
           moveObject(this.mapId||"",truck.id,truck.info.speed)
           let woodRetired = 0
         
-          if(truck.positionFromServer.x < (this.mapLimits?.yMax||0)/2 && truck.hasContainer ===false){
-            woodRetired = removeWoodFromMap(this.mapId,15,4)
+          if(truck.positionFromServer.x < (this.mapLimits?.yMax||0)/2 && truck.hasWood ===0){
+            woodRetired = removeWoodFromMap(this.mapId,truck.size.length-1,4)
             if(woodRetired===0){
               woodRetired = removeWoodFromMap(this.mapId,15,12)
               if(woodRetired===0) this.needRestart = true
             } 
           if(woodRetired>0){
-            truck.hasContainer = true
+            truck.hasWood = truck.size.length-1
             truck.info.woodAmount=woodRetired
           }
         }

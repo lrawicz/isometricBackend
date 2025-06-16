@@ -30,7 +30,7 @@ class TruckAdmin{
             size:{length:1,width:1},
             type:"truck",
             spriteSelected:"base",
-            hasContainer:true
+            hasContainer:0
         }
         return {...defaultTruck,...newTruck}
     }

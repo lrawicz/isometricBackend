@@ -38,7 +38,7 @@ export function createContainers(
             size:{length:1,width:1},
             type:"container",
             spriteSelected:`long${subAmount}`,
-            hasContainer:true
+            hasContainer:1
         }
         
         if(!totalContainers.some((savedEntity:DynamicObject)=>{
