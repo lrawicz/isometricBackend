@@ -39,7 +39,6 @@ export function createWood(
             size:{length:1,width:1,height},
             type:"wood",
             spriteSelected:"base",
-            hasContainer:true
         }
         if(!totalWood.some((savedEntity:DynamicObject)=>{
             return savedEntity.positionFromServer.x === wood.positionFromServer.x && savedEntity.positionFromServer.y === wood.positionFromServer.y

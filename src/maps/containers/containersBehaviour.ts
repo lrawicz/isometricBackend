@@ -54,7 +54,7 @@ class ContainersBehaviour{
     reiterations:{max:number, actual:number} = {max:4,actual:0}
 
   // testing
-  showStepAtLogs:boolean = true
+  showStepAtLogs:boolean = false
   
   public static get instance(): ContainersBehaviour {
       if (this._instance === null) this._instance = new ContainersBehaviour();
@@ -261,12 +261,11 @@ class ContainersBehaviour{
 
     if("Asignar container a barco" ===this.stepStrings[this.scheduleStep]){
       this.containerIndexFromBoat++
-      const tmp = this.truck.hasContainer 
+      this.boat.hasContainer = (this.boat.hasContainer||0) + (this.truck.hasContainer||0)
       this.truck.hasContainer = 0
       if(this.containerIndexFromBoat<=this.boat.info.containerToHave.length-1){
         this.scheduleStep = 4
       }else{
-        this.boat.hasContainer = tmp
         this.scheduleStep++ // next step
       }
 

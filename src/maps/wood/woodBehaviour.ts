@@ -15,7 +15,7 @@ class WoodBehaviour{
   
   //objects
   truck:DynamicObject|undefined = undefined
-
+  truckSpeed:number=3
   //extras
   needRestart:boolean = false
 
@@ -40,7 +40,6 @@ class WoodBehaviour{
       this.truck = truckAdmin.addTruck({
         positionFromServer:{x:28,y:10},
         size:{length:4,width:1},
-        info:{speed:3},
         hasWood:0,
         orientation:"NW"
       })
@@ -49,7 +48,7 @@ class WoodBehaviour{
       Object.values(this.state.dynamicObjects)
         .filter((item:DynamicObject)=>item.type==="truck")
         .map((truck:DynamicObject)=>{
-          moveObject(this.mapId||"",truck.id,truck.info.speed)
+          moveObject(this.mapId||"",truck.id,this.truckSpeed)
           let woodRetired = 0
         
           if(truck.positionFromServer.x < (this.mapLimits?.yMax||0)/2 && truck.hasWood ===0){

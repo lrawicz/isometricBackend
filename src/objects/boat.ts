@@ -10,7 +10,7 @@ export function createBoat(boat?:Partial<DynamicObject>){
         size:{length:4,width:1},
         type:"boat",
         spriteSelected:"base",
-        hasContainer:false
+        hasContainer:0
     }
     const realBoat:DynamicObject = {...defaultBoat,...boat}
     return realBoat

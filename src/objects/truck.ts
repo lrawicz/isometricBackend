@@ -1,3 +1,4 @@
+import { randInt } from "@src/lib/tools/mathTools.js";
 import { DynamicObject, Orientation, Position } from "../lib/interfaces.js";
 import { MapState, world } from "../maps/world.js";
 import { randomUUID } from "crypto";
@@ -24,7 +25,9 @@ class TruckAdmin{
         const defaultTruck :DynamicObject= {
             floorType: "ground",
             id:`truck-${randomUUID()}`,
-            info:{},
+            info:{
+                patente:this.crearPatente()
+            },
             orientation:"NW",
             positionFromServer:{x:0,y:0},
             size:{length:1,width:1},
@@ -34,7 +37,14 @@ class TruckAdmin{
         }
         return {...defaultTruck,...newTruck}
     }
+
+    crearPatente(){
+        //A-0000-AAA
+        const letrasUpper:string[] = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
+        return`${letrasUpper[randInt(0,letrasUpper.length-1)]}-${randInt(0,9)}${randInt(0,9)}${randInt(0,9)}${randInt(0,9)}-${letrasUpper[randInt(0,letrasUpper.length-1)]}${letrasUpper[randInt(0,letrasUpper.length-1)]}${letrasUpper[randInt(0,letrasUpper.length-1)]}`
+    }
+    
 }
 
-
 export const truckAdmin:TruckAdmin = TruckAdmin.instance;
+

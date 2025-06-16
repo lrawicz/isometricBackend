@@ -51,7 +51,7 @@ export function boats02_makeInitialState() {
         size,
         info,
         orientation: orientation,
-        hasContainer:Math.random()>0.5,
+        hasContainer:Math.random()>0.5?1:0,
         type:"boat",
         spriteSelected:"base",
         floorType:"water"
