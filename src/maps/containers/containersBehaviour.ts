@@ -41,9 +41,9 @@ class ContainersBehaviour{
     "wait-10", //10
     "asignar container a camion", //11 , => [04||12] // ir a otro container o ir al barco
     "mover camion al barco", //12
-    "wait-12", //13
+    "wait-13", //13
     "Asignar container a barco", //14, => [4 || 15] // buscar mas containers o tomarse el palo
-    "wait-14", //15
+    "wait-15", //15
     "Tomarse el buque", //16, => [softreset,hardreset]
   ]
     // logic.containers
@@ -252,7 +252,7 @@ class ContainersBehaviour{
       return null
     }
     // 13) wait
-    if("wait-12" ===this.stepStrings[this.scheduleStep]){
+    if("wait-13" ===this.stepStrings[this.scheduleStep]){
        this.scheduleStep++ // next step
        return null
     }
@@ -272,7 +272,7 @@ class ContainersBehaviour{
       return null
     }
     // 15)wait 
-    if("wait-14" === this.stepStrings[this.scheduleStep]) {
+    if("wait-15" === this.stepStrings[this.scheduleStep]) {
       this.scheduleStep++ // next step
       return null
     }
