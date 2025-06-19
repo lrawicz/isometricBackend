@@ -5,7 +5,8 @@ import express from "express";
 import cors, { CorsOptions } from "cors";
 import { world } from '@src/maps/world.js';
 import { mapRouter } from './routes/map.js';
-import { climaRouter } from './routes/clima.js';
+import { climaRouter } from './routes/wather.js';
+import { weatherData } from './maps/weather/weather.js';
 
 // Carga las variables de entorno desde .env al inicio de la aplicación
 dotenv.config();
@@ -45,6 +46,8 @@ app.use("/map", mapRouter);
 app.use("/clima",climaRouter)
 world.allMovement()
 
+weatherData.changeWeather() //fist time
+world.changeWeather()
 app.listen(PORT, () => {
   console.log("allowOrigins:")
   console.log(allowedOrigins)

@@ -7,6 +7,7 @@ import { boat01_MAP_limits, boat02_MAP_limits } from "./boats/config/map.config.
 import { wood_MAP_limits } from "./wood/config/map.config.js";
 import { containers_MAP_limits } from "./containers/config/map.config.js";
 import { containersBehaviour } from "./containers/containersBehaviour.js";
+import { weatherData } from "./weather/weather.js";
 
 export interface MapState {
   dynamicObjects: Record<string, DynamicObject>;   // barcos actuales
@@ -73,13 +74,17 @@ class World{
     }
   }
   async allMovement(){
-    
     await delay(Number(process.env.WAIT_UNTIL_CHANGE)||1000)   
     move_boat01()
     move_boat02()
     containersBehaviour.behaviour()
     woodBehaviour.tick()
     this.allMovement()
-}
+  }
+  async changeWeather(){
+    await delay(1000*5)
+    weatherData.changeWeather()
+    this.changeWeather()
+  }
 }
 export const world:World = World.getInstance()
