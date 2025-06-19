@@ -5,6 +5,7 @@ import express from "express";
 import cors, { CorsOptions } from "cors";
 import { world } from '@src/maps/world.js';
 import { mapRouter } from './routes/map.js';
+import { climaRouter } from './routes/clima.js';
 
 // Carga las variables de entorno desde .env al inicio de la aplicación
 dotenv.config();
@@ -41,7 +42,7 @@ const app = express();
 app.use(cors(corsOptionsAll));
 app.use(express.json());
 app.use("/map", mapRouter);
-
+app.use("/clima",climaRouter)
 world.allMovement()
 
 app.listen(PORT, () => {
