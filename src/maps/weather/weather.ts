@@ -30,7 +30,6 @@ class Weather{
 
 
  changeWeather() {
-  console.log("hola")
   const orientation = ["NE","NW","SE","SW"]
   this.info = {
         mar: {

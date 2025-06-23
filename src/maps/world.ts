@@ -1,6 +1,6 @@
 import { delay } from "../lib/tools/time.js";
 import { DynamicObject } from "../lib/interfaces.js";
-import { move_boat01, move_boat02 } from "./boats/boatBehaviour.js";
+import { boatsBehaviour, move_boat01, move_boat02 } from "./boats/boatBehaviour.js";
 import { woodBehaviour } from "./wood/woodBehaviour.js";
 import { volumeMinMax } from "../lib/tools/spaceInMap.js";
 import { boat01_MAP_limits, boat02_MAP_limits } from "./boats/config/map.config.js";
@@ -75,8 +75,7 @@ class World{
   }
   async allMovement(){
     await delay(Number(process.env.WAIT_UNTIL_CHANGE)||1000)   
-    move_boat01()
-    move_boat02()
+    boatsBehaviour.behaviour()
     containersBehaviour.behaviour()
     woodBehaviour.tick()
     this.allMovement()

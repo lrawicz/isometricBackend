@@ -22,6 +22,11 @@ export interface DynamicObject {
   hasContainer?:number
   hasWood?:number,
   info:Record<string,any>,
+  waitValue?:number,
+  shedule?:{
+    tasks:Partial<DynamicObject>[]
+    taskIndex:number
+  },
   status?:any,
   destiny?:{speed:number,x?:number,y?:number},
   floorType:"ground"|"water",

@@ -5,7 +5,7 @@ import { getMapLimitsByEntity, getSpaceOfObjectInMap, overlap, volumeMinMax } fr
 import { boat01_MAP_limits, boat02_MAP_limits } from "./config/map.config.js";
 
 export function boats01_makeInitialState() {
-  return { dynamicObjects: generateBoats(10,boat01_MAP_limits) };
+  return { dynamicObjects: generateBoats(0,boat01_MAP_limits) };
 }
 
 export function boats02_makeInitialState() {

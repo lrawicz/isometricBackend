@@ -7,12 +7,10 @@ import { container_makeInitialState } from "../maps/containers/containersGenerat
 export const mapRouter = Router();
 
 mapRouter.get("/boats01", (_req: Request, res: Response) => {
-  const mapId  = "boats01"
-  //crea el mapa y mueve los objectos usando tick
-  const state = world.getOrCreateMap(mapId, boats01_makeInitialState);
-  //tick(state,boat01_MAP_limits);
 
-  res.json({ mapId, dynamicObjects: state.dynamicObjects });
+  const mapId  = "boats01"
+  const state = world.getOrCreateMap(mapId, boats01_makeInitialState);
+  res.json({ mapId, dynamicObjects: world.addBackObjects(state.dynamicObjects) });
 });
 mapRouter.get("/boats02", (_req: Request, res: Response) => {
   const mapId  = "boats02";
