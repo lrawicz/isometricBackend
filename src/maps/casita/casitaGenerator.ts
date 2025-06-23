@@ -1,16 +1,29 @@
 import { createContainers } from "../../objects/containers.js";
+import { MapState } from "../world.js";
 
-export function casita_makeInitialState() {
+export function casita_makeInitialState():MapState {
   return { dynamicObjects: 
     {
-    ...createContainers({amount:50,superFilaY:4+4*0,maxRelativeY:2}),
-    ...createContainers({amount:50,superFilaY:4+4*1,maxRelativeY:2}),
-    ...createContainers({amount:50,superFilaY:4+4*2,maxRelativeY:2}),
-    ...createContainers({amount:50,superFilaY:4+4*3,maxRelativeY:2}),
-
-    ...createContainers({amount:50,superFilaY:29+4*0,maxRelativeY:2}),
-    ...createContainers({amount:50,superFilaY:29+4*1,maxRelativeY:2})
+      barrera01:{
+        floorType:"ground",
+        id:"barrera01",
+        orientation:"SE",
+        spriteSelected:"base",
+        info:{},
+        positionFromServer:{x:10,y:9},
+        size:{length:3,width:0},
+        type:"barrera",
+    },
+      barrera02:{
+        floorType:"ground",
+        id:"barrera02",
+        orientation:"SE",
+        spriteSelected:"base",
+        info:{},
+        positionFromServer:{x:14,y:9},
+        size:{length:3,width:0},
+        type:"barrera",
+      },
     }
-
 };
 }
