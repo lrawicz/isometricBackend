@@ -90,11 +90,9 @@ class CasitaBehaviour{
       const maxHeight = 4
       const possibleTypes = ["truck","car"]
       const type = "truck" //possibleTypes[randInt(1,2)-1]
-      const posibleTrayectoria = ["ida","vuelta"]
-      const trayectoria = posibleTrayectoria[randInt(0,posibleTrayectoria.length-1)]
-      const info:any={
-        patente:truckAdmin.crearPatente()
-      }
+      const posibleTrayectoria:("ida"|"vuelta")[] = ["ida","vuelta"]
+      let trayectoria:"ida"|"vuelta" = posibleTrayectoria[randInt(1,posibleTrayectoria.length)-1]
+      const info:any={patente:truckAdmin.crearPatente()}
       let hasContainer = 0
       let hasWood = 0
       let actualHeight = 1
@@ -109,35 +107,58 @@ class CasitaBehaviour{
 
 
       // <Create X value>
-      let possibleX:number[] = [11,12,13,15,16,17]
+      let possibleX:number[] = []
+      switch(trayectoria){
+        case "ida":
+          possibleX.push(11,12,13)
+          break
+        case "vuelta":
+          possibleX.push(15,16,17)
+          break
+      }
       this.vehicules = filterByEntity_array(this.state.dynamicObjects,["car","truck"])
       this.vehicules.map((vehicule:DynamicObject)=>{
           const index = possibleX.indexOf(vehicule.positionFromServer.x)
           if(index>=0) possibleX.splice(index,1);
       })
-      if(possibleX.length===0){
-        console.log("no hay espacio para crear un barco")
-        return null
+      if (possibleX.length === 0) {
+        switch(trayectoria){
+          case "ida":
+            trayectoria = "vuelta"
+            possibleX.push(15,16,17)
+            break
+          case "vuelta":
+            trayectoria = "ida"
+            possibleX.push(11,12,13)
+            break
+        }
+        this.vehicules.map((vehicule:DynamicObject)=>{
+          const index = possibleX.indexOf(vehicule.positionFromServer.x)
+          if(index>=0) possibleX.splice(index,1);
+        })
+        if (possibleX.length === 0) {
+          console.log("no hay espacio para crear un camion")
+          return null
+
+        }
       }
+      //)
       let actualX = 0
       let actualY = 0
       let orientation:Orientation = "SW"
       switch(trayectoria){
         case "ida":
-          /// remove 15,16,17
-          for (let index = 15; index <= 17; index++) {
-            const indexItem = possibleX.indexOf(index)
-            if(index>=0) possibleX.splice(indexItem,1);
+          
+          if(possibleX.length===0){
+            return null
           }
           actualX = possibleX[randInt(0,possibleX.length-1)]
           actualY = 0
           orientation= "SW"
         break
         case "vuelta":
-          /// remove 11,12,13
-          for (let index = 11; index <= 14; index++) {
-            const indexItem = possibleX.indexOf(index)
-            if(index>=0) possibleX.splice(indexItem,1);
+          if(possibleX.length===0){
+            return null
           }
           actualX = possibleX[randInt(0,possibleX.length-1)]
           actualY = casita_MAP_limits.yMax-actualHeight+1
