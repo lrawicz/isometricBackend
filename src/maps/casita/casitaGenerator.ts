@@ -10,8 +10,8 @@ export function casita_makeInitialState():MapState {
         orientation:"SE",
         spriteSelected:"base",
         info:{},
-        positionFromServer:{x:10,y:9},
-        size:{length:3,width:0},
+        positionFromServer:{x:12,y:9.5,superZ:-1},
+        size:{length:4,width:1},
         type:"barrera",
     },
       barrera02:{
@@ -20,8 +20,8 @@ export function casita_makeInitialState():MapState {
         orientation:"SE",
         spriteSelected:"base",
         info:{},
-        positionFromServer:{x:14,y:9},
-        size:{length:3,width:0},
+        positionFromServer:{x:16,y:9.5,superZ:-1 },
+        size:{length:4,width:1},
         type:"barrera",
       },
     }

@@ -134,7 +134,10 @@ class ContainersBehaviour{
     if("Mover camion a container destino" === this.stepStrings[this.scheduleStep]){
       this.truck.info.containerToHave = this.boat.info.containerToHave[this.containerIndexFromBoat]
       const containerDestino = this.state.dynamicObjects[this.truck.info.containerToHave]
-      const destinoY = numeroMasCercano(this.superFilaY,containerDestino.positionFromServer.y) -1
+      let destinoY = numeroMasCercano(this.superFilaY,containerDestino.positionFromServer.y)
+      if(this.truck.orientation==="SW"){
+        destinoY++
+      }
       this.truck.destiny={speed:4,y: destinoY}
       moveObjectUsingDestiny(this.truck,true)
       if(this.truck.destiny?.y === this.truck.positionFromServer.y){
@@ -306,7 +309,6 @@ class ContainersBehaviour{
   }
   //reiniciar todo, incluyendo el stock de contenedores
   hardReset(){
-    console.log("hardReset")
     this.softReset()
     world.resetMap(this.mapId,container_makeInitialState)
   }

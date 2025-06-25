@@ -6,8 +6,8 @@ import { createWood } from "../../objects/wood.js";
 export function wood_makeInitialState() {
   return { dynamicObjects: 
     {
-    ...createWood({amount:50,superFilaY:4}),
-    ...createWood({amount:50,superFilaY:12}),
+    ...createWood({amount:50,superFilaY:4.5}),
+    ...createWood({amount:50,superFilaY:12.5}),
     }
 
 };

@@ -22,7 +22,7 @@ class CasitaBehaviour{
   barrera01:DynamicObject|undefined = undefined
   barrera02:DynamicObject|undefined = undefined
   //extras
-  MaxVehicules:number = 4
+  MaxVehicules:number = 5
   //logic
   public static getinstance(): CasitaBehaviour {
     if (this._instance === null)this._instance = new CasitaBehaviour();
@@ -30,7 +30,7 @@ class CasitaBehaviour{
   }
   behaviour(){
     this.tick()
-    removeObjectsOutsideMap(this.mapId,false)
+    //removeObjectsOutsideMap(this.mapId,false)
   }
 
   tick(){
@@ -61,7 +61,6 @@ class CasitaBehaviour{
           delete task.waitValue
         }
         this.state.dynamicObjects[vehicule.id] = vehicule
-        return null
       }
       if(vehicule.destiny){
         moveObjectUsingDestiny(vehicule)
@@ -69,14 +68,15 @@ class CasitaBehaviour{
           vehicule.shedule.taskIndex++
           delete vehicule.destiny
           
-          if(vehicule.shedule.taskIndex===vehicule.shedule.tasks.length){
-            delete this.state.dynamicObjects[vehicule.id]
-            return null              
-          }
+
 
         }
         this.state.dynamicObjects[vehicule.id] = vehicule
-        return null
+      }
+
+      if(vehicule.shedule.taskIndex===vehicule.shedule.tasks.length){
+        delete this.state.dynamicObjects[vehicule.id]
+        return null              
       }
     })
 
@@ -87,10 +87,10 @@ class CasitaBehaviour{
     createVehicule(){
       if(!this.state) return null
       const defaultSpeed = 2
-      const maxHeight = 4
+      const maxHeight = 3
       const possibleTypes = ["truck","car"]
       const type = "truck" //possibleTypes[randInt(1,2)-1]
-      const posibleTrayectoria:("ida"|"vuelta")[] = ["ida","vuelta"]
+      const posibleTrayectoria:("ida"|"vuelta")[] = ["ida"]//,"ida"]
       let trayectoria:"ida"|"vuelta" = posibleTrayectoria[randInt(1,posibleTrayectoria.length)-1]
       const info:any={patente:truckAdmin.crearPatente()}
       let hasContainer = 0
@@ -110,10 +110,10 @@ class CasitaBehaviour{
       let possibleX:number[] = []
       switch(trayectoria){
         case "ida":
-          possibleX.push(11,12,13)
+          possibleX.push(11.5,12.5,13.5)
           break
         case "vuelta":
-          possibleX.push(15,16,17)
+          possibleX.push(15.5,16.5,17.5)
           break
       }
       this.vehicules = filterByEntity_array(this.state.dynamicObjects,["car","truck"])
@@ -125,11 +125,11 @@ class CasitaBehaviour{
         switch(trayectoria){
           case "ida":
             trayectoria = "vuelta"
-            possibleX.push(15,16,17)
+            possibleX.push(15.5,16.5,17.5)
             break
           case "vuelta":
             trayectoria = "ida"
-            possibleX.push(11,12,13)
+            possibleX.push(11.5,12.5,13.5)
             break
         }
         this.vehicules.map((vehicule:DynamicObject)=>{
@@ -188,22 +188,28 @@ class CasitaBehaviour{
       /// add shedule
       vehicule.shedule?.tasks.push({waitValue:1})
       
+
+      //1) hasta la primera barrera
       if(trayectoria==="ida"){
         vehicule.shedule?.tasks.push({
-          destiny:{speed:defaultSpeed,y:8-actualHeight+2}
+          destiny:{speed:defaultSpeed,y:9.5-(actualHeight/2)}
         })
         
       }else{
         vehicule.shedule?.tasks.push({
-          destiny:{speed:defaultSpeed,y:10}
+          destiny:{speed:defaultSpeed,y:9.5 + (actualHeight/2)} // TODO
         })
       }
+
+
+      //2) espera
       vehicule.shedule?.tasks.push({
-        waitValue:1
+        waitValue:3
       })
+      //3) tomarse el palo
       if(trayectoria==="ida"){
         vehicule.shedule?.tasks.push({
-          destiny:{speed:defaultSpeed,y:casita_MAP_limits.yMax}
+          destiny:{speed:defaultSpeed,y:casita_MAP_limits.yMax+2}
         })
   
       }else{
@@ -211,7 +217,9 @@ class CasitaBehaviour{
           destiny:{speed:defaultSpeed,y:0}
         })
       }
-
+      vehicule.shedule?.tasks.push({
+        waitValue:1
+      })
       this.vehicules.push(vehicule)
 
       this.state.dynamicObjects[this.vehicules[this.vehicules.length-1].id] = this.vehicules[this.vehicules.length-1]

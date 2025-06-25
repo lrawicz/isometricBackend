@@ -38,7 +38,7 @@ class WoodBehaviour{
         }
       }
       this.truck = truckAdmin.addTruck({
-        positionFromServer:{x:28,y:10},
+        positionFromServer:{x:28,y:9.5},
         size:{length:4,width:1},
         hasWood:0,
         orientation:"NW"

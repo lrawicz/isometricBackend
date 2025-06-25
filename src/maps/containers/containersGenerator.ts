@@ -5,19 +5,19 @@ import { truckAdmin } from "@src/objects/truck.js";
 export function container_makeInitialState() {
   return { dynamicObjects: 
     {
-    ...createContainers({amount:8,superFilaY:2,maxRelativeY:2,minX:2,maxX:10}),
-    ...createContainers({amount:8,superFilaY:2,maxRelativeY:2,minX:13,maxX:21}),
+    ...createContainers({amount:8,superFilaY:2.5,maxRelativeY:2,minX:2.5,maxX:10}),
+    ...createContainers({amount:8,superFilaY:2.5,maxRelativeY:2,minX:13.5,maxX:21}),
 
-    ...createContainers({amount:8,superFilaY:5,maxRelativeY:2,minX:2,maxX:10}),
-    ...createContainers({amount:8,superFilaY:5,maxRelativeY:2,minX:13,maxX:21}),
-
-
-    ...createContainers({amount:8,superFilaY:9,maxRelativeY:2,minX:2,maxX:10}),
-    ...createContainers({amount:8,superFilaY:9,maxRelativeY:2,minX:13,maxX:21}),
+    ...createContainers({amount:8,superFilaY:5.5,maxRelativeY:2,minX:2.5,maxX:10}),
+    ...createContainers({amount:8,superFilaY:5.5,maxRelativeY:2,minX:13.5,maxX:21}),
 
 
-    ...createContainers({amount:8,superFilaY:12,maxRelativeY:2,minX:2,maxX:10}),
-    ...createContainers({amount:8,superFilaY:12,maxRelativeY:2,minX:13,maxX:21}),
+    ...createContainers({amount:8,superFilaY:9.5,maxRelativeY:2,minX:2.5,maxX:10}),
+    ...createContainers({amount:8,superFilaY:9.5,maxRelativeY:2,minX:13.5,maxX:21}),
+
+
+    ...createContainers({amount:8,superFilaY:12.5,maxRelativeY:2,minX:2.5,maxX:10}),
+    ...createContainers({amount:8,superFilaY:12.5,maxRelativeY:2,minX:13.5,maxX:21}),
 
     
     ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:2}}),
