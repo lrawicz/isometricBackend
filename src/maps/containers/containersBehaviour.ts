@@ -160,7 +160,7 @@ class ContainersBehaviour{
       const destinoY =numeroMasCercano(this.superFilaY,containerDestino.positionFromServer.y)
       this.actualMontacargaIndex = this.montacargas
         .reduce((prev:number,actualMontacarga:DynamicObject,index:number)=>{
-          if(actualMontacarga.positionFromServer.y === destinoY) return index
+          if(actualMontacarga.positionFromServer.y-1 === destinoY) return index
           return prev
         },-1)
       if(this.actualMontacargaIndex===undefined) return null  

@@ -20,10 +20,10 @@ export function container_makeInitialState() {
     ...createContainers({amount:8,superFilaY:12.5,maxRelativeY:2,minX:13.5,maxX:21}),
 
     
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:2}}),
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:5}}),
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:9}}),
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:2,y:12}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:1.5,y:3}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:1.5,y:6}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:1.5,y:10}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:1.5,y:13}}),
     ...montacargasAdmin.addGrua({positionFromServer:
       {x:31,y:18},size:{length:7,width:1}
     }),
