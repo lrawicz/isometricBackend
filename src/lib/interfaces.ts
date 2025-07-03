@@ -6,7 +6,8 @@ export interface Size {
 
 export interface Position{
   x:number,
-  y:number
+  y:number,
+  z?:number,
   superZ?:number
 }  
 
@@ -27,6 +28,7 @@ export interface DynamicObject {
     tasks:Partial<DynamicObject>[]
     taskIndex:number
   },
+  color?:string,
   status?:any,
   destiny?:{speed:number,x?:number,y?:number},
   floorType:"ground"|"water",

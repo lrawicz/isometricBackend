@@ -9,6 +9,7 @@ import { containers_MAP_limits } from "./containers/config/map.config.js";
 import { containersBehaviour } from "./containers/containersBehaviour.js";
 import { weatherData } from "./weather/weather.js";
 import { casitaBehaviour } from "./casita/casitaBehaviour.js";
+import { generalBehaviour } from "./general/generalBehaviour.js";
 
 export interface MapState {
   dynamicObjects: Record<string, DynamicObject>;   // barcos actuales
@@ -80,6 +81,7 @@ class World{
     containersBehaviour.behaviour()
     casitaBehaviour.behaviour() 
     woodBehaviour.tick()
+    generalBehaviour.behaviour()
     this.allMovement()
   }
   async changeWeather(){

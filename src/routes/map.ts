@@ -4,6 +4,7 @@ import { wood_makeInitialState } from "../maps/wood/woodGenerator.js";
 import { world } from "../maps/world.js";
 import { container_makeInitialState } from "../maps/containers/containersGenerator.js";
 import { casita_makeInitialState } from "@src/maps/casita/casitaGenerator.js";
+import { general_makeInitialState } from "@src/maps/general/generalGenerator.js";
 
 export const mapRouter = Router();
 
@@ -43,4 +44,10 @@ mapRouter.get("/wood", (_req: Request, res: Response) => {
   const state = world.getOrCreateMap(mapId, wood_makeInitialState);
 
   res.json({ mapId, dynamicObjects: state.dynamicObjects });
+});
+
+mapRouter.get("/general", (_req: Request, res: Response) => {
+  const mapId  = "general";
+  const state = world.getOrCreateMap(mapId, general_makeInitialState);
+  res.json({ mapId, dynamicObjects: world.addBackObjects(state.dynamicObjects) });
 });
