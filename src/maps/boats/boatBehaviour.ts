@@ -106,26 +106,33 @@ class BoatsBehaviour{
       if(!this.state) return null
       const country = countries[randInt(0,countries.length-1)]
       const info:any={
-        shipId:`${randInt(100000,999999)}`,
-        ShipName:`${randWord()} ${randWord()}`,
-        MMSI:`${randInt(100000000,9999999999)}`,
-        IMO:`${randInt(1000000,9999999)}`,
-        yearBuild:randInt(1980,2023),
-        country:{
-          flag:country.Alpha2Code,
-          shipCountry:country.name
+        identificador:{
+          shipId:`${randInt(100000,999999)}`,
+          ShipName:`${randWord()} ${randWord()}`,
+          MMSI:`${randInt(100000000,9999999999)}`,
+          IMO:`${randInt(1000000,9999999)}`,
+          yearBuild:randInt(1980,2023),
+          country:{
+            flag:country.Alpha2Code,
+            shipCountry:country.name
+          },
+          type:{
+            shipType:"89",
+            typeName:"Oil/Chemical Tanker",
+            aisTypeSummary:"Tanker",
+            shipClass:"HANDYSIZE",
+          },
+          market:"SUPPORTING VESSELS"
         },
-        type:{
-          shipType:"89",
-          typeName:"Oil/Chemical Tanker",
-          aisTypeSummary:"Tanker",
-          shipClass:"HANDYSIZE",
-        },
-        market:"SUPPORTING VESSELS"
-        
+        size:{
+          width:100,
+          height:200
+        }        
       }
 
-      const boatLength = randInt(4,6)
+      const boatWidth = randInt(1,4)
+      const boatLength = randInt(4,6) *boatWidth
+
 
       // <Create Y value>
       let possibleY:number[] = []
@@ -193,7 +200,7 @@ class BoatsBehaviour{
           taskIndex:0
         },
 
-        size:{length:boatLength,width:1},
+        size:{length:boatLength,width:boatWidth},
         type:"boat",
         spriteSelected:"base",
         hasContainer:0
