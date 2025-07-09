@@ -5,6 +5,7 @@ import { truckAdmin } from "../../objects/truck.js";
 import { DynamicObject } from "../../lib/interfaces.js";
 import { volumeMinMax } from "../../lib/tools/spaceInMap.js";
 import { createWood, removeWoodFromMap } from "../../objects/wood.js";
+import { groundLevel } from "@src/zlevel.js";
 
 class WoodBehaviour{
   private static _instance:WoodBehaviour | null = null;
@@ -38,7 +39,7 @@ class WoodBehaviour{
         }
       }
       this.truck = truckAdmin.addTruck({
-        positionFromServer:{x:28,y:9.5},
+        positionFromServer:{x:28,y:9.5,z:groundLevel+1},
         size:{length:4,width:1},
         hasWood:0,
         orientation:"NW"

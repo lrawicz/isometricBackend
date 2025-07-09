@@ -9,6 +9,7 @@ import { randInt } from "@src/lib/tools/mathTools.js";
 import { randomInt, randomUUID } from "crypto";
 import { countries } from "@src/lib/tools/countries.js";
 import { randWord } from "@src/lib/tools/bip-39Words/randWord.js";
+import { waterLevel } from "@src/zlevel.js";
 
 export function move_boat01(){
     const state = world.getOrCreateMap("boats01", boats01_makeInitialState);
@@ -81,7 +82,7 @@ class BoatsBehaviour{
           return null
         }
         if(boat.destiny){
-          moveObjectUsingDestiny(boat)
+          moveObjectUsingDestiny({entity:boat})
           if(boat.destiny?.x === boat.positionFromServer.x||boat.destiny?.y === boat.positionFromServer.y){
             boat.shedule.taskIndex++
             delete boat.destiny
@@ -162,7 +163,7 @@ class BoatsBehaviour{
         id:`boat-${randomUUID()}`,
         info,
         orientation:"NW",
-        positionFromServer:{x:boat01_MAP_limits.xMax-boatLength,y:actualY},
+        positionFromServer:{x:boat01_MAP_limits.xMax-boatLength,y:actualY,z:waterLevel+1},
         shedule:{
           tasks:[
             {

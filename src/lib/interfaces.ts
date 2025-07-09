@@ -7,30 +7,48 @@ export interface Size {
 export interface Position{
   x:number,
   y:number,
-  z?:number,
+  z:number,
   superZ?:number
 }  
 
 export type Orientation = "NW"|"NE"|"SE"|"SW"
 
+export interface shedule {
+  tasks:Partial<DynamicObject>[]
+  taskIndex:number
+}
 export interface DynamicObject {
+  
   id: string;
+  type:string
+
   size: Size;
   positionFromServer:Position
   orientation:Orientation
+  
   spriteSelected:string
-  type:string
+  
   hasContainer?:number
+  containers?:Omit<DynamicObject, "position" | "positionFromServer">[];
   hasWood?:number,
+
   info:Record<string,any>,
+  containersToHave?:string[],
+  //animation
+  active?:boolean,
+  destiny?:{speed:number,x?:number,y?:number,z?:number},
+  shedule?:shedule,
   waitValue?:number,
-  shedule?:{
-    tasks:Partial<DynamicObject>[]
-    taskIndex:number
-  },
+  activeTargets?:string[],
+
+  //childs
+  childList?:DynamicObject[],
+  removeChilds?:string[],
+  addChilds?:string[],
+  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
+  
   color?:string,
   status?:any,
-  destiny?:{speed:number,x?:number,y?:number},
   floorType:"ground"|"water",
   nonInteractive?:boolean
 }

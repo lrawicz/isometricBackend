@@ -13,11 +13,18 @@ import { generalBehaviour } from "./general/generalBehaviour.js";
 
 export interface MapState {
   dynamicObjects: Record<string, DynamicObject>;   // barcos actuales
+  zLevel?:{
+    waterLevel:number,
+    groundLevel:number,
+    maxLevel:number
+  }
 }
 class World{
   private static instance: World;
   private maps:Map<string,MapState>
   private mapLimits:Map<string,volumeMinMax>
+  public waterLevel:number  = 2
+  public groundLevel:number = 4
   private constructor() {
     this.maps = new Map<string,MapState>
     this.mapLimits = new Map<string,volumeMinMax>

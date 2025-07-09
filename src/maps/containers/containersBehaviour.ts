@@ -5,6 +5,7 @@ import { DynamicObject } from "../../lib/interfaces.js";
 import { createBoat } from "../../objects/boat.js";
 import { numeroMasCercano, shuffle } from "../../lib/tools/mathTools.js";
 import { filterByEntity_array } from "@src/lib/tools/dynamicObject.js";
+import { waterLevel } from "@src/zlevel.js";
 
 class ContainersBehaviour{
   private static _instance:ContainersBehaviour | null = null;
@@ -19,7 +20,8 @@ class ContainersBehaviour{
   allContainersIds:string[] = [] 
 
   boat:DynamicObject|undefined = undefined
-  boatLength:number = 4
+  boatWidth:number = 4
+  boatLength:number = 17
 
   montacargas:DynamicObject[] = []
   truck:DynamicObject|undefined = undefined
@@ -99,9 +101,9 @@ class ContainersBehaviour{
 
 
       this.boat = createBoat({
-        positionFromServer:{x:37,y:27+this.boatLength-2},
+        positionFromServer:{x:39,y:27+this.boatLength-2,z:waterLevel+1},
         destiny:{speed:3,y:16},
-        size:{length:this.boatLength,width:1},
+        size:{length:this.boatLength,width:this.boatWidth},
         orientation:"NE",
         info:{
           containerToHave:subSetOfContainersIds
@@ -116,7 +118,7 @@ class ContainersBehaviour{
 
     // 02) MOVER BARCO A PRIMER DESTINO
     if("Mover barcos a primer destino" ===this.stepStrings[this.scheduleStep]){ 
-      moveObjectUsingDestiny(this.boat)
+      moveObjectUsingDestiny({entity:this.boat})
       if(this.boat.destiny?.y === this.boat.positionFromServer.y){
         delete this.boat.destiny
         this.scheduleStep++ // next step
@@ -139,7 +141,7 @@ class ContainersBehaviour{
         destinoY++
       }
       this.truck.destiny={speed:4,y: destinoY}
-      moveObjectUsingDestiny(this.truck,true)
+      moveObjectUsingDestiny({entity:this.truck,changeOrientationSprite:true})
       if(this.truck.destiny?.y === this.truck.positionFromServer.y){
         delete this.truck.destiny
         this.scheduleStep++ // next step
@@ -169,7 +171,7 @@ class ContainersBehaviour{
         x:containerDestino.positionFromServer.x
       }
       this.montacargas[this.actualMontacargaIndex].info.containerToHave = this.truck.info.containerToHave
-      moveObjectUsingDestiny(this.montacargas[this.actualMontacargaIndex])
+      moveObjectUsingDestiny({entity:this.montacargas[this.actualMontacargaIndex]})
       if(this.montacargas[this.actualMontacargaIndex].destiny?.x === this.montacargas[this.actualMontacargaIndex].positionFromServer.x){
         this.scheduleStep++ // next step
       }
@@ -215,7 +217,7 @@ class ContainersBehaviour{
         speed:3,
         x:this.truck.positionFromServer.x -2
       }
-      moveObjectUsingDestiny(this.montacargas[this.actualMontacargaIndex])
+      moveObjectUsingDestiny({entity:this.montacargas[this.actualMontacargaIndex]})
       if(this.montacargas[this.actualMontacargaIndex].destiny?.x === this.montacargas[this.actualMontacargaIndex].positionFromServer.x){
         delete this.montacargas[this.actualMontacargaIndex].destiny
         this.scheduleStep++ // next step
@@ -246,7 +248,7 @@ class ContainersBehaviour{
         speed:3,
         y:this.boat.positionFromServer.y
       }
-      moveObjectUsingDestiny(this.truck,true)
+      moveObjectUsingDestiny({entity:this.truck,changeOrientationSprite:true})
       if(this.truck.destiny?.y === this.truck.positionFromServer.y){
         delete this.truck.destiny
         this.scheduleStep++ // next step
@@ -287,7 +289,7 @@ class ContainersBehaviour{
         y:-this.boat.size.length,
         speed:3
       }
-      moveObjectUsingDestiny(this.boat)
+      moveObjectUsingDestiny({entity:this.boat})
       if(this.boat.destiny?.y === this.boat.positionFromServer.y) {
         this.reiterations.actual++
         if(this.reiterations.actual < this.reiterations.max){

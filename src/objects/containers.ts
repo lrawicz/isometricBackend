@@ -1,3 +1,4 @@
+import { groundLevel } from "@src/zlevel.js"
 import { DynamicObject } from "../lib/interfaces.js"
 import { randInt } from "../lib/tools/mathTools.js"
 import { randomUUID } from "crypto"
@@ -41,13 +42,13 @@ export function createContainers_new(
         const subY = randInt(0,2)
         const y = data.superFilaY + randInt(0,data.maxRelativeY-1)+(subY)/3+1/(3*2)
         const x = randInt(data.minX,data.maxX)
-        const info = {identificador:createIDForContainer()}
+        const info = {identificador:{id:`${createIDForContainer()}-test`}}
         const container:DynamicObject ={
             floorType: "ground",
             id:`container-${randomUUID()}`,
             info,
             orientation:"SE",
-            positionFromServer:{x,y,z:0},
+            positionFromServer:{x,y,z:groundLevel+1},
             size:{width:1/3,length:1,height:0.5},
             type:"container",
             color:possibleColors[randInt(0,possibleColors.length-1)],
@@ -95,7 +96,7 @@ export function createContainers(
             id:`container-${randomUUID()}`,
             info:{containers:containerInfo},
             orientation:"SE",
-            positionFromServer:{x,y},
+            positionFromServer:{x,y,z:groundLevel+1},
             size:{length:1,width:1},
             type:"container",
             spriteSelected:`long${subAmount}`,

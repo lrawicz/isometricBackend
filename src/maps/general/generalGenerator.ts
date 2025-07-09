@@ -1,8 +1,10 @@
 import { montacargasAdmin } from "@src/objects/montacargas.js";
 import { createContainers, createContainers_new } from "../../objects/containers.js";
+import { groundLevel } from "@src/zlevel.js";
 
 export function general_makeInitialState() {
-  return { dynamicObjects: {
+  return { 
+    dynamicObjects: {
     ...createContainers_new({amount:20,superFilaY:37,maxRelativeY:2,minX:49.5,maxX:58.5}),
     ...createContainers_new({amount:20,superFilaY:37,maxRelativeY:2,minX:60.5,maxX:69.5}),
 
@@ -15,9 +17,9 @@ export function general_makeInitialState() {
     ...createContainers_new({amount:20,superFilaY:47,maxRelativeY:2,minX:49.5,maxX:58.5}),
     ...createContainers_new({amount:20,superFilaY:47,maxRelativeY:2,minX:60.5,maxX:69.5}),
 
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:38}}),
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:41}}),
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:45}}),
-    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:48}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:38,z:groundLevel+1}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:41,z:groundLevel+1}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:45,z:groundLevel+1}}),
+    ...montacargasAdmin.addMontacargas({positionFromServer:{x:48.5,y:48,z:groundLevel+1}}),
   }};
 }

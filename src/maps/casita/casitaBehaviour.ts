@@ -10,6 +10,7 @@ import { randWord } from "@src/lib/tools/bip-39Words/randWord.js";
 import { casita_makeInitialState } from "./casitaGenerator.js";
 import { casita_MAP_limits } from "./config/map.config.js";
 import { truckAdmin } from "@src/objects/truck.js";
+import { groundLevel } from "@src/zlevel.js";
 
 class CasitaBehaviour{
   private static _instance:CasitaBehaviour | null = null;
@@ -63,7 +64,7 @@ class CasitaBehaviour{
         this.state.dynamicObjects[vehicule.id] = vehicule
       }
       if(vehicule.destiny){
-        moveObjectUsingDestiny(vehicule)
+        moveObjectUsingDestiny({entity:vehicule})
         if(vehicule.destiny?.x === vehicule.positionFromServer.x||vehicule.destiny?.y === vehicule.positionFromServer.y){
           vehicule.shedule.taskIndex++
           delete vehicule.destiny
@@ -172,7 +173,7 @@ class CasitaBehaviour{
         id:`${type}-${randomUUID()}`,
         info,
         orientation,
-        positionFromServer:{x:actualX,y:actualY},
+        positionFromServer:{x:actualX,y:actualY,z:groundLevel+1},
         shedule:{
           tasks:[],
           taskIndex:0

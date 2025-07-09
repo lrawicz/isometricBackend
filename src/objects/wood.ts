@@ -1,3 +1,4 @@
+import { groundLevel } from "@src/zlevel.js"
 import { DynamicObject } from "../lib/interfaces.js"
 import { randomOrder_array } from "../lib/tools/dynamicObject.js"
 import { randInt } from "../lib/tools/mathTools.js"
@@ -35,7 +36,7 @@ export function createWood(
             id:`wood-${randomUUID()}`,
             info:{},
             orientation:"SE",
-            positionFromServer:{x,y:y},
+            positionFromServer:{x,y:y,z:groundLevel+1},
             size:{length:1,width:1,height},
             type:"wood",
             spriteSelected:"base",

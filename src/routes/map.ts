@@ -5,6 +5,7 @@ import { world } from "../maps/world.js";
 import { container_makeInitialState } from "../maps/containers/containersGenerator.js";
 import { casita_makeInitialState } from "@src/maps/casita/casitaGenerator.js";
 import { general_makeInitialState } from "@src/maps/general/generalGenerator.js";
+import { groundLevel, maxZLevel, waterLevel } from "@src/zlevel.js";
 
 export const mapRouter = Router();
 
@@ -49,5 +50,13 @@ mapRouter.get("/wood", (_req: Request, res: Response) => {
 mapRouter.get("/general", (_req: Request, res: Response) => {
   const mapId  = "general";
   const state = world.getOrCreateMap(mapId, general_makeInitialState);
-  res.json({ mapId, dynamicObjects: world.addBackObjects(state.dynamicObjects) });
+  res.json({ 
+    mapId, 
+    dynamicObjects: world.addBackObjects(state.dynamicObjects),
+    zLevel:{
+      groundLevel,
+      waterLevel,
+      maxLevel: maxZLevel
+    }
+  });
 });

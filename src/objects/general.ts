@@ -15,19 +15,19 @@ export function removeObjectsOutsideMap(mapID:string,conExcedente:boolean= true)
     if(!map||!mapLimits) return null
     Object.values(map.dynamicObjects)
         .filter((item:DynamicObject )=>{
-        let offset:Position = {x:0,y:0}
+        let offset:Position = {x:0,y:0,z:0}
         switch(item.orientation){
             case "NW":
-                offset = {x:item.size.length-1,y:item.size.width-1}
+                offset = {x:item.size.length-1,y:item.size.width-1,z:0}
             break
             case "NE":
-                offset = {x:item.size.width-1,y:item.size.length-1}
+                offset = {x:item.size.width-1,y:item.size.length-1,z:0}
             break
             case "SW":
-                offset = {x:item.size.length-1,y:item.size.width-1}
+                offset = {x:item.size.length-1,y:item.size.width-1,z:0}
             break
             case "SE":
-                offset = {x:item.size.width-1,y:item.size.length-1}
+                offset = {x:item.size.width-1,y:item.size.length-1,z:0}
             break
         }
         if(conExcedente){
@@ -46,67 +46,78 @@ export function removeObjectsOutsideMap(mapID:string,conExcedente:boolean= true)
         delete map.dynamicObjects[item.id]
     })
 }
-export function moveObjectUsingDestiny(entity:DynamicObject,changeOrientationSprite?:boolean){
-    if(!entity.destiny){
-        console.log("no hay destino")
-        return false
-    }
-    if(entity.destiny.x===undefined && entity.destiny.y===undefined) {
-        console.log("no hay x o y en destino")
+export function moveObjectUsingDestiny(data:{
+    entity:DynamicObject,
+    changeOrientationSprite?:boolean,
+    anotherDestiny?:{speed:number,x?:number,y?:number,z?:number}
+}){
+    let entity = data.entity
+    let changeOrientationSprite = data.changeOrientationSprite||false
+    let destiny:{speed:number,x?:number,y?:number,z?:number} = {...{speed:0},...entity.destiny, ...data.anotherDestiny}
+
+    if(destiny.x===undefined && destiny.y===undefined && destiny.z===undefined) {
+        console.log("no hay x,y o z en destino")
         return false
     }
     let orientationToUse:Orientation|null = null
     let speed:number = 0
 
-    if(entity.destiny.x !== undefined ){
-        speed = Math.min(Math.abs(entity.positionFromServer.x-(entity.destiny?.x||0)),entity.destiny.speed)
-        if(entity.destiny.x>entity.positionFromServer.x) orientationToUse="SE"
-        if(entity.destiny.x<entity.positionFromServer.x) orientationToUse="NW"
+    if(destiny.x !== undefined ){
+        speed = Math.min(Math.abs(entity.positionFromServer.x-(entity.destiny?.x||0)),destiny.speed)
+        if(destiny.x>entity.positionFromServer.x) orientationToUse="SE"
+        if(destiny.x<entity.positionFromServer.x) orientationToUse="NW"
     }
-    if(entity.destiny.y !== undefined ){
-        speed = Math.min(Math.abs(entity.positionFromServer.y-(entity.destiny?.y||0)),entity.destiny.speed)
-        if(entity.destiny.y<entity.positionFromServer.y) orientationToUse="NE"
-        if(entity.destiny.y>entity.positionFromServer.y) orientationToUse="SW"
+    if(destiny.y !== undefined ){
+        speed = Math.min(Math.abs(entity.positionFromServer.y-(entity.destiny?.y||0)),destiny.speed)
+        if(destiny.y<entity.positionFromServer.y) orientationToUse="NE"
+        if(destiny.y>entity.positionFromServer.y) orientationToUse="SW"
+    }
+    if(destiny.z !== undefined && entity.positionFromServer.z !== undefined){
+        speed = Math.min(Math.abs(entity.positionFromServer.z-(entity.destiny?.z||0)),destiny.speed)
+        entity.positionFromServer.z +=  (destiny.z<entity.positionFromServer.z)?-speed:speed
+        return null
     }
     if(!orientationToUse) return null
     if(changeOrientationSprite) entity.orientation = orientationToUse
-    let offset:Position = {x:0,y:0}
+    let offset:Position = {x:0,y:0,z:0}
     switch(orientationToUse){
         case "NW":
-            offset = {x:-speed,y:0}
+            offset = {x:-speed,y:0,z:0}
         break;
         case "NE":
-            offset = {x:0,y:-speed}
+            offset = {x:0,y:-speed,z:0}
         break;
         case "SW":
-            offset = {x:0,y:+speed}
+            offset = {x:0,y:+speed,z:0}
         break;
         case "SE":
-            offset = {x:+speed,y:0}
+            offset = {x:+speed,y:0,z:0}
         break;
     }
     entity.positionFromServer.x += offset.x
     entity.positionFromServer.y += offset.y
-  
+    entity.childList?.map((child:DynamicObject)=>{
+        moveObjectUsingDestiny({entity:child,changeOrientationSprite,anotherDestiny:entity.destiny})
+    })
 }
 export function moveObject(mapId:string, entityId:string, speed:number=1, newOrientation?:Orientation){
         const map:MapState|undefined = world.getMap(mapId)
         if(!map) return console.log(`no hay mapa ${mapId}`)
         const entity = map.dynamicObjects[entityId]
         if(newOrientation) entity.orientation = newOrientation
-        let offset:Position = {x:0,y:0}
+        let offset:Position = {x:0,y:0,z:0}
         switch(entity.orientation){
             case "NW":
-                offset = {x:-speed,y:0}
+                offset = {x:-speed,y:0,z:0}
             break;
             case "NE":
-                offset = {x:0,y:-speed}
+                offset = {x:0,y:-speed,z:0}
             break;
             case "SW":
-                offset = {x:0,y:+speed}
+                offset = {x:0,y:+speed,z:0}
             break;
             case "SE":
-                offset = {x:+speed,y:0}
+                offset = {x:+speed,y:0,z:0}
             break;
         }
         map.dynamicObjects[entityId].positionFromServer.x += offset.x
@@ -119,19 +130,19 @@ export function moveObject2(entity:DynamicObject, speed:number=1, newOrientation
 
     const orientationToUse = newOrientation||entity.orientation
     if(changeOrientationSprite) entity.orientation = orientationToUse
-    let offset:Position = {x:0,y:0}
+    let offset:Position = {x:0,y:0,z:0}
     switch(orientationToUse){
         case "NW":
-            offset = {x:-speed,y:0}
+            offset = {x:-speed,y:0,z:0}
         break;
         case "NE":
-            offset = {x:0,y:-speed}
+            offset = {x:0,y:-speed,z:0}
         break;
         case "SW":
-            offset = {x:0,y:+speed}
+            offset = {x:0,y:+speed,z:0}
         break;
         case "SE":
-            offset = {x:+speed,y:0}
+            offset = {x:+speed,y:0,z:0}
         break;
     }
     entity.positionFromServer.x += offset.x

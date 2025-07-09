@@ -1,11 +1,7 @@
 import { world } from "../world.js";
 import { parking_makeInitialState } from "./parkingGenerator.js";
-import { moveObjectUsingDestiny, removeObjectsOutsideMap } from "../../objects/general.js";
-import { truckAdmin } from "../../objects/truck.js";
+import {  removeObjectsOutsideMap } from "../../objects/general.js";
 import { DynamicObject } from "../../lib/interfaces.js";
-import { createBoat } from "../../objects/boat.js";
-import { createContainers } from "../../objects/containers.js";
-import { randInt } from "@src/lib/tools/mathTools.js";
 
 class ParkingBehaviour{
   private static _instance:ParkingBehaviour | null = null;

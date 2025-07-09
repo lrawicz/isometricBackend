@@ -1,3 +1,4 @@
+import { groundLevel } from "@src/zlevel.js";
 import { DynamicObject, Orientation, Position } from "../lib/interfaces.js";
 import { MapState, world } from "../maps/world.js";
 import { randomUUID } from "crypto";
@@ -23,7 +24,7 @@ class MontacargasAdmin{
             id:"TO BE SET",
             info:{},
             orientation:"SE",
-            positionFromServer:{x:0,y:0},
+            positionFromServer:{x:0,y:0,z:groundLevel+1},
             size:{width:4,length:4,height:4},
             type:"grua",
             spriteSelected:"base",
@@ -49,7 +50,7 @@ class MontacargasAdmin{
             id:"TO BE SET",
             info:{},
             orientation:"SE",
-            positionFromServer:{x:0,y:0},
+            positionFromServer:{x:0,y:0,z:groundLevel+1},
             size:{length:1,width:2,height:1},
             type:"montacargas",
             spriteSelected:"base",

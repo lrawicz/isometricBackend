@@ -3,6 +3,7 @@ import { boatInfo, boatMaxLength, boatMaxWidth, boatMinLength, boatMinWidth } fr
 import { DynamicObject, Size, Orientation } from "../../lib/interfaces.js";
 import { getMapLimitsByEntity, getSpaceOfObjectInMap, overlap, volumeMinMax } from "../../lib/tools/spaceInMap.js";
 import { boat01_MAP_limits, boat02_MAP_limits } from "./config/map.config.js";
+import { waterLevel } from "@src/zlevel.js";
 
 export function boats01_makeInitialState() {
   return { dynamicObjects: generateBoats(0,boat01_MAP_limits) };
@@ -47,7 +48,7 @@ export function boats02_makeInitialState() {
       }
       const candidate: DynamicObject = { 
         id: `dynamincObject-${dynamicObjects.length}`, 
-        positionFromServer:{x, y}, 
+        positionFromServer:{x, y,z:waterLevel+1}, 
         size,
         info,
         orientation: orientation,
