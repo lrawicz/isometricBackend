@@ -67,7 +67,7 @@ class World{
       const newItem:DynamicObject =  JSON.parse(JSON.stringify(item))
       newItem.id = newItem.id.replace("-Front","-Back")
       newItem.positionFromServer.y = newItem.positionFromServer.y
-      newItem.positionFromServer.superZ = -1
+      newItem.positionFromServer.subZ = -1
       newItem.nonInteractive= true
       return newItem
     }).reduce((prev:any,curr:DynamicObject)=>{

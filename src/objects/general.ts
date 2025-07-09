@@ -60,40 +60,44 @@ export function moveObjectUsingDestiny(data:{
         return false
     }
     let orientationToUse:Orientation|null = null
-    let speed:number = 0
-
+    let speedX:number = 0
+    let speedY:number = 0
+    let speedZ:number = 0
     if(destiny.x !== undefined ){
-        speed = Math.min(Math.abs(entity.positionFromServer.x-(destiny?.x||0)),destiny.speed)
+        speedX = Math.min(Math.abs(entity.positionFromServer.x-(destiny?.x||0)),destiny.speed)
+        if(destiny.x<entity.positionFromServer.x) speedX = speedX*-1
         if(destiny.x>entity.positionFromServer.x) orientationToUse="SE"
         if(destiny.x<entity.positionFromServer.x) orientationToUse="NW"
     }
     if(destiny.y !== undefined ){
-        speed = Math.min(Math.abs(entity.positionFromServer.y-(destiny?.y||0)),destiny.speed)
+        speedY = Math.min(Math.abs(entity.positionFromServer.y-(destiny?.y||0)),destiny.speed)
+        if(destiny.y<entity.positionFromServer.y)speedY = speedY*-1
         if(destiny.y<entity.positionFromServer.y) orientationToUse="NE"
         if(destiny.y>entity.positionFromServer.y) orientationToUse="SW"
     }
     if(destiny.z !== undefined && entity.positionFromServer.z !== undefined){
-        speed = Math.min(Math.abs(entity.positionFromServer.z-(destiny?.z||0)),destiny.speed)
-        entity.positionFromServer.z +=  (destiny.z<entity.positionFromServer.z)?-speed:speed
+        speedZ = Math.min(Math.abs(entity.positionFromServer.z-(destiny?.z||0)),destiny.speed)
+        entity.positionFromServer.z +=  (destiny.z<entity.positionFromServer.z)?-speedZ:speedZ
         return null
     }
     if(!orientationToUse) return null
     if(changeOrientationSprite) entity.orientation = orientationToUse
     let offset:Position = {x:0,y:0,z:0}
-    switch(orientationToUse){
-        case "NW":
-            offset = {x:-speed,y:0,z:0}
-        break;
-        case "NE":
-            offset = {x:0,y:-speed,z:0}
-        break;
-        case "SW":
-            offset = {x:0,y:+speed,z:0}
-        break;
-        case "SE":
-            offset = {x:+speed,y:0,z:0}
-        break;
-    }
+    offset = {x:speedX,y:speedY,z:0}
+    // switch(orientationToUse){
+    //     case "NW":
+    //         offset = {x:-speed,y:0,z:0}
+    //     break;
+    //     case "NE":
+    //         offset = {x:0,y:-speed,z:0}
+    //     break;
+    //     case "SW":
+    //         offset = {x:0,y:+speed,z:0}
+    //     break;
+    //     case "SE":
+    //         offset = {x:+speed,y:0,z:0}
+    //     break;
+    // }
     entity.positionFromServer.x += offset.x
     entity.positionFromServer.y += offset.y
 }

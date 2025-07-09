@@ -61,7 +61,7 @@ class MontacargasAdmin{
             positionFromServer:{
                 ...defaultMontacargasFront.positionFromServer,
                 ...newMontacarga.positionFromServer,
-                superZ:1
+                subZ:1
             }
         }
         return {

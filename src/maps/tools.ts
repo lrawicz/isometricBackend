@@ -36,8 +36,9 @@ export function asignChilds(allObjects:Record<string, DynamicObject>){
   Object.values(allObjects)
   .filter((entity:DynamicObject)=>(entity.removeChilds ))
   .map((entity:DynamicObject)=>{
-    entity.removeChilds?.map((child:string)=>{
-      entity.childList?.splice(entity.childList.indexOf(child),-1)
+    entity.removeChilds?.map((childId:string)=>{
+      entity.childList = entity.childList?.splice(entity.childList.indexOf(childId),-1)
+      allObjects[childId].hasParent = false
     })
     entity.removeChilds = []
   })
@@ -77,14 +78,11 @@ export function moveOrAwait(allObjects:Record<string, DynamicObject>){
     .map((entity:DynamicObject)=>{
       //if(!entity.active) return null
       if(!entity.shedule ) return null
-
-      // if(entity.type === "montacargas"){
-      //   console.log("TEST")
-      // }
       
       moveObjectUsingDestiny({entity})
       if(entity.childList){
         entity.childList.map((itemID:string)=>{
+     
           moveObjectUsingDestiny({entity:allObjects[itemID],anotherDestiny:entity.destiny})
         })
 

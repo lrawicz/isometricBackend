@@ -9,7 +9,8 @@ import { randInt } from "@src/lib/tools/mathTools.js";
 import { countries } from "@src/lib/tools/countries.js";
 import { randWord } from "@src/lib/tools/bip-39Words/randWord.js";
 import { activeObjects, asignChilds, asignTask, changeByStatus, moveOrAwait, nextStep } from "../tools.js";
-const startTaskAt = 0
+import { scheduler } from "timers/promises";
+const startTaskAt = 4
 class GeneralBehaviour{
   private static _instance:GeneralBehaviour | null = null;
   //map
@@ -196,13 +197,77 @@ class GeneralBehaviour{
     )
     return result[0]
   }
+
+  montacargaShedule(container:DynamicObject):Partial<DynamicObject>[]{
+    return [
+      {
+        activeTargets:[this.getMontacargasFromContainer(container).id],
+        shedule:{
+          taskIndex:0,
+          tasks:[
+            {destiny:{x:container.positionFromServer.x,speed: 2}},
+            {addChilds:[container.id]},
+            {status:"up"},
+            {
+              activeTargets:[container.id],
+              shedule:{
+                taskIndex:0,
+                tasks:[
+                  {
+                    orientation:"SW",
+                    destiny:{
+                      y:this.getMontacargasFromContainer(container).positionFromServer.y,
+                      speed:2
+                    }
+                  }
+                ]
+              }
+            },
+            {destiny:{x:70.5,speed: 2}},
+            {waitValue:0},
+            {status:"down"},
+            {removeChilds:[container.id]},
+            {destiny:{x:48.5,speed: 2}},
+          ]
+        }
+      }
+    ]
+  }
   mainShedule():shedule{
     const width = 3
     const length = 5*width
     const boatSpeed = 15
     const randomContainers:DynamicObject[] = [this.getRandomContainer(),this.getRandomContainer(),this.getRandomContainer(),this.getRandomContainer()]
 
-    const montacargasTasks:Partial<DynamicObject>[] = [
+    const montacargasTasks02:Partial<DynamicObject>[] = [
+      {
+        activeTargets:[this.getMontacargasFromContainer(randomContainers[1]).id],
+        shedule:{
+          taskIndex:0,
+          tasks:[
+            {destiny:{x:randomContainers[1].positionFromServer.x,speed: 2}},
+            {addChilds:[randomContainers[1].id]},
+            {status:"up"},
+            {
+              activeTargets:[randomContainers[1].id],
+              shedule:{
+                taskIndex:0,
+                tasks:[
+                  {orientation:"SW"}
+                ]
+              }
+            },
+            {destiny:{x:70.5,speed: 2}},
+            {waitValue:0},
+            {status:"down"},
+            {waitValue:0},
+            {removeChilds:[randomContainers[1].id]},
+          ]
+        }
+      },
+    ]
+
+    const montacargasTasks01:Partial<DynamicObject>[] = [
       {
         activeTargets:[this.getMontacargasFromContainer(randomContainers[0]).id],
         shedule:{
@@ -210,15 +275,25 @@ class GeneralBehaviour{
           tasks:[
             {destiny:{x:randomContainers[0].positionFromServer.x,speed: 2}},
             {addChilds:[randomContainers[0].id]},
-            {waitValue:0},
             {status:"up"},
+            {
+              activeTargets:[randomContainers[0].id],
+              shedule:{
+                taskIndex:0,
+                tasks:[
+                  {orientation:"SW"}
+                ]
+              }
+            },
             {destiny:{x:70.5,speed: 2}},
+            {waitValue:0},
             {status:"down"},
             {waitValue:0},
             {removeChilds:[randomContainers[0].id]},
+            ...montacargasTasks02
           ]
         }
-      }
+      },
     ]
     const boatTasks:Partial<DynamicObject>[] = [
       {waitValue:0,orientation: "SW"},
@@ -226,7 +301,7 @@ class GeneralBehaviour{
       {destiny:{x:75.5+length/2,speed: boatSpeed},orientation: "NW"},
       {waitValue:0,orientation: "NE"},
       {destiny:{x:76.5,speed: boatSpeed},orientation: "NE"},
-      ...montacargasTasks,
+      ...this.montacargaShedule(randomContainers[0]),
       {active:false,orientation: "NE"},
     ]
 

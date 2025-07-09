@@ -5,10 +5,11 @@ export interface Size {
 }
 
 export interface Position{
+  superZ?:number
   x:number,
+  subZ?:number
   y:number,
   z:number,
-  superZ?:number
 }  
 
 export type Orientation = "NW"|"NE"|"SE"|"SW"
@@ -26,14 +27,14 @@ export interface DynamicObject {
   positionFromServer:Position
   orientation:Orientation
   
-  spriteSelected:string
+  spriteSelected:string // SE DEBE IR
   
-  hasContainer?:number
-  containers?:Omit<DynamicObject, "position" | "positionFromServer">[];
-  hasWood?:number,
+  hasContainer?:number // SE DEBE IR, reemplazado por childs
+  containers?:Omit<DynamicObject, "position" | "positionFromServer">[]; // SE DEBE IR, reemplazado por childs
+  hasWood?:number, // SE DEBE IR, reemplazado por childs
 
   info:Record<string,any>,
-  containersToHave?:string[],
+  containersToHave?:string[], 
   //animation
   active?:boolean,
   destiny?:{speed:number,x?:number,y?:number,z?:number},
