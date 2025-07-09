@@ -63,17 +63,17 @@ export function moveObjectUsingDestiny(data:{
     let speed:number = 0
 
     if(destiny.x !== undefined ){
-        speed = Math.min(Math.abs(entity.positionFromServer.x-(entity.destiny?.x||0)),destiny.speed)
+        speed = Math.min(Math.abs(entity.positionFromServer.x-(destiny?.x||0)),destiny.speed)
         if(destiny.x>entity.positionFromServer.x) orientationToUse="SE"
         if(destiny.x<entity.positionFromServer.x) orientationToUse="NW"
     }
     if(destiny.y !== undefined ){
-        speed = Math.min(Math.abs(entity.positionFromServer.y-(entity.destiny?.y||0)),destiny.speed)
+        speed = Math.min(Math.abs(entity.positionFromServer.y-(destiny?.y||0)),destiny.speed)
         if(destiny.y<entity.positionFromServer.y) orientationToUse="NE"
         if(destiny.y>entity.positionFromServer.y) orientationToUse="SW"
     }
     if(destiny.z !== undefined && entity.positionFromServer.z !== undefined){
-        speed = Math.min(Math.abs(entity.positionFromServer.z-(entity.destiny?.z||0)),destiny.speed)
+        speed = Math.min(Math.abs(entity.positionFromServer.z-(destiny?.z||0)),destiny.speed)
         entity.positionFromServer.z +=  (destiny.z<entity.positionFromServer.z)?-speed:speed
         return null
     }
@@ -96,9 +96,6 @@ export function moveObjectUsingDestiny(data:{
     }
     entity.positionFromServer.x += offset.x
     entity.positionFromServer.y += offset.y
-    entity.childList?.map((child:DynamicObject)=>{
-        moveObjectUsingDestiny({entity:child,changeOrientationSprite,anotherDestiny:entity.destiny})
-    })
 }
 export function moveObject(mapId:string, entityId:string, speed:number=1, newOrientation?:Orientation){
         const map:MapState|undefined = world.getMap(mapId)

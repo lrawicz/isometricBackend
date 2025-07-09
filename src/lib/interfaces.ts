@@ -42,10 +42,11 @@ export interface DynamicObject {
   activeTargets?:string[],
 
   //childs
-  childList?:DynamicObject[],
+  childList?:string[],
   removeChilds?:string[],
   addChilds?:string[],
-  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
+  hasParent?:boolean,
+//  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
   
   color?:string,
   status?:any,

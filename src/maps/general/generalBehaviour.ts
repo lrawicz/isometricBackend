@@ -8,8 +8,8 @@ import { moveObjectUsingDestiny } from "@src/objects/general.js";
 import { randInt } from "@src/lib/tools/mathTools.js";
 import { countries } from "@src/lib/tools/countries.js";
 import { randWord } from "@src/lib/tools/bip-39Words/randWord.js";
-import { asignChilds, asignTask, moveOrAwait } from "../tools.js";
-
+import { activeObjects, asignChilds, asignTask, changeByStatus, moveOrAwait, nextStep } from "../tools.js";
+const startTaskAt = 0
 class GeneralBehaviour{
   private static _instance:GeneralBehaviour | null = null;
   //map
@@ -33,21 +33,13 @@ class GeneralBehaviour{
     if(this.boats.length===0) this.createBoat()
 
     // move Childs
-    asignTask(this.state.dynamicObjects)
-    asignChilds(this.state.dynamicObjects)
-    moveOrAwait(this.state.dynamicObjects)
-    this.allObjects().map((entity:DynamicObject)=>{
-      if(!this.state) return null
-      // active another object
-      if(entity.activeTargets && entity.activeTargets.length>0 )
-        entity.activeTargets?.map((activeTarget:string)=>this.state!.dynamicObjects[activeTarget].active = true)
-      if(!entity.shedule) return null
-
-
-      this.state.dynamicObjects[entity.id] = entity
-    })
-
-
+    asignTask(this.state.dynamicObjects) // first
+    activeObjects(this.state.dynamicObjects) //second
+    asignChilds(this.state.dynamicObjects) // third
+    moveOrAwait(this.state.dynamicObjects) // four
+    changeByStatus(this.state.dynamicObjects)
+    nextStep(this.state.dynamicObjects) //last
+    //console.log(this.boats[0].shedule?.taskIndex)
   }
   behaviour(){
     this.tick()
@@ -217,12 +209,19 @@ class GeneralBehaviour{
           taskIndex:0,
           tasks:[
             {destiny:{x:randomContainers[0].positionFromServer.x,speed: 2}},
-            {addChilds:[randomContainers[0].id]}
+            {addChilds:[randomContainers[0].id]},
+            {waitValue:0},
+            {status:"up"},
+            {destiny:{x:70.5,speed: 2}},
+            {status:"down"},
+            {waitValue:0},
+            {removeChilds:[randomContainers[0].id]},
           ]
         }
       }
     ]
     const boatTasks:Partial<DynamicObject>[] = [
+      {waitValue:0,orientation: "SW"},
       {destiny:{y:55.5,speed: boatSpeed},orientation: "SW"},
       {destiny:{x:75.5+length/2,speed: boatSpeed},orientation: "NW"},
       {waitValue:0,orientation: "NE"},
@@ -233,7 +232,7 @@ class GeneralBehaviour{
 
 
     return {
-      taskIndex:0,
+      taskIndex:startTaskAt,
       tasks:[...boatTasks]
     }
   }
