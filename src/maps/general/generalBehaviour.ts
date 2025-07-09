@@ -8,6 +8,7 @@ import { moveObjectUsingDestiny } from "@src/objects/general.js";
 import { randInt } from "@src/lib/tools/mathTools.js";
 import { countries } from "@src/lib/tools/countries.js";
 import { randWord } from "@src/lib/tools/bip-39Words/randWord.js";
+import { asignChilds, asignTask, moveOrAwait } from "../tools.js";
 
 class GeneralBehaviour{
   private static _instance:GeneralBehaviour | null = null;
@@ -32,9 +33,9 @@ class GeneralBehaviour{
     if(this.boats.length===0) this.createBoat()
 
     // move Childs
-    this.asignTask()
-    this.asignChilds()
-    this.moveOrAwait()
+    asignTask(this.state.dynamicObjects)
+    asignChilds(this.state.dynamicObjects)
+    moveOrAwait(this.state.dynamicObjects)
     this.allObjects().map((entity:DynamicObject)=>{
       if(!this.state) return null
       // active another object
@@ -54,97 +55,97 @@ class GeneralBehaviour{
   reset(){
 
   }
-  asignTask(){
-    this.allObjects()
-    .filter((entity:DynamicObject)=>entity.shedule )
-    .map((entity:DynamicObject)=>{
-      if(!entity.shedule ) return null
-      if(!entity.shedule.tasks[entity.shedule.taskIndex] ) return null
-      if(Object.keys(entity.shedule.tasks[entity.shedule.taskIndex]).includes("activeTargets") && 
-      Object.keys(entity.shedule.tasks[entity.shedule.taskIndex]).includes("shedule")
-      ){
-        entity.shedule.tasks[entity.shedule.taskIndex].activeTargets!.map((activeTarget:string)=>{
-          this.state!.dynamicObjects[activeTarget].active = true
-          this.state!.dynamicObjects[activeTarget].shedule = entity.shedule?.tasks[entity.shedule?.taskIndex].shedule
-        })
-      }else{
-        entity = {...entity,...entity.shedule.tasks[entity.shedule.taskIndex]}
-      }
-      this.state!.dynamicObjects[entity.id] = entity
-    })
-  }
-  asignChilds(){
-    if(!this.state) return null
-    this.allObjects()
-      .filter((entity:DynamicObject)=>entity.moveChilds)
-      .map((entity:DynamicObject)=>{
-      if(!entity.moveChilds || !this.state) return null //impossible
-      const ids = entity.moveChilds.ids||[]
-      ids.map((childId:string)=>{
-          if(!entity.moveChilds || !this.state) return null
-          const toID:string|null = entity.moveChilds.toID
-          let child:DynamicObject|undefined = undefined
+  // asignTask(){
+  //   this.allObjects()
+  //   .filter((entity:DynamicObject)=>entity.shedule )
+  //   .map((entity:DynamicObject)=>{
+  //     if(!entity.shedule ) return null
+  //     if(!entity.shedule.tasks[entity.shedule.taskIndex] ) return null
+  //     if(Object.keys(entity.shedule.tasks[entity.shedule.taskIndex]).includes("activeTargets") && 
+  //     Object.keys(entity.shedule.tasks[entity.shedule.taskIndex]).includes("shedule")
+  //     ){
+  //       entity.shedule.tasks[entity.shedule.taskIndex].activeTargets!.map((activeTarget:string)=>{
+  //         this.state!.dynamicObjects[activeTarget].active = true
+  //         this.state!.dynamicObjects[activeTarget].shedule = entity.shedule?.tasks[entity.shedule?.taskIndex].shedule
+  //       })
+  //     }else{
+  //       entity = {...entity,...entity.shedule.tasks[entity.shedule.taskIndex]}
+  //     }
+  //     this.state!.dynamicObjects[entity.id] = entity
+  //   })
+  // }
+  // asignChilds(){
+  //   if(!this.state) return null
+  //   this.allObjects()
+  //     .filter((entity:DynamicObject)=>entity.moveChilds)
+  //     .map((entity:DynamicObject)=>{
+  //     if(!entity.moveChilds || !this.state) return null //impossible
+  //     const ids = entity.moveChilds.ids||[]
+  //     ids.map((childId:string)=>{
+  //         if(!entity.moveChilds || !this.state) return null
+  //         const toID:string|null = entity.moveChilds.toID
+  //         let child:DynamicObject|undefined = undefined
 
-          //extract child
-          if(entity.moveChilds.fromID === null){
-            child = this.state.dynamicObjects[childId]||null
-            delete this.state.dynamicObjects[childId]
-          }else{
-            this.state.dynamicObjects[entity.moveChilds.fromID].childList||[]
-              .map((childID:DynamicObject,index:number)=>{ 
-                if(childID.id === childId) {
-                  if(!this.state) return null
-                  if(!entity.moveChilds?.fromID) return null
-                  child = this.state.dynamicObjects[entity.moveChilds.fromID].childList?.splice(index, 1)[0]
-                }
-              })
-          }
-          if(!child) return null
+  //         //extract child
+  //         if(entity.moveChilds.fromID === null){
+  //           child = this.state.dynamicObjects[childId]||null
+  //           delete this.state.dynamicObjects[childId]
+  //         }else{
+  //           this.state.dynamicObjects[entity.moveChilds.fromID].childList||[]
+  //             .map((childID:DynamicObject,index:number)=>{ 
+  //               if(childID.id === childId) {
+  //                 if(!this.state) return null
+  //                 if(!entity.moveChilds?.fromID) return null
+  //                 child = this.state.dynamicObjects[entity.moveChilds.fromID].childList?.splice(index, 1)[0]
+  //               }
+  //             })
+  //         }
+  //         if(!child) return null
 
-          //asign child
-          if(entity.moveChilds.toID=== null){
-            this.state.dynamicObjects[childId] = child
-          }else{
-            if(!this.state) return null
-            if(this.state.dynamicObjects[entity.moveChilds.toID].childList === undefined) 
-              this.state.dynamicObjects[entity.moveChilds.toID].childList = []
-            this.state.dynamicObjects[entity.moveChilds.toID]?.childList?.push(child)
-          }
-      })
+  //         //asign child
+  //         if(entity.moveChilds.toID=== null){
+  //           this.state.dynamicObjects[childId] = child
+  //         }else{
+  //           if(!this.state) return null
+  //           if(this.state.dynamicObjects[entity.moveChilds.toID].childList === undefined) 
+  //             this.state.dynamicObjects[entity.moveChilds.toID].childList = []
+  //           this.state.dynamicObjects[entity.moveChilds.toID]?.childList?.push(child)
+  //         }
+  //     })
     
-    })
-  }
-  moveOrAwait(){
-    this.allObjects().map((entity:DynamicObject)=>{
-      if(!entity.active) return null
-      if(!this.state) return null
-      if(!entity.shedule ) return null
+  //   })
+  // }
+  // moveOrAwait(){
+  //   this.allObjects().map((entity:DynamicObject)=>{
+  //     if(!entity.active) return null
+  //     if(!this.state) return null
+  //     if(!entity.shedule ) return null
       
-      moveObjectUsingDestiny({entity})
-      if(entity.waitValue) {
-        entity.waitValue--
-        entity.shedule!.tasks[entity.shedule!.taskIndex] = {
-          ...entity.shedule!.tasks[entity.shedule!.taskIndex],
-          waitValue: entity.waitValue
-        }
-        this.state.dynamicObjects[entity.id] = entity
-        return null
-      }
-      // if reached destiny, go to next step
-      if(entity.destiny && (
-        entity.destiny.x === entity.positionFromServer.x 
-        || entity.destiny.y === entity.positionFromServer.y
-        || entity.destiny.z === entity.positionFromServer.z
-      )){
-        if(entity.type === "container"){
-          console.log(entity.destiny.z, entity.positionFromServer.z )
-        }
-        entity.shedule.taskIndex++
-      }
+  //     moveObjectUsingDestiny({entity})
+  //     if(entity.waitValue) {
+  //       entity.waitValue--
+  //       entity.shedule!.tasks[entity.shedule!.taskIndex] = {
+  //         ...entity.shedule!.tasks[entity.shedule!.taskIndex],
+  //         waitValue: entity.waitValue
+  //       }
+  //       this.state.dynamicObjects[entity.id] = entity
+  //       return null
+  //     }
+  //     // if reached destiny, go to next step
+  //     if(entity.destiny && (
+  //       entity.destiny.x === entity.positionFromServer.x 
+  //       || entity.destiny.y === entity.positionFromServer.y
+  //       || entity.destiny.z === entity.positionFromServer.z
+  //     )){
+  //       if(entity.type === "container"){
+  //         console.log(entity.destiny.z, entity.positionFromServer.z )
+  //       }
+  //       entity.shedule.taskIndex++
+  //     }
 
-      this.state.dynamicObjects[entity.id] = entity
-    })
-  }
+  //     this.state.dynamicObjects[entity.id] = entity
+  //   })
+  // }
   createBoat(){
     if(!this.state) return;
     const country = countries[randInt(0,countries.length-1)]
