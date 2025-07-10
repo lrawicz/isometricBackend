@@ -40,12 +40,12 @@ export interface DynamicObject {
   destiny?:{speed:number,x?:number,y?:number,z?:number},
   shedule?:shedule,
   waitValue?:number,
-  activeTargets?:string[],
 
   //childs
   childList?:string[],
   removeChilds?:string[],
   addChilds?:string[],
+  assignChildTo:{child:string[],parent:string}
   hasParent?:boolean,
 //  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
   
@@ -53,4 +53,7 @@ export interface DynamicObject {
   status?:any,
   floorType:"ground"|"water",
   nonInteractive?:boolean
+
+  ///
+  asignToTarget?:string[]
 }

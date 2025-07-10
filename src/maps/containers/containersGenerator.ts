@@ -2,6 +2,7 @@ import { montacargasAdmin } from "@src/objects/montacargas.js";
 import { createContainers } from "../../objects/containers.js";
 import { truckAdmin } from "@src/objects/truck.js";
 import { groundLevel } from "@src/zlevel.js";
+import { objectWithId } from "@src/objects/general.js";
 
 export function container_makeInitialState() {
   return { dynamicObjects: 
@@ -28,16 +29,11 @@ export function container_makeInitialState() {
     ...montacargasAdmin.addGrua({positionFromServer:
       {x:34,y:18,z:groundLevel+1},size:{length:7,width:1}
     }),
-    ...truckAdmin.addTruckWithId(
-        {
-          positionFromServer:{x:28,y:27,z:groundLevel+1},
-          orientation:"NE",
-          size:{length:3,width:1},
-          hasContainer:0
-        }
-      )
-    },
-
-    }
-
-};
+    ...objectWithId(truckAdmin.addTruck({
+        positionFromServer:{x:28,y:27,z:groundLevel+1},
+        orientation:"NE",
+        size:{length:3,width:1},
+        hasContainer:0
+      }))
+  }}
+}

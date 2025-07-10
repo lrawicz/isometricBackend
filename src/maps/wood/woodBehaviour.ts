@@ -1,6 +1,6 @@
 import { MapState, world } from "../world.js";
 import { wood_makeInitialState } from "./woodGenerator.js";
-import { amountOfTypeInMap, moveObject, removeObjectsOutsideMap } from "../../objects/general.js";
+import { amountOfTypeInMap, moveObject, objectWithId, removeObjectsOutsideMap } from "../../objects/general.js";
 import { truckAdmin } from "../../objects/truck.js";
 import { DynamicObject } from "../../lib/interfaces.js";
 import { volumeMinMax } from "../../lib/tools/spaceInMap.js";

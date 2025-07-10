@@ -9,19 +9,10 @@ class MontacargasAdmin{
         if (this._instance === null) this._instance = new MontacargasAdmin();
         return this._instance;
     }
-    removeTruckFromMap(truckId:string,mapId:string){
-        const map:MapState|undefined = world.getMap(mapId)
-        if(!map) return console.log(`no hay mapa ${mapId}`)
-        delete map.dynamicObjects[truckId]
-    }
-    changeTruckState(mapId:string,truckId:string,newState:string){
-    
-    }
     addGrua(newGrua:Partial<DynamicObject>){
-        const id = randomUUID()
         const defaultGrua :DynamicObject= {
             floorType: "ground",
-            id:"TO BE SET",
+            id:`grua-${randomUUID()}`,
             info:{},
             orientation:"SE",
             positionFromServer:{x:0,y:0,z:groundLevel+1},
@@ -31,7 +22,6 @@ class MontacargasAdmin{
         }
         const grua:DynamicObject = {
             ...defaultGrua,...newGrua,
-            id:`montacargas-${id}`,
             positionFromServer:{
                 ...defaultGrua.positionFromServer,
                 ...newGrua.positionFromServer,
@@ -44,10 +34,9 @@ class MontacargasAdmin{
     }
 
     addMontacargas(newMontacarga:Partial<DynamicObject>){
-        const id = randomUUID()
         const defaultMontacargasFront :DynamicObject= {
             floorType: "ground",
-            id:"TO BE SET",
+            id:`montacargas-${randomUUID()}-Front`,
             info:{},
             orientation:"SE",
             positionFromServer:{x:0,y:0,z:groundLevel+1},
@@ -57,7 +46,7 @@ class MontacargasAdmin{
         }
         const MontacargasFront:DynamicObject = {
             ...defaultMontacargasFront,...newMontacarga,
-            id:`montacargas-${id}-Front`,
+            
             positionFromServer:{
                 ...defaultMontacargasFront.positionFromServer,
                 ...newMontacarga.positionFromServer,

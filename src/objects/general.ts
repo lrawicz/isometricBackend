@@ -54,7 +54,6 @@ export function moveObjectUsingDestiny(data:{
     let entity = data.entity
     let changeOrientationSprite = data.changeOrientationSprite||false
     let destiny:{speed:number,x?:number,y?:number,z?:number} = {...{speed:0},...entity.destiny, ...data.anotherDestiny}
-
     if(destiny.x===undefined && destiny.y===undefined && destiny.z===undefined) {
         console.log("no hay x,y o z en destino")
         return false
@@ -126,27 +125,6 @@ export function moveObject(mapId:string, entityId:string, speed:number=1, newOri
     
     }
 
-export function moveObject2(entity:DynamicObject, speed:number=1, newOrientation?:Orientation,changeOrientationSprite?:boolean){
-    if(newOrientation) entity.orientation = newOrientation
-
-    const orientationToUse = newOrientation||entity.orientation
-    if(changeOrientationSprite) entity.orientation = orientationToUse
-    let offset:Position = {x:0,y:0,z:0}
-    switch(orientationToUse){
-        case "NW":
-            offset = {x:-speed,y:0,z:0}
-        break;
-        case "NE":
-            offset = {x:0,y:-speed,z:0}
-        break;
-        case "SW":
-            offset = {x:0,y:+speed,z:0}
-        break;
-        case "SE":
-            offset = {x:+speed,y:0,z:0}
-        break;
-    }
-    entity.positionFromServer.x += offset.x
-    entity.positionFromServer.y += offset.y
-
+export function objectWithId(entity:DynamicObject){
+    return {[entity.id]:entity}
 }

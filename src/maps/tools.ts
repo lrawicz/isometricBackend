@@ -7,20 +7,20 @@ export function asignTask(allObjects:Record<string, DynamicObject>){
     .map((entity:DynamicObject)=>{
       if(!entity.shedule ) return null
       if(!entity.shedule.tasks[entity.shedule.taskIndex] ) return null
-      if(Object.keys(entity.shedule.tasks[entity.shedule.taskIndex]).includes("activeTargets") && 
-      Object.keys(entity.shedule.tasks[entity.shedule.taskIndex]).includes("shedule")
-      ){
-        entity.shedule.tasks[entity.shedule.taskIndex].activeTargets!.map((activeTarget:string)=>{
-          allObjects[activeTarget].active = true
-          allObjects[activeTarget].shedule = entity.shedule?.tasks[entity.shedule?.taskIndex].shedule
-          allObjects[activeTarget] = {...allObjects[activeTarget],...allObjects[activeTarget].shedule?.tasks[allObjects[activeTarget].shedule?.taskIndex]}
+      
+        let target:string[]|undefined= entity.shedule.tasks[entity.shedule.taskIndex].asignToTarget?
+                            entity.shedule.tasks[entity.shedule.taskIndex].asignToTarget:
+                            [entity.id]
+
+        if(!target) return null
+        target.map((target:string)=>{
+          if(!allObjects[target]) return null
+          allObjects[target] = {...allObjects[target],...entity.shedule!.tasks[entity.shedule!.taskIndex]}
+
         })
-      }else{
-        entity = {...entity,...entity.shedule.tasks[entity.shedule.taskIndex]}
-      }
-      allObjects[entity.id] = entity
-    })
-  }
+      })
+}
+
 export function asignChilds(allObjects:Record<string, DynamicObject>){
   
   Object.values(allObjects)
@@ -42,41 +42,56 @@ export function asignChilds(allObjects:Record<string, DynamicObject>){
     })
     entity.removeChilds = []
   })
-}
-export function activeObjects(allObjects:Record<string, DynamicObject>){
+
   Object.values(allObjects)
-    .map((entity:DynamicObject)=>{
-    if(entity.activeTargets && entity.activeTargets.length>0 )
-      entity.activeTargets?.map((activeTarget:string)=>allObjects[activeTarget].active = true)
-    if(!entity.shedule) return null
-    allObjects[entity.id] = entity
+  .filter((entity:DynamicObject)=>(entity.assignChildTo ))
+  .map((entity:DynamicObject)=>{
+    entity.assignChildTo.child?.map((childId:string)=>{
+      entity.childList = entity.childList?.splice(entity.childList.indexOf(childId),-1)
+      allObjects[entity.assignChildTo.parent].childList = [...(allObjects[entity.assignChildTo.parent].childList||[]),childId]
+    })
+    entity.removeChilds = []
   })
 }
 export function changeByStatus(allObjects:Record<string, DynamicObject>){
   Object.values(allObjects)
     .map((entity:DynamicObject)=>{
       if(!entity.status) return null
-      if(entity.type ==="montacargas" ){
-        switch(entity.status){
-          case "up":
-            entity.childList?.map((childId:string)=>{
-              allObjects[childId].positionFromServer.z = entity.positionFromServer.z + 1
-            })
-          break;
-
-          case "down":
-            entity.childList?.map((childId:string)=>{
-              allObjects[childId].positionFromServer.z = entity.positionFromServer.z
-            })
-          break;
-        }
+      switch (entity.type){
+        case "montacargas":
+          switch(entity.status.action){
+            case "up":
+              entity.childList?.map((childId:string)=>{
+                allObjects[childId].positionFromServer.z = entity.positionFromServer.z + 1
+              })
+            break;
+  
+            case "down":
+              entity.childList?.map((childId:string)=>{
+                allObjects[childId].positionFromServer.z = entity.positionFromServer.z
+              })
+            break;
+            case "toTruck":
+              entity.childList?.map((childId:string)=>{
+                allObjects[childId].positionFromServer.z = entity.positionFromServer.z + 0.5
+                allObjects[childId].positionFromServer.subZ = (allObjects[childId].positionFromServer.subZ||0)-1
+                entity.childList = entity.childList?.splice(entity.childList.indexOf(childId),-1)
+                console.log(entity.status.target)
+                allObjects[entity.status.target].childList = [...(allObjects[entity.status.target].childList||[]),childId]
+              })
+              
+              
+            break;
+          }
+        break;
       }
+        delete entity.status
     })
 }
 export function moveOrAwait(allObjects:Record<string, DynamicObject>){
   Object.values(allObjects)
     .map((entity:DynamicObject)=>{
-      //if(!entity.active) return null
+      if(!entity.active) return null
       if(!entity.shedule ) return null
       
       moveObjectUsingDestiny({entity})
@@ -101,33 +116,33 @@ export function moveOrAwait(allObjects:Record<string, DynamicObject>){
   }
 
 
-  export function  nextStep(allObjects:Record<string, DynamicObject>){
-    Object.values(allObjects)
-    .map((entity:DynamicObject)=>{
-      if(!entity.shedule ) return null
-      if(!entity.active) return null
+export function  nextStep(allObjects:Record<string, DynamicObject>){
+  Object.values(allObjects)
+  .map((entity:DynamicObject)=>{
+    if(!entity.shedule ) return null
+    if(!entity.active) return null
 
-      if(!entity.destiny && !entity.waitValue){
-        entity.shedule.taskIndex++
-        return null
-      }
-      let completeDestiny:{x:number,y:number,z:number} = {...entity.positionFromServer, ...entity.destiny}
-      if(entity.destiny && (
-        completeDestiny.x !== entity.positionFromServer.x 
-        || completeDestiny.y !== entity.positionFromServer.y
-        || completeDestiny.z !== entity.positionFromServer.z
-      )) {
-        return null
-      }else{
-        //delete entity.destiny
-      }
-      if(entity.waitValue !== undefined && entity.waitValue>0)return null
-      if(entity.shedule.taskIndex+1<=entity.shedule.tasks.length-1){
-        entity.shedule.taskIndex++
-      }else{
-        // remove shedule
-      }
+    if(!entity.destiny && !entity.waitValue){
+      entity.shedule.taskIndex++
+      return null
+    }
+    let completeDestiny:{x:number,y:number,z:number} = {...entity.positionFromServer, ...entity.destiny}
+    if(entity.destiny && (
+      (completeDestiny.x && completeDestiny.x !== entity.positionFromServer.x )
+      || (completeDestiny.y && completeDestiny.y !== entity.positionFromServer.y)
+      || (completeDestiny.z && completeDestiny.z !== entity.positionFromServer.z)
+    )) {
+      return null
+    }else{
+      delete entity.destiny
+    }
+    if(entity.waitValue !== undefined && entity.waitValue>0)return null
+    if(entity.shedule.taskIndex+1<=entity.shedule.tasks.length-1){
+      entity.shedule.taskIndex++
+    }else{
+      // remove shedule
+    }
 
 
-    })
+  })
   }
