@@ -44,7 +44,6 @@ export function createContainers_new(
         const x = randInt(data.minX,data.maxX)
         const info = {identificador:{id:`${createIDForContainer()}-test`}}
         const container:DynamicObject ={
-            floorType: "ground",
             id:`container-${randomUUID()}`,
             info,
             orientation:"SE",
@@ -52,7 +51,6 @@ export function createContainers_new(
             size:{width:1/3,length:1,height:0.5},
             type:"container",
             color:possibleColors[randInt(0,possibleColors.length-1)],
-            spriteSelected:`none`,
         }
         if(!totalContainers.some((savedEntity:DynamicObject)=>{
             return savedEntity.positionFromServer.x === container.positionFromServer.x && savedEntity.positionFromServer.y === container.positionFromServer.y
@@ -92,14 +90,12 @@ export function createContainers(
             })
         }
         const container:DynamicObject ={
-            floorType: "ground",
             id:`container-${randomUUID()}`,
             info:{containers:containerInfo},
             orientation:"SE",
             positionFromServer:{x,y,z:groundLevel+1},
             size:{length:1,width:1},
             type:"container",
-            spriteSelected:`long${subAmount}`,
             hasContainer:1
         }
         

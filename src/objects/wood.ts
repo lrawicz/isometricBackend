@@ -32,14 +32,12 @@ export function createWood(
         const height = randInt(1,data.maxHeight)
         
         const wood:DynamicObject ={
-            floorType: "ground",
             id:`wood-${randomUUID()}`,
             info:{},
             orientation:"SE",
             positionFromServer:{x,y:y,z:groundLevel+1},
             size:{length:1,width:1,height},
             type:"wood",
-            spriteSelected:"base",
         }
         if(!totalWood.some((savedEntity:DynamicObject)=>{
             return savedEntity.positionFromServer.x === wood.positionFromServer.x && savedEntity.positionFromServer.y === wood.positionFromServer.y

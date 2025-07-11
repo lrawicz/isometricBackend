@@ -54,8 +54,6 @@ export function boats02_makeInitialState() {
         orientation: orientation,
         hasContainer:Math.random()>0.5?1:0,
         type:"boat",
-        spriteSelected:"base",
-        floorType:"water"
       };
       getSpaceOfObjectInMap(candidate)
   

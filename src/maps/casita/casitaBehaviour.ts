@@ -169,7 +169,6 @@ class CasitaBehaviour{
       // </Create Y value>
 
       let vehicule:DynamicObject = {
-        floorType: "ground",
         id:`${type}-${randomUUID()}`,
         info,
         orientation,
@@ -180,7 +179,6 @@ class CasitaBehaviour{
         },
         size:{length:actualHeight,width:1},
         type,
-        spriteSelected:"base",
         hasContainer,
         hasWood,
 

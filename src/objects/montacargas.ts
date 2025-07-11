@@ -11,14 +11,12 @@ class MontacargasAdmin{
     }
     addGrua(newGrua:Partial<DynamicObject>){
         const defaultGrua :DynamicObject= {
-            floorType: "ground",
             id:`grua-${randomUUID()}`,
             info:{},
             orientation:"SE",
             positionFromServer:{x:0,y:0,z:groundLevel+1},
             size:{width:4,length:4,height:4},
             type:"grua",
-            spriteSelected:"base",
         }
         const grua:DynamicObject = {
             ...defaultGrua,...newGrua,
@@ -35,14 +33,12 @@ class MontacargasAdmin{
 
     addMontacargas(newMontacarga:Partial<DynamicObject>){
         const defaultMontacargasFront :DynamicObject= {
-            floorType: "ground",
             id:`montacargas-${randomUUID()}-Front`,
             info:{},
             orientation:"SE",
             positionFromServer:{x:0,y:0,z:groundLevel+1},
             size:{length:1,width:2,height:1},
             type:"montacargas",
-            spriteSelected:"base",
         }
         const MontacargasFront:DynamicObject = {
             ...defaultMontacargasFront,...newMontacarga,

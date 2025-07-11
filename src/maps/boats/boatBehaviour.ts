@@ -159,7 +159,6 @@ class BoatsBehaviour{
       const actualY = possibleY[randInt(0,possibleY.length-1)]
       // </Create Y value>
       this.boats.push({
-        floorType: "water",
         id:`boat-${randomUUID()}`,
         info,
         orientation:"NW",
@@ -203,7 +202,6 @@ class BoatsBehaviour{
 
         size:{length:boatLength,width:boatWidth},
         type:"boat",
-        spriteSelected:"base",
         hasContainer:0
       })
       this.state.dynamicObjects[this.boats[this.boats.length-1].id] = this.boats[this.boats.length-1]

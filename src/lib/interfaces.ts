@@ -27,8 +27,6 @@ export interface DynamicObject {
   positionFromServer:Position
   orientation:Orientation
   
-  spriteSelected:string // SE DEBE IR
-  
   hasContainer?:number // SE DEBE IR, reemplazado por childs
   containers?:Omit<DynamicObject, "position" | "positionFromServer">[]; // SE DEBE IR, reemplazado por childs
   hasWood?:number, // SE DEBE IR, reemplazado por childs
@@ -45,13 +43,12 @@ export interface DynamicObject {
   childList?:string[],
   removeChilds?:string[],
   addChilds?:string[],
-  assignChildTo:{child:string[],parent:string}
+  assignChildTo?:{child:string[],parent:string}
   hasParent?:boolean,
 //  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
   
   color?:string,
   status?:any,
-  floorType:"ground"|"water",
   nonInteractive?:boolean
 
   ///

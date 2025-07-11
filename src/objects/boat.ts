@@ -33,7 +33,6 @@ export function createBoat(boat?:Partial<DynamicObject>):DynamicObject{
     }
     let defaultBoat:DynamicObject = {
       active:true,
-      floorType: "water",
       id:`boat-${randomUUID()}`,
       orientation:"SW",
       positionFromServer:{x:110.5,y:0.5,z:waterLevel+1},
@@ -41,7 +40,6 @@ export function createBoat(boat?:Partial<DynamicObject>):DynamicObject{
       info,
       containers:[],
       type:"boat",
-      spriteSelected:"base",
     }
     const realBoat:DynamicObject = {...defaultBoat,...boat}
     return realBoat

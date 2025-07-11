@@ -11,7 +11,6 @@ class TruckAdmin{
     }
     addTruck(newTruck:Partial<DynamicObject>):DynamicObject{
         const defaultTruck :DynamicObject= {
-            floorType: "ground",
             id:`truck-${randomUUID()}`,
             info:{
                 patente:this.crearPatente()
@@ -20,7 +19,6 @@ class TruckAdmin{
             positionFromServer:{x:0,y:0,z:groundLevel+1},
             size:{length:1,width:1},
             type:"truck",
-            spriteSelected:"base",
             hasContainer:0
         }
         return {...defaultTruck,...newTruck}

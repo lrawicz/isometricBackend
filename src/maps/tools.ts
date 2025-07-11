@@ -76,7 +76,6 @@ export function changeByStatus(allObjects:Record<string, DynamicObject>){
                 allObjects[childId].positionFromServer.z = entity.positionFromServer.z + 0.5
                 allObjects[childId].positionFromServer.subZ = (allObjects[childId].positionFromServer.subZ||0)-1
                 entity.childList = entity.childList?.splice(entity.childList.indexOf(childId),-1)
-                console.log(entity.status.target)
                 allObjects[entity.status.target].childList = [...(allObjects[entity.status.target].childList||[]),childId]
               })
               
