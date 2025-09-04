@@ -46,14 +46,14 @@ export function boats02_makeInitialState() {
         country:"España",
         name:"Barquito"
       }
-      const candidate: DynamicObject = { 
-        id: `dynamincObject-${dynamicObjects.length}`, 
-        positionFromServer:{x, y,z:waterLevel+1}, 
+      const candidate: DynamicObject = {
+        id: `dynamincObject-${dynamicObjects.length}`,
+        positionFromServer: { x, y, z: waterLevel + 1 },
         size,
         info,
         orientation: orientation,
-        hasContainer:Math.random()>0.5?1:0,
-        type:"boat",
+        hasContainer: Math.random() > 0.5 ? 1 : 0,
+        type: "boat"
       };
       getSpaceOfObjectInMap(candidate)
   

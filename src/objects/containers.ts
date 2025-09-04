@@ -50,6 +50,10 @@ export function createContainers_new(
             positionFromServer:{x,y,z:groundLevel+1},
             size:{width:1/3,length:1,height:0.5},
             type:"container",
+            rotationFromServer:{
+                anclePoint:{x,y,z:groundLevel+1},
+                value:45*3
+            },
             color:possibleColors[randInt(0,possibleColors.length-1)],
         }
         if(!totalContainers.some((savedEntity:DynamicObject)=>{

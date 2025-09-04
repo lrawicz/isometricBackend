@@ -54,10 +54,8 @@ export function moveObjectUsingDestiny(data:{
     let entity = data.entity
     let changeOrientationSprite = data.changeOrientationSprite||false
     let destiny:{speed:number,x?:number,y?:number,z?:number} = {...{speed:0},...entity.destiny, ...data.anotherDestiny}
-    if(destiny.x===undefined && destiny.y===undefined && destiny.z===undefined) {
-        console.log("no hay x,y o z en destino")
-        return false
-    }
+    if(destiny.x===undefined && destiny.y===undefined && destiny.z===undefined) return false
+    
     let orientationToUse:Orientation|null = null
     let speedX:number = 0
     let speedY:number = 0

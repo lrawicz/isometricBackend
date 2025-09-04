@@ -1,0 +1,75 @@
+Identificadores:
+	"SHIP_ID": "713139",
+	"SHIPNAME": "SUNNY STAR",
+    "MMSI": "538003913", // numero de identificacion del servicio movil maritimo
+	"IMO": "9470959", //International Maritime Organization
+	"YEAR_BUILT": "2010",
+    country:
+	    "FLAG": "MH",
+	    "SHIP_COUNTRY": "Marshall Is",
+    type:
+	    "SHIPTYPE": "89",
+	    "TYPE_NAME": "Oil/Chemical Tanker",
+	    "AIS_TYPE_SUMMARY": "Tanker",
+	    "SHIP_CLASS": "HANDYSIZE",
+	"MARKET": "SUPPORTING VESSELS",
+
+
+comunicación:
+	"CALLSIGN": "V7TZ6", // identificador de radio
+	"DSRC": "TER", //Dedicated short-range communications 
+
+Espacio y volumen
+	"LAT": "37.388430",
+	"LON": "23.871230",
+	"LENGTH": "184",
+	"WIDTH": "27.43",
+	"L_FORE": "5", ???
+	"W_LEFT": "5", ??
+	"SPEED": "6",
+	"COURSE": "41", ???
+    
+peso:
+    "GRT": "23313", // peso "Gross Registered Tonnage"
+	"DWT": "37857", // is a measure of how much weight a ship can carry.
+	"DRAUGHT": "95", // tecnicamente no es pesó, pero va aca
+
+Rotacion:
+	"HEADING": "104",
+	"ROT": "0", // giro en horizontal? creo que si
+
+stado:
+	"STATUS": "0",
+
+last,actual and next port
+    last:
+	    "LAST_PORT": "AGIOI THEODOROI",
+        "LAST_PORT_ID": "29",
+        "LAST_PORT_UNLOCODE": "GRAGT",
+        "LAST_PORT_COUNTRY": "GR",
+	    "LAST_PORT_TIME": "2020-10-13T23:39:00.000Z",
+    next:
+    	"DESTINATION": "FOR ORDERS",
+        "NEXT_PORT_ID": "",
+        "NEXT_PORT_UNLOCODE": "",
+        "NEXT_PORT_NAME": "",
+        "NEXT_PORT_COUNTRY": "",
+    current:
+	    "CURRENT_PORT": "",
+	    "CURRENT_PORT_ID": "",
+        "CURRENT_PORT_UNLOCODE": "",
+        "CURRENT_PORT_COUNTRY": "",
+	ETA:
+		"ETA": "2020-10-14T12:00:00.000Z",
+		"ETA_CALC": "",
+		"ETA_UPDATED": "",
+timestamp
+	"TIMESTAMP": "2020-10-15T12:21:44.000Z",
+	"UTC_SECONDS": "45",
+
+
+misscelanues:
+	"AVG_SPEED": "12.6",
+	"MAX_SPEED": "13.2"
+	"DISTANCE_TO_GO": "0",
+	"DISTANCE_TRAVELLED": "74",

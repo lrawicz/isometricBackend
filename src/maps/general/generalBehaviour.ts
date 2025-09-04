@@ -6,7 +6,7 @@ import { waterLevel } from "@src/zlevel.js";
 import { randInt } from "@src/lib/tools/mathTools.js";
 import { asignChilds, asignTask, changeByStatus, moveOrAwait, nextStep } from "../tools.js";
 import { createBoat } from "@src/objects/boat.js";
-const startTaskAt = 4
+const startTaskAt = 0
 class GeneralBehaviour{
   private static _instance:GeneralBehaviour | null = null;
   //map
@@ -22,6 +22,7 @@ class GeneralBehaviour{
       if (this._instance === null) this._instance = new GeneralBehaviour();
       return this._instance;
   }
+  
   tick(){
     this.state = world.getOrCreateMap(this.mapId, general_makeInitialState);
     if(!this.state) return console.log(`no hay mapa ${this.mapId}`)
@@ -50,13 +51,14 @@ class GeneralBehaviour{
   createBoat(){
     if(!this.state) return;
     const width = 3
-    const length = 5*width
+    const length = 7*width
+    const size = {width:width,length:length,height:1}
     const partialBoat:Partial<DynamicObject> = {
       active:true,
       orientation:"SW",
       positionFromServer:{x:110.5,y:0.5,z:waterLevel+1},
-      size:{length,width,height:1},
-      shedule:this.mainShedule(),
+      size,
+      shedule:this.mainShedule(size),
     }
     let boat:DynamicObject = createBoat(partialBoat)
     this.boats.push(boat)
@@ -73,7 +75,6 @@ class GeneralBehaviour{
     )
     return result[0]
   }
-
   montacargaShedule(container:DynamicObject):Partial<DynamicObject>[]{
     const speed = 7
     return [
@@ -92,26 +93,23 @@ class GeneralBehaviour{
               shedule:{
                 taskIndex:-1,
                 tasks:[
+                  {rotationFromServer:{anclePoint:"self",value:45*5}},
                   {
-                    orientation:"SW",
                     destiny:{
                       y:this.getMontacargasFromContainer(container).positionFromServer.y,
                       speed
                     }
                   },
-                   {
-                     destiny:undefined
-                   }
+                  {destiny:undefined}
                 ]
               }
             },
-            {waitValue:0},
-            {destiny:{x:72.5,speed}},
+            {waitValue:2},
+            {destiny:{x:70.5,speed}},
             {waitValue:0},
             {status:{action:"toTruck",target:this.mainTruck!.id}},
-            //{assignChildTo:{parent:this.mainTruck!.id,child:[container.id]}},
-            //{asignToTarget:[this.mainTruck!.id],active:true},
-            //{removeChilds:[container.id]},
+            {waitValue:0},
+            {asignToTarget:[this.mainTruck!.id],active:true},
             {destiny:{x:48.5,speed}},
 
           ]
@@ -127,61 +125,31 @@ class GeneralBehaviour{
         shedule:{
           taskIndex:-1,
           tasks:[
+            //{rotationFromServer:{anclePoint:"self",value:45*5}},
             {destiny:{y:this.getMontacargasFromContainer(container).positionFromServer.y,speed: truckSpeed}},
             {active: false},
-            {destiny:{y:55,speed: truckSpeed}},
+            {destiny:{y:57,speed: truckSpeed}},
+            //{rotationFromServer:{anclePoint:"self",value:45*3}},
+            {}
           ]
         }
       }]
     
   }
-  mainShedule():shedule{
-    const width = 3
-    const length = 5*width
+  mainShedule(boatSize:DynamicObject["size"]):shedule{
     const boatSpeed = 15
     const randomContainers:DynamicObject[] = [this.getRandomContainer(),this.getRandomContainer(),this.getRandomContainer(),this.getRandomContainer()]
-
-    const montacargasTasks02:Partial<DynamicObject>[] = [
-      {
-        asignToTarget:[this.getMontacargasFromContainer(randomContainers[1]).id],
-        shedule:{
-          taskIndex:0,
-          tasks:[
-            {destiny:{x:randomContainers[1].positionFromServer.x,speed: 2}},
-            {addChilds:[randomContainers[1].id]},
-            {status:"up"},
-            {
-              asignToTarget:[randomContainers[1].id],
-              shedule:{
-                taskIndex:0,
-                tasks:[
-                  {orientation:"SW"}
-                ]
-              }
-            },
-            {destiny:{x:70.5,speed: 2}},
-            {waitValue:0},
-            {status:"down"},
-            {waitValue:0},
-            {removeChilds:[randomContainers[1].id]},
-          ]
-        }
-      },
-    ]
-
 
     const boatTasks:Partial<DynamicObject>[] = [
       {waitValue:0,orientation: "SW"},
       {destiny:{y:55.5,speed: boatSpeed},orientation: "SW"},
-      {destiny:{x:75.5+length/2,speed: boatSpeed},orientation: "NW"},
+      {destiny:{x:75.5+boatSize.length/2,speed: boatSpeed},orientation: "NW"},
       {waitValue:0,orientation: "NE"},
       {destiny:{x:76.5,speed: boatSpeed},orientation: "NE"},
       ...this.truckShedule(randomContainers[0]),
       {waitValue:0,orientation: "NE"},
       ...this.montacargaShedule(randomContainers[0]),
-      
       {active:false},
-      {active:false,orientation: "SE"},
     ]
 
 

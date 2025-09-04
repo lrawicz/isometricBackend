@@ -159,50 +159,51 @@ class BoatsBehaviour{
       const actualY = possibleY[randInt(0,possibleY.length-1)]
       // </Create Y value>
       this.boats.push({
-        id:`boat-${randomUUID()}`,
+        id: `boat-${randomUUID()}`,
         info,
-        orientation:"NW",
-        positionFromServer:{x:boat01_MAP_limits.xMax-boatLength,y:actualY,z:waterLevel+1},
-        shedule:{
-          tasks:[
+        orientation: "NW",
+        positionFromServer: { x: boat01_MAP_limits.xMax - boatLength, y: actualY, z: waterLevel + 1 },
+        shedule: {
+          tasks: [
             {
-              waitValue:1,
+              waitValue: 1,
               orientation: "NW"
             },
             {
-              destiny:{speed:defaultSpeed,x:3},
-              orientation:"NW"
+              destiny: { speed: defaultSpeed, x: 3 },
+              orientation: "NW"
             },
             {
-              waitValue:2,
+              waitValue: 2,
               orientation: "NE"
             },
             {
-              waitValue:1,
-              hasContainer:1,
-              info:{...info, containers:[
-                randomUUID(),
-                randomUUID(),
-                randomUUID(),
-              ]
+              waitValue: 1,
+              hasContainer: 1,
+              info: {
+                ...info, containers: [
+                  randomUUID(),
+                  randomUUID(),
+                  randomUUID(),
+                ]
               },
               orientation: "SE"
             },
             {
-              destiny:{speed:defaultSpeed,x:boat01_MAP_limits.xMax-boatLength},
-              orientation:"SE"
+              destiny: { speed: defaultSpeed, x: boat01_MAP_limits.xMax - boatLength },
+              orientation: "SE"
             },
             {
-              destiny:{speed:defaultSpeed,x:boat01_MAP_limits.xMax+boatLength+2},
-              orientation:"SE"
+              destiny: { speed: defaultSpeed, x: boat01_MAP_limits.xMax + boatLength + 2 },
+              orientation: "SE"
             },
           ],
-          taskIndex:0
+          taskIndex: 0
         },
 
-        size:{length:boatLength,width:boatWidth},
-        type:"boat",
-        hasContainer:0
+        size: { length: boatLength, width: boatWidth },
+        type: "boat",
+        hasContainer: 0,
       })
       this.state.dynamicObjects[this.boats[this.boats.length-1].id] = this.boats[this.boats.length-1]
 

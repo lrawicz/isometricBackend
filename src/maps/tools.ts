@@ -46,9 +46,9 @@ export function asignChilds(allObjects:Record<string, DynamicObject>){
   Object.values(allObjects)
   .filter((entity:DynamicObject)=>(entity.assignChildTo ))
   .map((entity:DynamicObject)=>{
-    entity.assignChildTo.child?.map((childId:string)=>{
+    entity.assignChildTo?.child?.map((childId:string)=>{
       entity.childList = entity.childList?.splice(entity.childList.indexOf(childId),-1)
-      allObjects[entity.assignChildTo.parent].childList = [...(allObjects[entity.assignChildTo.parent].childList||[]),childId]
+      allObjects[entity.assignChildTo!.parent].childList = [...(allObjects[entity.assignChildTo!.parent].childList||[]),childId]
     })
     entity.removeChilds = []
   })
@@ -73,13 +73,13 @@ export function changeByStatus(allObjects:Record<string, DynamicObject>){
             break;
             case "toTruck":
               entity.childList?.map((childId:string)=>{
-                allObjects[childId].positionFromServer.z = entity.positionFromServer.z + 0.5
+                allObjects[childId].positionFromServer.z = entity.positionFromServer.z + 0.25
                 allObjects[childId].positionFromServer.subZ = (allObjects[childId].positionFromServer.subZ||0)-1
                 entity.childList = entity.childList?.splice(entity.childList.indexOf(childId),-1)
                 allObjects[entity.status.target].childList = [...(allObjects[entity.status.target].childList||[]),childId]
               })
               
-              
+
             break;
           }
         break;
@@ -119,6 +119,12 @@ export function  nextStep(allObjects:Record<string, DynamicObject>){
   Object.values(allObjects)
   .map((entity:DynamicObject)=>{
     if(!entity.shedule ) return null
+    if(!entity.active 
+      && entity.shedule.tasks[entity.shedule.taskIndex] 
+      && entity.shedule.tasks[entity.shedule.taskIndex].active===false) {
+      entity.shedule.taskIndex++
+      return null
+    }
     if(!entity.active) return null
 
     if(!entity.destiny && !entity.waitValue){

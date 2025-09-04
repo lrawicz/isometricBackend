@@ -19,7 +19,6 @@ export interface shedule {
   taskIndex:number
 }
 export interface DynamicObject {
-  
   id: string;
   type:string
 
@@ -36,6 +35,14 @@ export interface DynamicObject {
   //animation
   active?:boolean,
   destiny?:{speed:number,x?:number,y?:number,z?:number},
+  
+
+  //rotation
+  rotationFromServer?:{
+    value:number,
+    anclePoint:Position|"self"
+  }
+  asignToTarget?:string[]
   shedule?:shedule,
   waitValue?:number,
 
@@ -43,6 +50,7 @@ export interface DynamicObject {
   childList?:string[],
   removeChilds?:string[],
   addChilds?:string[],
+  
   assignChildTo?:{child:string[],parent:string}
   hasParent?:boolean,
 //  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
@@ -52,5 +60,4 @@ export interface DynamicObject {
   nonInteractive?:boolean
 
   ///
-  asignToTarget?:string[]
 }

@@ -26,7 +26,7 @@ export function general_makeInitialState() {
     
     ...objectWithId(truckAdmin.addTruck({
       id:"mainTruck",
-      positionFromServer:{x:72.5,y:23.5,z:groundLevel+1},
+      positionFromServer:{x:70.5,y:23.5,z:groundLevel+1},
       size:{length:3,width:1},
       orientation:"SW"
     }))
