@@ -22,7 +22,11 @@ class GeneralBehaviour{
       if (this._instance === null) this._instance = new GeneralBehaviour();
       return this._instance;
   }
-  
+  checkReset(){
+    if(this.state &&Object.values(this.state.dynamicObjects)
+      .filter((entity:DynamicObject)=>entity.reset && entity.active).length>0)
+        this.state.dynamicObjects = general_makeInitialState().dynamicObjects
+  }
   tick(){
     this.state = world.getOrCreateMap(this.mapId, general_makeInitialState);
     if(!this.state) return console.log(`no hay mapa ${this.mapId}`)
@@ -39,7 +43,11 @@ class GeneralBehaviour{
     moveOrAwait(this.state.dynamicObjects) // four
     changeByStatus(this.state.dynamicObjects)
     nextStep(this.state.dynamicObjects) //last
-    //console.log(this.boats[0].shedule?.taskIndex)
+    this.checkReset()
+
+    this.state.dynamicObjects
+    //this.allObjects = 
+    
   }
   behaviour(){
     this.tick()
@@ -129,8 +137,9 @@ class GeneralBehaviour{
             {destiny:{y:this.getMontacargasFromContainer(container).positionFromServer.y,speed: truckSpeed}},
             {active: false},
             {destiny:{y:57,speed: truckSpeed}},
+            {waitValue:4},
+            {reset:true}
             //{rotationFromServer:{anclePoint:"self",value:45*3}},
-            {}
           ]
         }
       }]

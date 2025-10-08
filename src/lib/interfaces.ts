@@ -53,11 +53,12 @@ export interface DynamicObject {
   
   assignChildTo?:{child:string[],parent:string}
   hasParent?:boolean,
-//  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
+  //  moveChilds?:{ids:string[],fromID:string|null,toID:string|null}
   
   color?:string,
   status?:any,
   nonInteractive?:boolean
-
+  
   ///
+  reset?:boolean,
 }

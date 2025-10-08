@@ -3,8 +3,9 @@ import { createContainers, createContainers_new } from "../../objects/containers
 import { groundLevel } from "@src/zlevel.js";
 import { truckAdmin } from "@src/objects/truck.js";
 import { objectWithId } from "@src/objects/general.js";
+import { MapState } from "../world.js";
 
-export function general_makeInitialState() {
+export function general_makeInitialState(): MapState{
   return { 
     dynamicObjects: {
     ...createContainers_new({amount:20,superFilaY:37,maxRelativeY:2,minX:49.5,maxX:58.5}),
