@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "type": "module",
     "scripts": {
-        "dev": "nodemon --watch src --ext ts,js,json --exec \"tsx watch src/index.ts\"",
+        "dev": "tsx watch src/index.ts",
         "build": "tsc && tsc-alias -p tsconfig.json",
         "start": "node build/index.js",
         "test": "jest"
